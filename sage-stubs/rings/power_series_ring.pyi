@@ -11,8 +11,9 @@ from sage.structure.nonexact import Nonexact
 from sage.structure.parent import Parent
 from sage.structure.unique_representation import UniqueRepresentation
 
-class PowerSeriesRing_generic(UniqueRepresentation, Parent, Nonexact):
+class PowerSeriesRing_generic(UniqueRepresentation, Parent[PowerSeries_poly], Nonexact):
     def __init__(self, base_ring: CommutativeRing, name: str | None = None, default_prec: int | None = None, sparse: bool = False, implementation: str | None = None, category: object = None) -> None: ...
+    def __call__(self, *args: object, **kwds: object) -> PowerSeries_poly: ...
     def base_ring(self) -> CommutativeRing: ...
     def characteristic(self) -> int: ...
     def is_sparse(self) -> bool: ...
@@ -42,3 +43,13 @@ class PowerSeriesRing_domain(PowerSeriesRing_generic):
 
 class PowerSeriesRing_over_field(PowerSeriesRing_domain):
     def fraction_field(self) -> LaurentSeriesRing: ...
+
+def PowerSeriesRing(
+    base_ring: CommutativeRing,
+    name: str | None = None,
+    arg2: object = None,
+    names: str | None = None,
+    default_prec: int | None = None,
+    sparse: bool = False,
+    implementation: str | None = None,
+) -> PowerSeriesRing_generic: ...

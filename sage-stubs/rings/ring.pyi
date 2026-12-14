@@ -56,26 +56,26 @@ class Ring(Parent[_E], Generic[_E]):
         self, I: _IdealArg, names: NameSpec = None, **kwds: _QuotientKwds
     ) -> Ring | QuotientRing_nc: ...
 
-class CommutativeRing(Ring):
+class CommutativeRing(Ring[_E], Generic[_E]):
     def __init__(self, *args: _RingInitArg, **kwds: _RingInitArg) -> None: ...
     def krull_dimension(self) -> int: ...
     def _pseudo_fraction_field(self) -> Ring: ...
 
-class IntegralDomain(Ring):
+class IntegralDomain(Ring[_E], Generic[_E]):
     def __init__(self, *args: _RingInitArg, **kwds: _RingInitArg) -> None: ...
 
-class NoetherianRing(Ring):
+class NoetherianRing(Ring[_E], Generic[_E]):
     def __init__(self, *args: _RingInitArg, **kwds: _RingInitArg) -> None: ...
 
-class DedekindDomain(Ring):
+class DedekindDomain(Ring[_E], Generic[_E]):
     def __init__(self, *args: _RingInitArg, **kwds: _RingInitArg) -> None: ...
 
-class PrincipalIdealDomain(Ring):
+class PrincipalIdealDomain(Ring[_E], Generic[_E]):
     def __init__(self, *args: _RingInitArg, **kwds: _RingInitArg) -> None: ...
 
 def _is_Field(x: object) -> bool: ...
 
-class Field(CommutativeRing):
+class Field(CommutativeRing[_E], Generic[_E]):
     def __init__(self, *args: _RingInitArg, **kwds: _RingInitArg) -> None: ...
     def algebraic_closure(self) -> Field: ...
     def extension(
@@ -89,12 +89,12 @@ class Field(CommutativeRing):
         **kwds: str,
     ) -> Field: ...
 
-class Algebra(Ring):
+class Algebra(Ring[_E], Generic[_E]):
     def __init__(
         self, base_ring: Parent, *args: _RingInitArg, **kwds: _RingInitArg
     ) -> None: ...
 
-class CommutativeAlgebra(Ring):
+class CommutativeAlgebra(Ring[_E], Generic[_E]):
     def __init__(
         self, base_ring: Parent, *args: _RingInitArg, **kwds: _RingInitArg
     ) -> None: ...

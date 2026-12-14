@@ -1,4 +1,4 @@
-from sage.structure.element import Element
+from sage.structure.element import AlgebraElement, Element
 from sage.rings.laurent_series_ring_element import LaurentSeries
 
 from sage.rings.infinity import PlusInfinity, MinusInfinity
@@ -11,7 +11,7 @@ from sage.categories.morphism import Morphism
 
 type ElementList[E] = list[E]
 
-class PowerSeries(Element):
+class PowerSeries(AlgebraElement):
     def __init__(self, parent: PowerSeriesRing, prec: int, is_gen: bool = False) -> None: ...
     def parent(self) -> PowerSeriesRing: ...
     def base_ring(self) -> Ring: ...

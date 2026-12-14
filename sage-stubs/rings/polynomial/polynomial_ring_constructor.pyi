@@ -1,8 +1,21 @@
+from typing import overload
+
 from sage.categories.category import Category
+from sage.rings.integer import Integer
+from sage.rings.polynomial.multi_polynomial_ring_base import MPolynomialRing_base
 from sage.rings.polynomial.polynomial_ring import PolynomialRing_generic
 from sage.rings.ring import Ring
 from sage.structure.parent import Parent
 
+@overload
+def PolynomialRing(base_ring: Ring, n: int | Integer, names: str | list[str] | tuple[str, ...], *args: object, **kwds: object) -> MPolynomialRing_base: ...
+@overload
+def PolynomialRing(base_ring: Ring, names: str, n: int | Integer, *args: object, **kwds: object) -> MPolynomialRing_base: ...
+@overload
+def PolynomialRing(base_ring: Ring, names: list[str] | tuple[str, ...], *args: object, **kwds: object) -> MPolynomialRing_base: ...
+@overload
+def PolynomialRing(base_ring: Ring, name1: str, name2: str, *names: str, **kwds: object) -> MPolynomialRing_base: ...
+@overload
 def PolynomialRing(base_ring: Ring, *args: object, **kwds: object) -> PolynomialRing_generic: ...
 
 def unpickle_PolynomialRing(base_ring: Ring, arg1: object = None, arg2: object = None, sparse: bool = False) -> PolynomialRing_generic: ...

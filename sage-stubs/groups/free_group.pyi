@@ -1,8 +1,8 @@
 from sage.groups.group import Group
-from sage.structure.element import Element
+from sage.groups.libgap_wrapper import ElementLibGAP
 from sage.libs.gap.element import GapElement
 
-class FreeGroupElement(Element): ...
+class FreeGroupElement(ElementLibGAP): ...
 
 class FreeGroup_class(Group):
     def rank(self) -> int: ...

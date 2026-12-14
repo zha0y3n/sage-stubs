@@ -64,7 +64,7 @@ from .order import Order as NumberFieldOrder
 from .structure import NumberFieldStructure
 from .unit_group import UnitGroup
 
-class NumberField_version2: ...
+NumberField_version2: NumberFieldFactory
 
 type _EmbeddingInput = Element | Integer | int | Rational | float | complex
 type _NumberFieldElementInput = NumberFieldElement | SageCoercionAtom
@@ -84,6 +84,7 @@ def NumberFieldTower(
 ) -> NumberField_generic | RationalField: ...
 
 class NumberField_generic(WithEqualityById, NumberFieldBase):
+    def __call__(self, x: object = ..., *args: object, **kwds: object) -> NumberFieldElement: ...
     def construction(self) -> tuple[type, tuple[Polynomial | int | Integer, ...]]: ...
     def structure(self) -> tuple[Polynomial, RingHomomorphism, RingHomomorphism]: ...
     def completion(
@@ -526,7 +527,7 @@ def NumberField(
     *,
     latex_names: Polynomial | MPolynomial | None = ...,
     **kwds: ElementConstructorInput,
-) -> NumberField_version2 | NumberFieldTower: ...
+) -> NumberField_generic: ...
 
 class NumberFieldFactory(UniqueFactory):
     def create_key_and_extra_args(
@@ -582,6 +583,16 @@ class CyclotomicFieldFactory(UniqueFactory):
         key: tuple[ElementConstructorInput, ...],
         **extra_args: ElementConstructorInput,
     ) -> NumberField_cyclotomic | UniversalCyclotomicField: ...
+    def __call__(
+        self,
+        n: int | Integer = ...,
+        names: str | tuple[str, ...] | None = ...,
+        embedding: Map | Morphism | None = ...,
+        *args: object,
+        **kwds: object,
+    ) -> NumberField_cyclotomic: ...
+
+CyclotomicField: CyclotomicFieldFactory
 
 def NumberField_absolute_v1(
     poly: Polynomial | MPolynomial,

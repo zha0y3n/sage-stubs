@@ -5,6 +5,17 @@ from time import sleep as sleep
 from typing import Literal, TypeVar, overload
 
 from sage.algebras.free_algebra import FreeAlgebra as FreeAlgebra
+from sage.algebras.quatalg.quaternion_algebra import QuaternionAlgebra_abstract
+from sage.groups.abelian_gps.abelian_group import AbelianGroup_class
+from sage.groups.additive_abelian.additive_abelian_group import AdditiveAbelianGroup_class
+from sage.rings.fraction_field import FractionField_generic
+from sage.rings.ideal import Ideal_generic, ideal as ideal
+from sage.rings.number_field.number_field import CyclotomicField as CyclotomicField
+from sage.rings.polynomial.polynomial_quotient_ring import PolynomialQuotientRing_generic
+from sage.rings.power_series_ring import PowerSeriesRing_generic
+from sage.rings.quotient_ring import QuotientRing_generic
+from sage.schemes.affine.affine_space import AffineSpace_generic
+from sage.schemes.projective.projective_space import ProjectiveSpace_abstract
 from sage.arith.misc import (
     binomial as binomial,
     euler_phi as euler_phi,
@@ -192,11 +203,10 @@ from sage.rings.integer_ring import crt_basis as crt_basis
 from sage.rings.laurent_series_ring import LaurentSeriesRing as LaurentSeriesRing
 from sage.rings.number_field.number_field import (
     NumberField_generic,
-    NumberField_version2,
-    NumberFieldTower,
 )
 from sage.rings.polynomial.laurent_polynomial_ring import LaurentPolynomialRing_generic
 from sage.rings.polynomial.multi_polynomial import MPolynomial
+from sage.rings.polynomial.multi_polynomial_ring_base import MPolynomialRing_base
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.polynomial.polynomial_ring import (
     PolynomialRing_generic,
@@ -284,6 +294,23 @@ class _Factory_IntegerRing:
 IntegerRing: _Factory_IntegerRing
 
 class _Factory_PolynomialRing:
+    @overload
+    def __call__(
+        self, base_ring: Ring, n: int | Integer, names: str | list[str] | tuple[str, ...], *args: object, **kwds: object
+    ) -> MPolynomialRing_base: ...
+    @overload
+    def __call__(
+        self, base_ring: Ring, names: str, n: int | Integer, *args: object, **kwds: object
+    ) -> MPolynomialRing_base: ...
+    @overload
+    def __call__(
+        self, base_ring: Ring, names: list[str] | tuple[str, ...], *args: object, **kwds: object
+    ) -> MPolynomialRing_base: ...
+    @overload
+    def __call__(
+        self, base_ring: Ring, name1: str, name2: str, *names: str, **kwds: object
+    ) -> MPolynomialRing_base: ...
+    @overload
     def __call__(
         self, base_ring: Ring, *args: object, **kwds: object
     ) -> PolynomialRing_generic: ...
@@ -326,7 +353,7 @@ class _Factory_NumberField:
         *,
         latex_names: Polynomial | MPolynomial | None = ...,
         **kwds: ElementConstructorInput,
-    ) -> NumberField_version2 | NumberFieldTower: ...
+    ) -> NumberField_generic: ...
 
 NumberField: _Factory_NumberField
 
@@ -495,6 +522,77 @@ class _Factory_PermutationGroup:
     ) -> PermutationGroup_generic: ...
 
 PermutationGroup: _Factory_PermutationGroup
+
+class _Factory_Ideal:
+    def __call__(self, *args: object, **kwds: object) -> Ideal_generic: ...
+
+Ideal: _Factory_Ideal
+
+class _Factory_PowerSeriesRing:
+    def __call__(
+        self,
+        base_ring: Ring,
+        name: str | None = None,
+        arg2: object = None,
+        names: str | None = None,
+        default_prec: int | None = None,
+        sparse: bool = False,
+        implementation: str | None = None,
+    ) -> PowerSeriesRing_generic: ...
+
+PowerSeriesRing: _Factory_PowerSeriesRing
+
+class _Factory_PolynomialQuotientRing:
+    def __call__(
+        self, ring: Ring, polynomial: Polynomial, names: str | None = None
+    ) -> PolynomialQuotientRing_generic: ...
+
+PolynomialQuotientRing: _Factory_PolynomialQuotientRing
+
+class _Factory_QuotientRing:
+    def __call__(
+        self,
+        R: Ring,
+        I: object,
+        names: str | tuple[str, ...] | None = None,
+        **kwds: object,
+    ) -> QuotientRing_generic: ...
+
+QuotientRing: _Factory_QuotientRing
+
+class _Factory_FractionField:
+    def __call__(self, R: object, names: str | None = None) -> FractionField_generic: ...
+
+FractionField: _Factory_FractionField
+
+class _Factory_ProjectiveSpace:
+    def __call__(
+        self, n: int, R: object = None, names: str | tuple[str, ...] | None = None
+    ) -> ProjectiveSpace_abstract: ...
+
+ProjectiveSpace: _Factory_ProjectiveSpace
+
+class _Factory_AffineSpace:
+    def __call__(
+        self, n: int, R: object = None, names: str | tuple[str, ...] | None = None
+    ) -> AffineSpace_generic: ...
+
+AffineSpace: _Factory_AffineSpace
+
+class _Factory_QuaternionAlgebra:
+    def __call__(self, *args: object, **kwds: object) -> QuaternionAlgebra_abstract: ...
+
+QuaternionAlgebra: _Factory_QuaternionAlgebra
+
+class _Factory_AbelianGroup:
+    def __call__(self, *args: object, **kwds: object) -> AbelianGroup_class: ...
+
+AbelianGroup: _Factory_AbelianGroup
+
+class _Factory_AdditiveAbelianGroup:
+    def __call__(self, *args: object, **kwds: object) -> AdditiveAbelianGroup_class: ...
+
+AdditiveAbelianGroup: _Factory_AdditiveAbelianGroup
 
 # ---------------------------------------------------------------------------
 # High-frequency arithmetic/modular helper functions (yellow in VS Code)

@@ -9,6 +9,9 @@ from sage.categories.morphism import Morphism, SetMorphism
 from sage.categories.rings import Rings
 from sage.categories.sets_cat import Sets
 from sage.rings.integer import Integer
+from sage.rings.polynomial.multi_polynomial_ring_base import MPolynomialRing_base
+from sage.rings.polynomial.polynomial_ring import PolynomialRing_generic
+from sage.rings.power_series_ring import PowerSeriesRing_generic
 from sage.rings.ring import CommutativeRing, Ring
 from sage.structure.element import Element, RingElement
 from sage.structure.sage_object import SageCoercionAtom, SageObject
@@ -120,6 +123,12 @@ class Parent(CategoryObject, Generic[_E]):
     def __getitem__(self, n: int | Integer) -> _E: ...
     @overload
     def __getitem__(self, n: slice) -> list[_E]: ...
+    @overload
+    def __getitem__(self, n: str) -> PolynomialRing_generic: ...
+    @overload
+    def __getitem__(self, n: tuple[str, ...]) -> MPolynomialRing_base: ...
+    @overload
+    def __getitem__(self, n: list[str]) -> PowerSeriesRing_generic: ...
     def _is_valid_homomorphism_(
         self,
         codomain: Parent,

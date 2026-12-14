@@ -1,0 +1,3 @@
+from sage.structure.element import Element
+
+def lovasz_theta(graph: Element | int | str | bool | None) -> Element: ...

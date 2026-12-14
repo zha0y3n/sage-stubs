@@ -1,0 +1,6 @@
+
+class FiniteWeylGroups:
+    class ParentMethods:
+        ...
+    class ElementMethods:
+        ...

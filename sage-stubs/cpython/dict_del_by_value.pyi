@@ -1,0 +1,3 @@
+def test_del_dictitem_by_exact_value(
+    D: dict[object, object], value: object, h: int
+) -> None: ...

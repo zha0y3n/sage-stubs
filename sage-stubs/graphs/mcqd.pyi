@@ -1,0 +1,3 @@
+from sage.structure.element import Element
+
+def mcqd(G: Element | int | str | bool | None) -> Element: ...

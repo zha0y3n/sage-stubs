@@ -1,0 +1,3 @@
+from sage.structure.element import Element
+
+def unpickle_QuaternionAlgebra_v0() -> Element: ...

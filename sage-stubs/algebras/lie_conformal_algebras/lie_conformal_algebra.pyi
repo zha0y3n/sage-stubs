@@ -1,0 +1,6 @@
+from sage.structure.parent import Parent
+
+class LieConformalAlgebra(UniqueRepresentation, Parent):
+    ...
+
+class UniqueRepresentation: ...

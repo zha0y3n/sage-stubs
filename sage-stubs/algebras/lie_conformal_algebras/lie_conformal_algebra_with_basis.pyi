@@ -1,0 +1,6 @@
+
+
+class LieConformalAlgebraWithBasis(CombinatorialFreeModule):
+    ...
+
+class CombinatorialFreeModule: ...

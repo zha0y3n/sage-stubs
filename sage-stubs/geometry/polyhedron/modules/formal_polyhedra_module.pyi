@@ -1,0 +1,6 @@
+
+
+class FormalPolyhedraModule(CombinatorialFreeModule):
+    def degree_on_basis(self, m: int) -> int: ...
+
+class CombinatorialFreeModule: ...

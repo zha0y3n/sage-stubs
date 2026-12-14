@@ -1,0 +1,3 @@
+from sage.categories.category_singleton import Category_singleton
+
+class nCosphericalObjects(Category_singleton): ...

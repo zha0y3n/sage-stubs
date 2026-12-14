@@ -1,0 +1,9 @@
+from sage.rings.ring import Ring
+from sage.structure.element import Element
+
+def GroupAlgebra(G: Element | int | str | bool | None, R: Ring) -> Element: ...
+
+class GroupAlgebra_class(CombinatorialFreeModule):
+    def _coerce_map_from_(self, S: Element | int | str | bool | None) -> Element: ...
+
+class CombinatorialFreeModule: ...

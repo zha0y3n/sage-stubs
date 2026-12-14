@@ -1,0 +1,3 @@
+from sage.structure.element import Element
+
+def _mul_parent(self: Element, other: Element) -> Element: ...

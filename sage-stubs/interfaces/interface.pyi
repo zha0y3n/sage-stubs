@@ -1,0 +1,6 @@
+from sage.misc.fast_methods import WithEqualityById
+from sage.structure.parent import Parent
+
+class Interface(WithEqualityById, Parent):
+    def __init__(self, name: str) -> None: ...
+    def eval(self, x: str, **kwds: object) -> str: ...

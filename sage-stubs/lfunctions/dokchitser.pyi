@@ -1,0 +1,53 @@
+from collections.abc import Sequence
+from typing import Self
+
+from sage.structure.sage_object import SageObject
+from sage.interfaces.gp import Gp
+from sage.rings.complex_mpfr import ComplexNumber
+from sage.rings.integer import Integer
+from sage.rings.power_series_ring_element import PowerSeries
+
+class Dokchitser(SageObject):
+    conductor: int
+    gammaV: list[complex]
+    weight: float
+    eps: complex
+    poles: list[complex]
+    residues: list[complex] | str
+    prec: int
+
+    def __new__(cls, *args: object, **kwargs: object) -> Self: ...
+    def __init__(
+        self,
+        conductor: int,
+        gammaV: Sequence[complex],
+        weight: float,
+        eps: complex,
+        poles: Sequence[complex] | None = None,
+        residues: Sequence[complex] | str = ...,
+        prec: int = ...,
+        init: str | None = None,
+    ) -> None: ...
+    def __reduce__(self) -> tuple[object, ...]: ...
+    def _repr_(self) -> str: ...
+    def __del__(self) -> None: ...
+    def gp(self) -> Gp: ...
+    def cost(self, T: float = ...) -> Integer: ...
+    def num_coeffs(self, T: float = ...) -> Integer: ...
+    def init_coeffs(
+        self,
+        v: str | list[complex] | tuple[object, ...],
+        cutoff: float = ...,
+        w: str | list[complex] | tuple[complex, ...] | None = None,
+        pari_precode: str = ...,
+        max_imaginary_part: float = ...,
+        max_asymp_coeffs: int = ...,
+    ) -> None: ...
+    def _clear_value_cache(self) -> None: ...
+    def __call__(self, s: complex, c: float | None = None) -> ComplexNumber: ...
+    def derivative(self, s: complex, k: int = ...) -> ComplexNumber: ...
+    def taylor_series(
+        self, a: complex = ..., k: int = ..., var: str = ...
+    ) -> PowerSeries: ...
+    def check_functional_equation(self, T: float = ...) -> ComplexNumber: ...
+    def set_coeff_growth(self, coefgrow: str) -> None: ...

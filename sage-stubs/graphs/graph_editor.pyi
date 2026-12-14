@@ -1,0 +1,3 @@
+from sage.structure.element import Element
+
+def graph_editor(graph: Element | int | str | bool | None) -> Element: ...

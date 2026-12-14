@@ -1,0 +1,3 @@
+from sage.structure.element import Element
+
+def bandwidth(G: Element | int | str | bool | None, k: int) -> Element: ...

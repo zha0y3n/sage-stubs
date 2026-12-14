@@ -1,0 +1,13 @@
+
+
+class CutNode:
+    ...
+
+class LinearSubclassesIter:
+    ...
+
+class LinearSubclasses:
+    ...
+
+class MatroidExtensions(LinearSubclasses):
+    ...

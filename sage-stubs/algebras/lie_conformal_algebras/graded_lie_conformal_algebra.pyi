@@ -1,0 +1,6 @@
+
+
+class GradedLieConformalAlgebra(LieConformalAlgebraWithStructureCoefficients):
+    ...
+
+class LieConformalAlgebraWithStructureCoefficients: ...

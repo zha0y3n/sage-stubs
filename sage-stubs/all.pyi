@@ -239,6 +239,7 @@ from sage.rings.integer_ring import crt_basis as crt_basis
 from sage.rings.number_field.number_field import CyclotomicField as CyclotomicField
 from sage.rings.number_field.number_field import (
     NumberField_generic,
+    NumberField_quadratic,
 )
 from sage.rings.number_field.number_field_element_quadratic import (
     NumberFieldElement_quadratic,
@@ -444,7 +445,7 @@ class _Factory_QuadraticField:
         embedding: Map | Morphism | Element | bool | complex = ...,
         latex_name: str = ...,
         **args: ElementConstructorInput,
-    ) -> NumberField_generic: ...
+    ) -> NumberField_quadratic: ...
 
 QuadraticField: _Factory_QuadraticField
 

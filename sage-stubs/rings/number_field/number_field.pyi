@@ -424,7 +424,7 @@ class NumberField_absolute(NumberField_generic):
     def __iter__(self) -> Iterator[NumberFieldElement]: ...
 
 class NumberField_cyclotomic(
-    NumberField_cyclotomic, NumberField_absolute, AbstractNumberField_cyclotomic
+    NumberField_absolute, AbstractNumberField_cyclotomic
 ):
     def __init__(
         self,
@@ -473,7 +473,7 @@ class NumberField_cyclotomic(
     def _gap_init_(self) -> str: ...
 
 class NumberField_quadratic(
-    NumberField_quadratic, NumberField_absolute, AbstractNumberField_quadratic
+    NumberField_absolute, AbstractNumberField_quadratic
 ):
     def __init__(
         self,
@@ -562,8 +562,8 @@ def QuadraticField(
     embedding: Map | Morphism | None = ...,
     latex_name: str = ...,
     **args: ElementConstructorInput,
-) -> NumberField_generic: ...
-def GaussianField() -> NumberField_generic: ...
+) -> NumberField_quadratic: ...
+def GaussianField() -> NumberField_quadratic: ...
 
 class CyclotomicFieldFactory(UniqueFactory):
     def create_key(

@@ -1,7 +1,7 @@
 from typing import overload
 
 from sage.categories.category import Category
-from sage.rings.integer import Int, Integer
+from sage.rings.integer import Int
 from sage.rings.polynomial.multi_polynomial_ring_base import MPolynomialRing_base
 from sage.rings.polynomial.polynomial_ring import PolynomialRing_generic
 from sage.rings.ring import Ring
@@ -16,7 +16,25 @@ def PolynomialRing(base_ring: Ring, names: list[str] | tuple[str, ...], *args: o
 @overload
 def PolynomialRing(base_ring: Ring, name1: str, name2: str, *names: str, **kwds: object) -> MPolynomialRing_base: ...
 @overload
-def PolynomialRing(base_ring: Ring, *args: object, **kwds: object) -> PolynomialRing_generic: ...
+def PolynomialRing(
+    base_ring: Ring,
+    name: str,
+    *,
+    sparse: bool = ...,
+    order: str = ...,
+    implementation: str | None = ...,
+) -> PolynomialRing_generic: ...
+@overload
+def PolynomialRing(
+    base_ring: Ring,
+    *,
+    names: str = ...,
+    sparse: bool = ...,
+    order: str = ...,
+    implementation: str | None = ...,
+) -> PolynomialRing_generic: ...
+@overload
+def PolynomialRing(base_ring: Ring, *args: object, **kwds: object) -> PolynomialRing_generic | MPolynomialRing_base: ...
 
 def unpickle_PolynomialRing(base_ring: Ring, arg1: object = None, arg2: object = None, sparse: bool = False) -> PolynomialRing_generic: ...
 def polynomial_default_category(base_ring_category: Category, n_variables: int) -> Category: ...

@@ -1,17 +1,55 @@
-from sage.rings.integer import Integer
-from sage.rings.rational import Rational
-from sage.rings.ring import Ring
-from sage.structure.element import RingElement
+from collections.abc import Sequence
+from typing import overload
 
-
-from sage.schemes.curves.projective_curve import ProjectivePlaneCurve
-from sage.schemes.elliptic_curves.ell_generic import EllipticCurve_generic
+from sage.rings.finite_rings.element_base import FiniteRingElement
+from sage.rings.finite_rings.finite_field_base import FiniteField
+from sage.rings.integer import Int
+from sage.rings.number_field.number_field import NumberField_generic
 from sage.rings.polynomial.polynomial_element import Polynomial
+from sage.rings.rational import Rational
+from sage.rings.rational_field import RationalField
+from sage.rings.ring import Field, Ring
+from sage.schemes.elliptic_curves.ell_field import EllipticCurve_field
+from sage.schemes.elliptic_curves.ell_finite_field import EllipticCurve_finite_field
+from sage.schemes.elliptic_curves.ell_generic import EllipticCurve_generic
+from sage.schemes.elliptic_curves.ell_number_field import EllipticCurve_number_field
+from sage.schemes.elliptic_curves.ell_rational_field import EllipticCurve_rational_field
 from sage.schemes.generic.algebraic_scheme import AlgebraicScheme
-from sage.schemes.generic.scheme import Scheme
 from sage.schemes.projective.projective_point import ProjectivePoint
 
 class EllipticCurveFactory:
+    @overload
+    def __call__(
+        self, K: FiniteField, *args: object, **kwds: object
+    ) -> EllipticCurve_finite_field: ...
+    @overload
+    def __call__(
+        self, K: RationalField, *args: object, **kwds: object
+    ) -> EllipticCurve_rational_field: ...
+    @overload
+    def __call__(
+        self, label: str, *args: object, **kwds: object
+    ) -> EllipticCurve_rational_field: ...
+    @overload
+    def __call__(
+        self, K: NumberField_generic, *args: object, **kwds: object
+    ) -> EllipticCurve_number_field: ...
+    @overload
+    def __call__(
+        self, K: Field, *args: object, **kwds: object
+    ) -> EllipticCurve_field: ...
+    @overload
+    def __call__(
+        self, data: Sequence[FiniteRingElement], *args: object, **kwds: object
+    ) -> EllipticCurve_finite_field: ...
+    @overload
+    def __call__(
+        self, data: Sequence[Int | Rational], *args: object, **kwds: object
+    ) -> EllipticCurve_rational_field: ...
+    @overload
+    def __call__(
+        self, *args: object, **kwds: object
+    ) -> EllipticCurve_generic: ...
     def create_key_and_extra_args(
         self,
         x: object = ...,

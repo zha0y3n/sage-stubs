@@ -1,5 +1,5 @@
 from sage.rings.finite_rings.finite_field_base import FiniteField
-from sage.rings.integer import Integer
+from sage.rings.integer import Int
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.structure.factory import (
     FactoryArgument,
@@ -9,7 +9,7 @@ from sage.structure.factory import (
     UniqueFactory,
 )
 
-class FiniteFieldFactory(UniqueFactory):
+class FiniteFieldFactory(UniqueFactory[FactoryCacheKey, FiniteField, bool]):
     def __init__(self, *args: FactoryArgument, **kwds: FactoryArgument) -> None: ...
     def create_key_and_extra_args(
         self, *args: FactoryArgument, **kwds: FactoryArgument
@@ -19,9 +19,9 @@ class FiniteFieldFactory(UniqueFactory):
     ) -> FiniteField: ...
 
 def GF(
-    q: Integer,
+    q: Int,
     name: str = "a",
-    modulus: int | Polynomial | None = None,
+    modulus: Int | str | Polynomial | None = None,
     proof: bool = True,
     **kwds: FactoryArgument,
 ) -> FiniteField: ...

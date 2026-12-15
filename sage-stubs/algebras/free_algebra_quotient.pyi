@@ -13,7 +13,7 @@ from sage.modules.free_module import FreeModule_generic
 from sage.modules.free_module_element import FreeModuleElement
 from sage.monoids.free_monoid import FreeMonoid
 from sage.monoids.free_monoid_element import FreeMonoidElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import RingElement
 from sage.structure.parent import ElementConstructorInput, Parent
 from sage.structure.unique_representation import UniqueRepresentation
@@ -80,7 +80,7 @@ class FreeAlgebraQuotient(
     def _repr_(self) -> str: ...
     def gen(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> FreeAlgebraQuotientElement[_Coefficient]: ...
     def gens(self) -> tuple[FreeAlgebraQuotientElement[_Coefficient], ...]: ...
     def ngens(self) -> int: ...

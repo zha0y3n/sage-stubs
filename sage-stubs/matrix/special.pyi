@@ -4,7 +4,7 @@ from typing import ParamSpec, TypeVar, overload
 from sage.matrix.matrix import Matrix
 from sage.matrix.matrix_space import MatrixSpace
 from sage.modules.free_module_element import FreeModuleElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.rational import Rational
 from sage.structure.element import RingElement
@@ -44,8 +44,8 @@ def column_matrix(
 ) -> Matrix[RingElement]: ...
 def random_matrix(
     ring: Parent[_Scalar],
-    nrows: int | Integer,
-    ncols: int | Integer | None = ...,
+    nrows: Int,
+    ncols: Int | None = ...,
     algorithm: str = ...,
     implementation: str | type[Matrix[_Scalar]] | None = ...,
     *args: object,
@@ -61,7 +61,7 @@ def diagonal_matrix(
 @overload
 def diagonal_matrix(
     arg0: Parent[_Scalar],
-    arg1: int | Integer,
+    arg1: Int,
     arg2: Iterable[_Scalar | ElementConstructorInput],
     sparse: bool = ...,
 ) -> Matrix[_Scalar]: ...
@@ -74,7 +74,7 @@ def diagonal_matrix(
 ) -> Matrix[_Scalar]: ...
 @overload
 def diagonal_matrix(
-    arg0: int | Integer,
+    arg0: Int,
     arg1: Iterable[ElementConstructorInput],
     arg2: None = ...,
     sparse: bool = ...,
@@ -82,69 +82,69 @@ def diagonal_matrix(
 @overload
 def identity_matrix(
     ring: Parent[_Scalar],
-    n: int | Integer = ...,
+    n: Int = ...,
     sparse: bool = ...,
 ) -> Matrix[_Scalar]: ...
 @overload
 def identity_matrix(
-    ring: int | Integer,
-    n: int | Integer = ...,
+    ring: Int,
+    n: Int = ...,
     sparse: bool = ...,
 ) -> Matrix[Integer]: ...
 @overload
 def lehmer(
     ring: Parent[_Scalar],
-    n: int | Integer = ...,
+    n: Int = ...,
 ) -> Matrix[_Scalar]: ...
 @overload
 def lehmer(
-    ring: int | Integer,
-    n: int | Integer = ...,
+    ring: Int,
+    n: Int = ...,
 ) -> Matrix[Rational]: ...
 @overload
 def zero_matrix(
     ring: Parent[_Scalar],
-    nrows: int | Integer | None = ...,
-    ncols: int | Integer | None = ...,
+    nrows: Int | None = ...,
+    ncols: Int | None = ...,
     sparse: bool = ...,
 ) -> Matrix[_Scalar]: ...
 @overload
 def zero_matrix(
-    ring: int | Integer,
-    nrows: int | Integer | None = ...,
-    ncols: int | Integer | None = ...,
+    ring: Int,
+    nrows: Int | None = ...,
+    ncols: Int | None = ...,
     sparse: bool = ...,
 ) -> Matrix[Integer]: ...
 @overload
 def ones_matrix(
     ring: Parent[_Scalar],
-    nrows: int | Integer | None = ...,
-    ncols: int | Integer | None = ...,
+    nrows: Int | None = ...,
+    ncols: Int | None = ...,
     sparse: bool = ...,
 ) -> Matrix[_Scalar]: ...
 @overload
 def ones_matrix(
-    ring: int | Integer,
-    nrows: int | Integer | None = ...,
-    ncols: int | Integer | None = ...,
+    ring: Int,
+    nrows: Int | None = ...,
+    ncols: Int | None = ...,
     sparse: bool = ...,
 ) -> Matrix[Integer]: ...
 @overload
 def elementary_matrix(
     arg0: MatrixSpace[_Scalar],
-    arg1: int | Integer | None = ...,
+    arg1: Int | None = ...,
     **kwds: ElementConstructorInput,
 ) -> Matrix[_Scalar]: ...
 @overload
 def elementary_matrix(
     arg0: Parent[_Scalar],
-    arg1: int | Integer | None = ...,
+    arg1: Int | None = ...,
     **kwds: ElementConstructorInput,
 ) -> Matrix[_Scalar]: ...
 @overload
 def elementary_matrix(
-    arg0: int | Integer,
-    arg1: int | Integer | None = ...,
+    arg0: Int,
+    arg1: Int | None = ...,
     **kwds: ElementConstructorInput,
 ) -> Matrix[Integer]: ...
 def circulant(
@@ -158,8 +158,7 @@ def block_matrix(
         | MatrixBlock[_Scalar]
         | Sequence[MatrixBlock[_Scalar]]
         | Sequence[Sequence[MatrixBlock[_Scalar]]]
-        | int
-        | Integer
+        | Int
     ),
     **kwds: object,
 ) -> Matrix[_Scalar]: ...
@@ -178,7 +177,7 @@ def block_diagonal_matrix(
 ) -> Matrix[_Scalar]: ...
 def jordan_block(
     eigenvalue: _Scalar,
-    size: int | Integer,
+    size: Int,
     sparse: bool = ...,
 ) -> Matrix[_Scalar]: ...
 def companion_matrix(
@@ -187,22 +186,22 @@ def companion_matrix(
 ) -> Matrix[RingElement]: ...
 def random_rref_matrix(
     parent: MatrixSpace[_Scalar],
-    num_pivots: int | Integer,
+    num_pivots: Int,
 ) -> Matrix[_Scalar]: ...
 def random_echelonizable_matrix(
     parent: MatrixSpace[_Scalar],
-    rank: int | Integer,
-    upper_bound: int | Integer | None = ...,
-    max_tries: int | Integer = ...,
+    rank: Int,
+    upper_bound: Int | None = ...,
+    max_tries: Int = ...,
 ) -> Matrix[_Scalar]: ...
 def random_subspaces_matrix(
     parent: MatrixSpace[_Scalar],
-    rank: int | Integer | None = ...,
+    rank: Int | None = ...,
 ) -> Matrix[_Scalar]: ...
 def random_unimodular_matrix(
     parent: MatrixSpace[_Scalar],
-    upper_bound: int | Integer | None = ...,
-    max_tries: int | Integer = ...,
+    upper_bound: Int | None = ...,
+    max_tries: Int = ...,
 ) -> Matrix[_Scalar]: ...
 def random_unitary_matrix(
     parent: MatrixSpace[_Scalar],
@@ -213,40 +212,40 @@ def random_bistochastic_matrix(
 def random_diagonalizable_matrix(
     parent: MatrixSpace[_Scalar],
     eigenvalues: Sequence[_Scalar] | None = ...,
-    dimensions: Sequence[int | Integer] | None = ...,
+    dimensions: Sequence[Int] | None = ...,
 ) -> Matrix[_Scalar]: ...
 @overload
 def vector_on_axis_rotation_matrix(
     v: VectorData[_Scalar],
-    i: int | Integer,
+    i: Int,
     ring: Parent[_Scalar],
 ) -> Matrix[_Scalar]: ...
 @overload
 def vector_on_axis_rotation_matrix(
     v: Sequence[ElementConstructorInput] | FreeModuleElement[RingElement],
-    i: int | Integer,
+    i: Int,
     ring: None = ...,
 ) -> Matrix[RingElement]: ...
 @overload
 def ith_to_zero_rotation_matrix(
     v: VectorData[_Scalar],
-    i: int | Integer,
+    i: Int,
     ring: Parent[_Scalar],
 ) -> Matrix[_Scalar]: ...
 @overload
 def ith_to_zero_rotation_matrix(
     v: Sequence[ElementConstructorInput] | FreeModuleElement[RingElement],
-    i: int | Integer,
+    i: Int,
     ring: None = ...,
 ) -> Matrix[RingElement]: ...
 @overload
 def hilbert(
-    dim: int | Integer,
+    dim: Int,
     ring: Parent[_Scalar],
 ) -> Matrix[_Scalar]: ...
 @overload
 def hilbert(
-    dim: int | Integer,
+    dim: Int,
     ring: None = ...,
 ) -> Matrix[Rational]: ...
 @overload

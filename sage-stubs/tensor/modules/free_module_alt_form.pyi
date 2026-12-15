@@ -1,6 +1,6 @@
 from typing import TypeAlias
 
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import Element, Expression
 from sage.tensor.modules.alternating_contr_tensor import AlternatingContrTensor
 from sage.tensor.modules.comp import CompFullyAntiSym, Components
@@ -16,7 +16,7 @@ class FreeModuleAltForm(FreeModuleTensor):
     def __init__(
         self,
         fmodule: FiniteRankFreeModule,
-        degree: int | Integer,
+        degree: Int,
         name: str | None = ...,
         latex_name: str | None = ...,
     ) -> None: ...

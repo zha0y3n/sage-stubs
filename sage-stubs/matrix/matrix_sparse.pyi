@@ -4,7 +4,7 @@ from typing import Generic, Literal, Self, TypeVar, overload
 from sage.categories.morphism import Morphism
 from sage.matrix.matrix import Matrix
 from sage.modules.free_module_element import FreeModuleElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.rational import Rational
 from sage.structure.element import Element, RingElement
@@ -94,8 +94,8 @@ class Matrix_sparse(
     def density(self) -> int | Rational: ...
     def matrix_from_rows_and_columns(
         self,
-        rows: Iterable[int | Integer],
-        columns: Iterable[int | Integer],
+        rows: Iterable[Int],
+        columns: Iterable[Int],
     ) -> Self: ...
     def augment(
         self,

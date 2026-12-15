@@ -11,7 +11,7 @@ from sage.modules.free_module import FreeModule_generic
 from sage.plot.graphics import Graphics
 from sage.plot.plot3d.base import Graphics3d
 from sage.rings.infinity import AnInfinity, PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import Element, RingElement, Vector
 from sage.structure.parent import ElementConstructorInput, Parent
 from sage.structure.sequence import Sequence_generic
@@ -59,7 +59,7 @@ def vector(
 @overload
 def vector(
     arg0: Parent[_Scalar],
-    arg1: int | Integer,
+    arg1: Int,
     arg2: VectorEntries | FreeModuleElement[_Scalar] | None = ...,
     sparse: bool | None = ...,
     immutable: bool = ...,
@@ -79,37 +79,37 @@ free_module_element = vector
 def prepare(
     v: VectorEntries,
     R: Parent[_Scalar],
-    degree: int | Integer | None = ...,
+    degree: Int | None = ...,
 ) -> tuple[Sequence_generic, Parent[_Scalar]]: ...
 @overload
 def prepare(
     v: VectorEntries,
     R: None,
-    degree: int | Integer | None = ...,
+    degree: Int | None = ...,
 ) -> tuple[Sequence_generic, Parent[RingElement]]: ...
 
 @overload
 def zero_vector(
-    arg0: int | Integer,
+    arg0: Int,
     arg1: None = ...,
 ) -> FreeModuleElement[Integer]: ...
 @overload
 def zero_vector(
     arg0: Parent[_Scalar],
-    arg1: int | Integer,
+    arg1: Int,
 ) -> FreeModuleElement[_Scalar]: ...
 
 @overload
 def random_vector(
-    ring: int | Integer,
-    degree: int | Integer | None = ...,
+    ring: Int,
+    degree: Int | None = ...,
     *args: object,
     **kwds: object,
 ) -> FreeModuleElement[Integer]: ...
 @overload
 def random_vector(
     ring: Parent[_Scalar],
-    degree: int | Integer,
+    degree: Int,
     *args: object,
     **kwds: object,
 ) -> FreeModuleElement[_Scalar]: ...
@@ -118,26 +118,26 @@ def random_vector(
 def make_FreeModuleElement_generic_dense(
     parent: FreeModule_generic[_Scalar],
     entries: Sequence[ElementConstructorInput],
-    degree: int | Integer,
+    degree: Int,
 ) -> FreeModuleElement_generic_dense[_Scalar]: ...
 
 def make_FreeModuleElement_generic_dense_v1(
     parent: FreeModule_generic[_Scalar],
     entries: Sequence[ElementConstructorInput],
-    degree: int | Integer,
+    degree: Int,
     immutable: bool,
 ) -> FreeModuleElement_generic_dense[_Scalar]: ...
 
 def make_FreeModuleElement_generic_sparse(
     parent: FreeModule_generic[_Scalar],
-    entries: Mapping[int | Integer, ElementConstructorInput],
-    degree: int | Integer,
+    entries: Mapping[Int, ElementConstructorInput],
+    degree: Int,
 ) -> FreeModuleElement_generic_sparse[_Scalar]: ...
 
 def make_FreeModuleElement_generic_sparse_v1(
     parent: FreeModule_generic[_Scalar],
-    entries: Mapping[int | Integer, ElementConstructorInput],
-    degree: int | Integer,
+    entries: Mapping[Int, ElementConstructorInput],
+    degree: Int,
     immutable: bool,
 ) -> FreeModuleElement_generic_sparse[_Scalar]: ...
 
@@ -164,8 +164,8 @@ class FreeModuleElement(Vector[_Scalar], Generic[_Scalar]):
     ) -> SageInputExpression: ...
     def numerical_approx(
         self,
-        prec: int | Integer | None = ...,
-        digits: int | Integer | None = ...,
+        prec: Int | None = ...,
+        digits: Int | None = ...,
         algorithm: str | None = ...,
     ) -> FreeModuleElement[RingElement]: ...
     def row(self) -> Matrix[_Scalar]: ...
@@ -188,16 +188,16 @@ class FreeModuleElement(Vector[_Scalar], Generic[_Scalar]):
     ) -> RingElement: ...
     def _richcmp_(self, right: FreeModuleElement[_Scalar], op: int) -> bool: ...
     @overload
-    def __getitem__(self, i: int | Integer) -> _Scalar: ...
+    def __getitem__(self, i: Int) -> _Scalar: ...
     @overload
     def __getitem__(self, i: slice) -> FreeModuleElement[_Scalar]: ...
-    def get(self, i: int | Integer) -> _Scalar: ...
+    def get(self, i: Int) -> _Scalar: ...
     def __setitem__(
         self,
-        i: int | Integer | slice,
+        i: Int | slice,
         value: ElementConstructorInput | Sequence[ElementConstructorInput],
     ) -> None: ...
-    def set(self, i: int | Integer, value: ElementConstructorInput) -> None: ...
+    def set(self, i: Int, value: ElementConstructorInput) -> None: ...
     def __invert__(self) -> NoReturn: ...
     def __len__(self) -> int: ...
     def __mod__(self, p: ElementConstructorInput) -> Self: ...
@@ -205,12 +205,12 @@ class FreeModuleElement(Vector[_Scalar], Generic[_Scalar]):
     def list(self, copy: bool = ...) -> list[_Scalar]: ...
     def list_from_positions(
         self,
-        positions: Iterable[int | Integer],
+        positions: Iterable[Int],
     ) -> list[_Scalar]: ...
     def lift(self) -> FreeModuleElement[RingElement]: ...
     def lift_centered(self) -> FreeModuleElement[RingElement]: ...
     def __pos__(self) -> Self: ...
-    def __pow__(self, n: int | Integer, dummy: None = ...) -> NoReturn: ...
+    def __pow__(self, n: Int, dummy: None = ...) -> NoReturn: ...
     def _repr_(self) -> str: ...
     def _maple_init_(self) -> str: ...
     def degree(self) -> int: ...
@@ -227,7 +227,7 @@ class FreeModuleElement(Vector[_Scalar], Generic[_Scalar]):
         xmin: RingElement | float = ...,
         xmax: RingElement | float = ...,
         eps: RingElement | float | None = ...,
-        res: int | Integer | None = ...,
+        res: Int | None = ...,
         connect: bool = ...,
         **kwds: object,
     ) -> Graphics: ...
@@ -342,8 +342,8 @@ class FreeModuleElement(Vector[_Scalar], Generic[_Scalar]):
     @overload
     def __mul__(self, right: Matrix[_Scalar]) -> Self: ...
     @overload
-    def __mul__(self, right: _Scalar | int | Integer) -> Self: ...
-    def __rmul__(self, left: _Scalar | int | Integer) -> Self: ...
+    def __mul__(self, right: _Scalar | Int) -> Self: ...
+    def __rmul__(self, left: _Scalar | Int) -> Self: ...
 
 
 class FreeModuleElement_generic_dense(FreeModuleElement[_Scalar], Generic[_Scalar]):
@@ -379,7 +379,7 @@ class FreeModuleElement_generic_sparse(FreeModuleElement[_Scalar], Generic[_Scal
     def __init__(
         self,
         parent: FreeModule_generic[_Scalar],
-        entries: Mapping[int | Integer, ElementConstructorInput]
+        entries: Mapping[Int, ElementConstructorInput]
         | Sequence[ElementConstructorInput] = ...,
         coerce: bool = ...,
         copy: bool = ...,
@@ -404,7 +404,7 @@ class FreeModuleElement_generic_sparse(FreeModuleElement[_Scalar], Generic[_Scal
         tuple[FreeModule_generic[_Scalar], dict[int, _Scalar], int, bool],
     ]: ...
     @overload
-    def __getitem__(self, i: int | Integer) -> _Scalar: ...
+    def __getitem__(self, i: Int) -> _Scalar: ...
     @overload
     def __getitem__(self, i: slice) -> FreeModuleElement[_Scalar]: ...
     def denominator(self) -> Integer: ...

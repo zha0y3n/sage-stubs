@@ -21,7 +21,7 @@ from sage.modules.ore_module_element import OreModuleElement
 from sage.modules.submodule_helper import SubmoduleHelper
 from sage.rings.derivation import RingDerivation
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.ore_polynomial_element import OrePolynomial
 from sage.rings.polynomial.ore_polynomial_ring import OrePolynomialRing
 from sage.structure.element import Element, ModuleElement, RingElement
@@ -118,7 +118,7 @@ class OreModule(
     @overload
     def _element_constructor_(
         self,
-        x: FreeModuleInput[_Scalar] | int | Integer = ...,
+        x: FreeModuleInput[_Scalar] | Int = ...,
         coerce: bool = ...,
         copy: bool = ...,
         check: bool = ...,
@@ -158,7 +158,7 @@ class OreModule(
     def over_fraction_field(self) -> OreModule[RingElement]: ...
     def basis(self) -> list[OreModuleElement[_Scalar]]: ...
     def gens(self) -> list[OreModuleElement[_Scalar]]: ...
-    def gen(self, i: int | Integer = ...) -> OreModuleElement[_Scalar]: ...
+    def gen(self, i: Int = ...) -> OreModuleElement[_Scalar]: ...
     def _an_element_(self) -> OreModuleElement[_Scalar]: ...
     def random_element(
         self,

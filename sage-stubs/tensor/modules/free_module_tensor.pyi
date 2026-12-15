@@ -1,7 +1,7 @@
 from collections.abc import Iterable, Sequence
 from typing import TypeAlias, overload
 
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import Element, Expression, ModuleElementWithMutability
 from sage.tensor.modules.comp import (
     CompFullyAntiSym,
@@ -33,7 +33,7 @@ class FreeModuleTensor(ModuleElementWithMutability):
     def __init__(
         self,
         fmodule: FiniteRankFreeModule,
-        tensor_type: _TensorType | Sequence[int | Integer],
+        tensor_type: _TensorType | Sequence[Int],
         name: str | None = ...,
         latex_name: str | None = ...,
         sym: _Symmetry = ...,
@@ -102,9 +102,9 @@ class FreeModuleTensor(ModuleElementWithMutability):
         pos2: int = ...,
         using: PseudoRiemannianMetric | SymplecticForm | PoissonTensorField | None = ...,
     ) -> FreeModuleTensor | _Scalar: ...
-    def contract(self, *args: int | Integer | FreeModuleTensor) -> FreeModuleTensor | _Scalar: ...
-    def symmetrize(self, *pos: int | Integer, basis: FreeModuleBasis | None = ...) -> FreeModuleTensor: ...
-    def antisymmetrize(self, *pos: int | Integer, basis: FreeModuleBasis | None = ...) -> FreeModuleTensor: ...
+    def contract(self, *args: Int | FreeModuleTensor) -> FreeModuleTensor | _Scalar: ...
+    def symmetrize(self, *pos: Int, basis: FreeModuleBasis | None = ...) -> FreeModuleTensor: ...
+    def antisymmetrize(self, *pos: Int, basis: FreeModuleBasis | None = ...) -> FreeModuleTensor: ...
 
 from sage.tensor.modules.ext_pow_free_module import ExtPowerDualFreeModule, ExtPowerFreeModule
 from sage.tensor.modules.tensor_free_module import TensorFreeModule

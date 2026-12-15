@@ -3,7 +3,7 @@ from typing import Generic, Literal, TypeVar
 
 from sage.modules.free_module import FreeModule_ambient_field
 from sage.modules.free_module_element import FreeModuleElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import FieldElement
 from sage.structure.formal_sum import FormalSum
 from sage.structure.parent import ElementConstructorInput, Parent
@@ -18,12 +18,12 @@ type TensorMultiIndex = tuple[int | Integer, ...]
 
 
 def symmetrized_coordinate_sums(
-    dim: int | Integer,
-    n: int | Integer,
+    dim: Int,
+    n: Int,
 ) -> tuple[FormalSum, ...]: ...
 def antisymmetrized_coordinate_sums(
-    dim: int | Integer,
-    n: int | Integer,
+    dim: Int,
+    n: Int,
 ) -> tuple[FormalSum, ...]: ...
 
 
@@ -35,7 +35,7 @@ class VectorCollection(
         self,
         vector_collection: Collection[VectorInput[_Scalar]],
         base_ring: Parent[_Scalar],
-        dim: int | Integer,
+        dim: Int,
     ) -> None: ...
     def vectors(self) -> tuple[FreeModuleElement[_Scalar], ...]: ...
     def n_vectors(self) -> int: ...
@@ -49,11 +49,11 @@ class TensorOperation(VectorCollection[_Scalar], Generic[_Scalar]):
     ) -> None: ...
     def _init_product_vectors(
         self,
-        indices: Sequence[int | Integer],
+        indices: Sequence[Int],
     ) -> int: ...
     def _init_power_operation_vectors(
         self,
-        indices: Sequence[int | Integer],
+        indices: Sequence[Int],
         linear_combinations: Iterable[FormalSum],
     ) -> int | None: ...
     def _init_product(self) -> None: ...
@@ -61,7 +61,7 @@ class TensorOperation(VectorCollection[_Scalar], Generic[_Scalar]):
     def _init_antisymmetric(self) -> None: ...
     def index_map(
         self,
-        *indices: int | Integer | Sequence[int | Integer],
+        *indices: Int | Sequence[Int],
     ) -> int | None: ...
     def preimage(self) -> KeysView[TensorMultiIndex]: ...
     def codomain(self) -> ValuesView[int | None]: ...

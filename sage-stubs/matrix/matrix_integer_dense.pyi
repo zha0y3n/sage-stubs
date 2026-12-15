@@ -13,7 +13,7 @@ from sage.modules.free_module_element import FreeModuleElement
 from sage.modules.vector_integer_dense import Vector_integer_dense
 from sage.rings.fraction_field_element import FractionFieldElement
 from sage.rings.ideal import Ideal_generic
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.structure.element import Expression, RingElement, Vector
 from sage.structure.element import Matrix as MatrixElement
@@ -52,14 +52,14 @@ class Matrix_integer_dense(Matrix_dense[Integer]):
     @overload
     def __mul__(self, other: Vector[Integer]) -> Vector[Integer]: ...
     @overload
-    def __mul__(self, other: int | Integer) -> Matrix_integer_dense: ...
+    def __mul__(self, other: Int) -> Matrix_integer_dense: ...
     # The reflected slot runs the same element.pyx:3615 body.
     @overload
     def __rmul__(self, other: MatrixElement[Integer]) -> Matrix_integer_dense: ...
     @overload
     def __rmul__(self, other: Vector[Integer]) -> Vector[Integer]: ...
     @overload
-    def __rmul__(self, other: int | Integer) -> Matrix_integer_dense: ...
+    def __rmul__(self, other: Int) -> Matrix_integer_dense: ...
     def __copy__(self) -> Self: ...
     def __bool__(self) -> bool: ...
     def is_one(self) -> bool: ...
@@ -69,12 +69,12 @@ class Matrix_integer_dense(Matrix_dense[Integer]):
     # whose element class is Vector_integer_dense.
     def row(
         self,
-        i: int | Integer,
+        i: Int,
         from_list: bool = ...,
     ) -> Vector_integer_dense: ...
     def column(
         self,
-        i: int | Integer,
+        i: Int,
         from_list: bool = ...,
     ) -> Vector_integer_dense: ...
     def transpose(self) -> Self: ...
@@ -86,14 +86,14 @@ class Matrix_integer_dense(Matrix_dense[Integer]):
     ) -> Self: ...
     def insert_row(
         self,
-        index: int | Integer,
-        row: Sequence[int | Integer] | FreeModuleElement[Integer],
+        index: Int,
+        row: Sequence[Int] | FreeModuleElement[Integer],
     ) -> Self: ...
     def __neg__(self) -> Self: ...
     @overload
     def __pow__(
         self,
-        n: int | Integer,
+        n: Int,
         dummy: None = ...,
     ) -> Self | Matrix_rational_dense: ...
     @overload
@@ -127,7 +127,7 @@ class Matrix_integer_dense(Matrix_dense[Integer]):
     def pivots(self) -> tuple[int, ...]: ...
     def prod_of_row_sums(
         self,
-        cols: Iterable[int | Integer],
+        cols: Iterable[Int],
     ) -> Integer: ...
     @overload
     def echelon_form(
@@ -136,7 +136,7 @@ class Matrix_integer_dense(Matrix_dense[Integer]):
         proof: bool | None = ...,
         include_zero_rows: bool = ...,
         transformation: Literal[False] = ...,
-        D: int | Integer | None = ...,
+        D: Int | None = ...,
     ) -> Self: ...
     @overload
     def echelon_form(
@@ -145,7 +145,7 @@ class Matrix_integer_dense(Matrix_dense[Integer]):
         proof: bool | None,
         include_zero_rows: bool,
         transformation: Literal[True],
-        D: int | Integer | None = ...,
+        D: Int | None = ...,
     ) -> tuple[Self, Self]: ...
     @overload
     def echelon_form(
@@ -154,7 +154,7 @@ class Matrix_integer_dense(Matrix_dense[Integer]):
         proof: bool | None = ...,
         include_zero_rows: bool = ...,
         transformation: bool = ...,
-        D: int | Integer | None = ...,
+        D: Int | None = ...,
     ) -> Self | tuple[Self, Self]: ...
     @overload
     def echelon_form(
@@ -170,7 +170,7 @@ class Matrix_integer_dense(Matrix_dense[Integer]):
         proof: bool | None = ...,
         include_zero_rows: bool = ...,
         transformation: Literal[False] = ...,
-        D: int | Integer | None = ...,
+        D: Int | None = ...,
     ) -> Self: ...
     @overload
     def hermite_form(
@@ -179,7 +179,7 @@ class Matrix_integer_dense(Matrix_dense[Integer]):
         proof: bool | None,
         include_zero_rows: bool,
         transformation: Literal[True],
-        D: int | Integer | None = ...,
+        D: Int | None = ...,
     ) -> tuple[Self, Self]: ...
     @overload
     def hermite_form(
@@ -235,14 +235,14 @@ class Matrix_integer_dense(Matrix_dense[Integer]):
     @overload
     def frobenius_form(
         self,
-        flag: int | Integer = ...,
+        flag: Int = ...,
         var: str = ...,
     ) -> (
         Self | _List[Polynomial] | tuple[Matrix_rational_dense, Matrix_rational_dense]
     ): ...
     def saturation(
         self,
-        p: int | Integer = ...,
+        p: Int = ...,
         proof: bool | None = ...,
         max_dets: int = ...,
     ) -> Self: ...
@@ -337,7 +337,7 @@ class Matrix_integer_dense(Matrix_dense[Integer]):
     def image(self) -> FreeModule_generic[Integer]: ...
     def rational_reconstruction(
         self,
-        N: int | Integer,
+        N: Int,
     ) -> Matrix_rational_dense: ...
     def inverse(self) -> Matrix_rational_dense: ...
     __invert__ = inverse
@@ -399,8 +399,8 @@ class Matrix_integer_dense(Matrix_dense[Integer]):
     def randomize(
         self,
         density: float = ...,
-        x: int | Integer | None = ...,
-        y: int | Integer | None = ...,
+        x: Int | None = ...,
+        y: Int | None = ...,
         distribution: str | None = ...,
         nonzero: bool = ...,
     ) -> None: ...
@@ -419,10 +419,10 @@ class Matrix_integer_dense(Matrix_dense[Integer]):
     ) -> SingularElement: ...
     def p_minimal_polynomials(
         self,
-        p: int | Integer,
-        s_max: int | Integer | None = ...,
+        p: Int,
+        s_max: Int | None = ...,
     ) -> dict[int, Polynomial]: ...
-    def null_ideal(self, b: int | Integer = ...) -> Ideal_generic: ...
+    def null_ideal(self, b: Int = ...) -> Ideal_generic: ...
     def integer_valued_polynomials_generators(
         self,
     ) -> tuple[Polynomial, _List[Polynomial | FractionFieldElement]]: ...

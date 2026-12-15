@@ -17,7 +17,7 @@ from sage.categories.homset import Homset
 from sage.matrix.matrix0 import Matrix
 from sage.modules.free_module_element import FreeModuleElement
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import FieldElement, Vector
 from sage.structure.parent import Parent
 from sage.structure.unique_representation import UniqueRepresentation
@@ -133,8 +133,8 @@ class FiniteDimensionalAlgebra(
     def zero(self) -> FiniteDimensionalAlgebraElement[_Scalar]: ...
     def random_element(
         self,
-        *args: int | Integer,
-        **kwargs: int | Integer | bool | str,
+        *args: Int,
+        **kwargs: Int | bool | str,
     ) -> FiniteDimensionalAlgebraElement[_Scalar]: ...
     def _is_valid_homomorphism_(
         self,

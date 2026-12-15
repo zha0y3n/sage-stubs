@@ -10,7 +10,7 @@ from sage.matrix.matrix_space import MatrixIndexKeys, MatrixSpace
 from sage.modules.free_module_element import FreeModuleElement
 from sage.modules.vector_integer_dense import Vector_integer_dense
 from sage.modules.with_basis.morphism import ModuleMorphism
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.integer_ring import IntegerRing_class
 from sage.rings.rational import Rational
 from sage.rings.rational_field import RationalField
@@ -83,8 +83,8 @@ class _MatrixConstructor(Protocol):
     def __call__(
         self,
         base_ring: IntegerRing_class,
-        nrows: int | Integer | _IntegerEntries = ...,
-        ncols: int | Integer | _IntegerEntries = ...,
+        nrows: Int | _IntegerEntries = ...,
+        ncols: Int | _IntegerEntries = ...,
         entries: _IntegerEntries = ...,
         *,
         sparse: Literal[False] = ...,
@@ -96,8 +96,8 @@ class _MatrixConstructor(Protocol):
     def __call__(
         self,
         base_ring: RationalField,
-        nrows: int | Integer | MatrixEntries[Rational] | ElementConstructorInput = ...,
-        ncols: int | Integer | MatrixEntries[Rational] | ElementConstructorInput = ...,
+        nrows: Int | MatrixEntries[Rational] | ElementConstructorInput = ...,
+        ncols: Int | MatrixEntries[Rational] | ElementConstructorInput = ...,
         entries: MatrixEntries[Rational] | ElementConstructorInput = ...,
         *,
         sparse: Literal[False] = ...,
@@ -109,8 +109,8 @@ class _MatrixConstructor(Protocol):
     def __call__(
         self,
         base_ring: Parent[_Scalar],
-        nrows: int | Integer | MatrixIndexKeys | MatrixEntries[_Scalar] | None = ...,
-        ncols: int | Integer | MatrixIndexKeys | MatrixEntries[_Scalar] | None = ...,
+        nrows: Int | MatrixIndexKeys | MatrixEntries[_Scalar] | None = ...,
+        ncols: Int | MatrixIndexKeys | MatrixEntries[_Scalar] | None = ...,
         entries: MatrixEntries[_Scalar] | ElementConstructorInput = ...,
         *,
         sparse: bool | None = ...,
@@ -125,8 +125,8 @@ class _MatrixConstructor(Protocol):
         entries: MatrixEntries[RingElement],
         *,
         base_ring: None = ...,
-        nrows: int | Integer | MatrixIndexKeys | None = ...,
-        ncols: int | Integer | MatrixIndexKeys | None = ...,
+        nrows: Int | MatrixIndexKeys | None = ...,
+        ncols: Int | MatrixIndexKeys | None = ...,
         sparse: bool | None = ...,
         row_keys: None = ...,
         column_keys: None = ...,
@@ -136,8 +136,8 @@ class _MatrixConstructor(Protocol):
     @overload
     def __call__(
         self,
-        nrows: int | Integer = ...,
-        ncols: int | Integer | MatrixEntries[RingElement] | None = ...,
+        nrows: Int = ...,
+        ncols: Int | MatrixEntries[RingElement] | None = ...,
         entries: MatrixEntries[RingElement] | ElementConstructorInput = ...,
         *,
         base_ring: None = ...,
@@ -151,8 +151,8 @@ class _MatrixConstructor(Protocol):
     def random(
         self,
         ring: Parent[_Scalar],
-        nrows: int | Integer,
-        ncols: int | Integer | None = ...,
+        nrows: Int,
+        ncols: Int | None = ...,
         algorithm: str = ...,
         implementation: str | type[MatrixClass[_Scalar]] | None = ...,
         *args: object,
@@ -167,33 +167,33 @@ class _MatrixConstructor(Protocol):
     ) -> MatrixClass[RingElement]: ...
     def identity(
         self,
-        ring: Parent[_Scalar] | int | Integer,
-        n: int | Integer = ...,
+        ring: Parent[_Scalar] | Int,
+        n: Int = ...,
         sparse: bool = ...,
     ) -> MatrixClass[_Scalar]: ...
     def lehmer(
         self,
-        ring: Parent[_Scalar] | int | Integer,
-        n: int | Integer = ...,
+        ring: Parent[_Scalar] | Int,
+        n: Int = ...,
     ) -> MatrixClass[_Scalar]: ...
     def zero(
         self,
-        ring: Parent[_Scalar] | int | Integer,
-        nrows: int | Integer | None = ...,
-        ncols: int | Integer | None = ...,
+        ring: Parent[_Scalar] | Int,
+        nrows: Int | None = ...,
+        ncols: Int | None = ...,
         sparse: bool = ...,
     ) -> MatrixClass[_Scalar]: ...
     def ones(
         self,
-        ring: Parent[_Scalar] | int | Integer,
-        nrows: int | Integer | None = ...,
-        ncols: int | Integer | None = ...,
+        ring: Parent[_Scalar] | Int,
+        nrows: Int | None = ...,
+        ncols: Int | None = ...,
         sparse: bool = ...,
     ) -> MatrixClass[_Scalar]: ...
     def elementary(
         self,
-        arg0: MatrixSpace[_Scalar] | Parent[_Scalar] | int | Integer,
-        arg1: int | Integer | None = ...,
+        arg0: MatrixSpace[_Scalar] | Parent[_Scalar] | Int,
+        arg1: Int | None = ...,
         **kwds: ElementConstructorInput,
     ) -> MatrixClass[_Scalar]: ...
     def circulant(
@@ -210,7 +210,7 @@ class _MatrixConstructor(Protocol):
     def jordan_block(
         self,
         eigenvalue: _Scalar,
-        size: int | Integer,
+        size: Int,
         sparse: bool = ...,
     ) -> MatrixClass[_Scalar]: ...
     def companion(
@@ -219,25 +219,25 @@ class _MatrixConstructor(Protocol):
     def random_rref(
         self,
         parent: MatrixSpace[_Scalar],
-        num_pivots: int | Integer,
+        num_pivots: Int,
     ) -> MatrixClass[_Scalar]: ...
     def random_echelonizable(
         self,
         parent: MatrixSpace[_Scalar],
-        rank: int | Integer,
-        upper_bound: int | Integer | None = ...,
-        max_tries: int | Integer = ...,
+        rank: Int,
+        upper_bound: Int | None = ...,
+        max_tries: Int = ...,
     ) -> MatrixClass[_Scalar]: ...
     def random_subspaces(
         self,
         parent: MatrixSpace[_Scalar],
-        rank: int | Integer | None = ...,
+        rank: Int | None = ...,
     ) -> MatrixClass[_Scalar]: ...
     def random_unimodular(
         self,
         parent: MatrixSpace[_Scalar],
-        upper_bound: int | Integer | None = ...,
-        max_tries: int | Integer = ...,
+        upper_bound: Int | None = ...,
+        max_tries: Int = ...,
     ) -> MatrixClass[_Scalar]: ...
     def random_unitary(self, parent: MatrixSpace[_Scalar]) -> MatrixClass[_Scalar]: ...
     def random_bistochastic(
@@ -247,23 +247,23 @@ class _MatrixConstructor(Protocol):
         self,
         parent: MatrixSpace[_Scalar],
         eigenvalues: Sequence[_Scalar] | None = ...,
-        dimensions: Sequence[int | Integer] | None = ...,
+        dimensions: Sequence[Int] | None = ...,
     ) -> MatrixClass[_Scalar]: ...
     def vector_on_axis_rotation(
         self,
         v: Sequence[ElementConstructorInput] | FreeModuleElement[_Scalar],
-        i: int | Integer,
+        i: Int,
         ring: Parent[_Scalar] | None = ...,
     ) -> MatrixClass[_Scalar]: ...
     def ith_to_zero_rotation(
         self,
         v: Sequence[ElementConstructorInput] | FreeModuleElement[_Scalar],
-        i: int | Integer,
+        i: Int,
         ring: Parent[_Scalar] | None = ...,
     ) -> MatrixClass[_Scalar]: ...
     def hilbert(
         self,
-        dim: int | Integer,
+        dim: Int,
         ring: Parent[_Scalar] | None = ...,
     ) -> MatrixClass[_Scalar]: ...
     def vandermonde(

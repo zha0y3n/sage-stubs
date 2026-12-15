@@ -9,7 +9,7 @@ from sage.modules.free_module_element import FreeModuleElement
 from sage.modules.module import Module
 from sage.modules.quotient_module import FreeModule_ambient_field_quotient
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import RingElement
 from sage.structure.indexed_generators import IndexedGenerators
 from sage.structure.parent import ElementConstructorInput, Parent
@@ -146,7 +146,7 @@ class FPModule(
     gens = generators
     def generator(
         self,
-        index: int | Integer,
+        index: Int,
     ) -> FPElement[_AlgebraElement, _GroundElement]: ...
     gen = generator
     def relations(
@@ -160,7 +160,7 @@ class FPModule(
     ]: ...
     def relation(
         self,
-        index: int | Integer,
+        index: Int,
     ) -> FreeGradedModuleElement[
         _AlgebraElement,
         _GroundElement,

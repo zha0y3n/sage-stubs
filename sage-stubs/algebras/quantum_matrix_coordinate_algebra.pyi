@@ -8,7 +8,7 @@ from sage.monoids.indexed_free_monoid import (
     IndexedFreeAbelianMonoidElement,
 )
 from sage.modules.with_basis.indexed_element import IndexedFreeModuleElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.ring import CommutativeRing
 from sage.sets.family import AbstractFamily
 from sage.structure.element import CommutativeRingElement
@@ -60,7 +60,7 @@ class QuantumMatrixCoordinateAlgebra_abstract(
     def __init__(
         self,
         gp_indices: Iterable[QuantumGenerator],
-        n: int | Integer,
+        n: Int,
         q: _Scalar,
         bar: Callable[[_Scalar], _Scalar] | None,
         R: CommutativeRing,
@@ -113,16 +113,16 @@ class QuantumMatrixCoordinateAlgebra(
     @staticmethod
     def __classcall_private__(
         cls: type[QuantumMatrixCoordinateAlgebra[_Scalar]],
-        m: int | Integer,
-        n: int | Integer | None = ...,
+        m: Int,
+        n: Int | None = ...,
         q: _Scalar | None = ...,
         bar: Callable[[_Scalar], _Scalar] | None = ...,
         R: CommutativeRing | None = ...,
     ) -> QuantumMatrixCoordinateAlgebra[_Scalar]: ...
     def __init__(
         self,
-        m: int | Integer,
-        n: int | Integer,
+        m: Int,
+        n: Int,
         q: _Scalar,
         bar: Callable[[_Scalar], _Scalar] | None,
         R: CommutativeRing,
@@ -144,14 +144,14 @@ class QuantumGL(
     @staticmethod
     def __classcall_private__(
         cls: type[QuantumGL[_Scalar]],
-        n: int | Integer,
+        n: Int,
         q: _Scalar | None = ...,
         bar: Callable[[_Scalar], _Scalar] | None = ...,
         R: CommutativeRing | None = ...,
     ) -> QuantumGL[_Scalar]: ...
     def __init__(
         self,
-        n: int | Integer,
+        n: Int,
         q: _Scalar,
         bar: Callable[[_Scalar], _Scalar] | None,
         R: CommutativeRing,
@@ -170,8 +170,8 @@ class QuantumGL(
     ) -> QuantumMatrixElement[_Scalar]: ...
     def _antipode_on_generator(
         self,
-        i: int | Integer,
-        j: int | Integer,
+        i: Int,
+        j: Int,
     ) -> QuantumMatrixElement[_Scalar]: ...
     def antipode_on_basis(
         self,

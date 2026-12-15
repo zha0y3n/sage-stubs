@@ -6,7 +6,7 @@ from sage.combinat.free_module import CombinatorialFreeModule
 from sage.modules.free_module import FreeModule_ambient
 from sage.modules.free_module_element import FreeModuleElement
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import RingElement
 from sage.structure.parent import ElementConstructorInput, Parent
 
@@ -135,7 +135,7 @@ class FreeGradedModule(
     __getitem__ = vector_presentation
     def generator(
         self,
-        index: int | Integer,
+        index: Int,
     ) -> FreeGradedModuleElement[
         _AlgebraElement,
         _GroundElement,

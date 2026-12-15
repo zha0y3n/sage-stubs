@@ -8,7 +8,7 @@ from sage.groups.finitely_presented import FinitelyPresentedGroup
 from sage.homology.chain_complex import ChainComplex_class
 from sage.modules.quotient_module import QuotientModule_free_ambient
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import Element, RingElement
 from sage.topology.simplicial_set import (
     AbstractSimplex_class,
@@ -86,7 +86,7 @@ class SimplicialSets(Category_singleton):
             def is_simply_connected(self) -> bool: ...
             def connectivity(
                 self,
-                max_dim: int | Integer | None = ...,
+                max_dim: Int | None = ...,
             ) -> Integer | PlusInfinity: ...
 
         class Finite(CategoryWithAxiom):

@@ -2,7 +2,7 @@ from collections.abc import Callable, Iterable, Sequence
 from typing import Literal, overload
 
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 
 type SteenrodBasisName = Literal[
     "milnor",
@@ -66,7 +66,7 @@ type GenericAtomicMonomial = tuple[
 
 def get_basis_name(
     basis: str,
-    p: int | Integer,
+    p: Int,
     generic: bool | None = ...,
 ) -> SteenrodBasisName: ...
 
@@ -81,21 +81,21 @@ def is_valid_profile(
 def is_valid_profile(
     profile: OddPrimaryProfile,
     truncation_type: TruncationType,
-    p: int | Integer = ...,
+    p: Int = ...,
     generic: Literal[True] | None = ...,
 ) -> bool: ...
 @overload
 def is_valid_profile(
     profile: SteenrodProfile,
     truncation_type: TruncationType,
-    p: int | Integer = ...,
+    p: Int = ...,
     generic: bool | None = ...,
 ) -> bool: ...
 
 @overload
 def normalize_profile(
     profile: ModTwoProfileInput,
-    precision: int | Integer | None = ...,
+    precision: Int | None = ...,
     truncation_type: TruncationInput = ...,
     p: Literal[2] = ...,
     generic: Literal[False] | None = ...,
@@ -103,17 +103,17 @@ def normalize_profile(
 @overload
 def normalize_profile(
     profile: OddPrimaryProfileInput,
-    precision: int | Integer | None = ...,
+    precision: Int | None = ...,
     truncation_type: TruncationInput = ...,
-    p: int | Integer = ...,
+    p: Int = ...,
     generic: Literal[True] | None = ...,
 ) -> tuple[OddPrimaryProfile, TruncationType]: ...
 @overload
 def normalize_profile(
     profile: SteenrodProfileInput,
-    precision: int | Integer | None = ...,
+    precision: Int | None = ...,
     truncation_type: TruncationInput = ...,
-    p: int | Integer = ...,
+    p: Int = ...,
     generic: bool | None = ...,
 ) -> tuple[SteenrodProfile, TruncationType]: ...
 
@@ -142,12 +142,12 @@ def wall_long_mono_to_string(
 def arnonA_mono_to_string(
     mono: PairMonomial,
     latex: bool = ...,
-    p: int | Integer = ...,
+    p: Int = ...,
 ) -> str: ...
 def arnonA_long_mono_to_string(
     mono: PairMonomial,
     latex: bool = ...,
-    p: int | Integer = ...,
+    p: Int = ...,
 ) -> str: ...
 def pst_mono_to_string(
     mono: PairMonomial | GenericAtomicMonomial,
@@ -161,10 +161,10 @@ def comm_mono_to_string(
 ) -> str: ...
 def comm_long_mono_to_string(
     mono: PairMonomial | GenericAtomicMonomial,
-    p: int | Integer,
+    p: Int,
     latex: bool = ...,
     generic: bool = ...,
 ) -> str: ...
 def convert_perm(
-    m: Iterable[int | Integer],
+    m: Iterable[Int],
 ) -> list[int]: ...

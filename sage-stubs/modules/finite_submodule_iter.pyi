@@ -3,7 +3,7 @@ from typing import Generic, Self, TypeVar
 
 from sage.matrix.matrix0 import Matrix
 from sage.modules.free_module_element import FreeModuleElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import ModuleElement, RingElement
 
 _Element = TypeVar("_Element", bound=ModuleElement, default=ModuleElement)
@@ -16,7 +16,7 @@ class FiniteZZsubmodule_iterator(
     def __init__(
         self,
         basis: Sequence[_Element],
-        order: Sequence[int | Integer] | None = ...,
+        order: Sequence[Int] | None = ...,
         coset_rep: _Element | None = ...,
         immutable: bool = ...,
     ) -> None: ...

@@ -10,7 +10,7 @@ from sage.matrix.matrix_space import MatrixData, MatrixSpace
 from sage.matrix.matrix_sparse import Matrix_sparse
 from sage.modules.free_module_element import FreeModuleElement
 from sage.modules.vector_integer_dense import Vector_integer_dense
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.polynomial_integer_dense_flint import (
     Polynomial_integer_dense_flint,
 )
@@ -68,11 +68,11 @@ class Matrix_integer_sparse(Matrix_sparse[Integer]):
     # Modular reduction and rational reconstruction
     def _mod_int(
         self,
-        modulus: int | Integer,
+        modulus: Int,
     ) -> Matrix_modn_sparse: ...
     def rational_reconstruction(
         self,
-        N: int | Integer,
+        N: Int,
     ) -> Matrix_rational_sparse: ...
 
     # Integer normal forms and exact invariants
@@ -164,6 +164,6 @@ class Matrix_integer_sparse(Matrix_sparse[Integer]):
     ) -> tuple[Vector_integer_dense, Integer]: ...
     def _solve_matrix_linbox(
         self,
-        mat: Matrix[Integer] | Sequence[Sequence[int | Integer]],
+        mat: Matrix[Integer] | Sequence[Sequence[Int]],
         algorithm: LinboxSolveAlgorithm = ...,
     ) -> tuple[Matrix_integer_dense, Vector_integer_dense]: ...

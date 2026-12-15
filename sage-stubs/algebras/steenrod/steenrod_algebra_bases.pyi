@@ -12,7 +12,7 @@ from sage.algebras.steenrod.steenrod_algebra_misc import (
 )
 from sage.matrix.matrix0 import Matrix
 from sage.rings.finite_rings.element_base import FiniteRingElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 
 type SteenrodGenericFlag = bool | Literal["auto"]
 type IntegerTuple = tuple[int | Integer, ...]
@@ -27,21 +27,21 @@ type SteenrodBasisKey = (
 type SteenrodBasis = tuple[SteenrodBasisKey, ...]
 
 def convert_to_milnor_matrix(
-    n: int | Integer,
+    n: Int,
     basis: str,
-    p: int | Integer = ...,
+    p: Int = ...,
     generic: SteenrodGenericFlag = ...,
 ) -> Matrix[FiniteRingElement]: ...
 def convert_from_milnor_matrix(
-    n: int | Integer,
+    n: Int,
     basis: str,
-    p: int | Integer = ...,
+    p: Int = ...,
     generic: SteenrodGenericFlag = ...,
 ) -> Matrix[FiniteRingElement]: ...
 def steenrod_algebra_basis(
-    n: int | Integer,
+    n: Int,
     basis: str = ...,
-    p: int | Integer = ...,
+    p: Int = ...,
     *,
     profile: ModTwoProfile | OddPrimaryProfile | None = ...,
     truncation_type: TruncationType | None = ...,
@@ -49,18 +49,18 @@ def steenrod_algebra_basis(
     **kwds: object,
 ) -> SteenrodBasis: ...
 def restricted_partitions(
-    n: int | Integer,
-    l: Sequence[int | Integer],
+    n: Int,
+    l: Sequence[Int],
     no_repeats: bool = ...,
 ) -> Iterator[list[int | Integer]]: ...
 def xi_degrees(
-    n: int | Integer,
-    p: int | Integer = ...,
+    n: Int,
+    p: Int = ...,
     reverse: bool = ...,
 ) -> list[int | Integer]: ...
 def milnor_basis(
-    n: int | Integer,
-    p: int | Integer = ...,
+    n: Int,
+    p: Int = ...,
     *,
     profile: ModTwoProfile | OddPrimaryProfile | None = ...,
     truncation_type: TruncationType | None = ...,
@@ -68,24 +68,24 @@ def milnor_basis(
     **kwds: object,
 ) -> tuple[MilnorBasisKey, ...]: ...
 def serre_cartan_basis(
-    n: int | Integer,
-    p: int | Integer = ...,
-    bound: int | Integer = ...,
+    n: Int,
+    p: Int = ...,
+    bound: Int = ...,
     **kwds: object,
 ) -> tuple[SerreCartanBasisKey, ...]: ...
 def atomic_basis(
-    n: int | Integer,
+    n: Int,
     basis: str,
     **kwds: object,
 ) -> tuple[PairMonomial, ...]: ...
 def arnonC_basis(
-    n: int | Integer,
-    bound: int | Integer = ...,
+    n: Int,
+    bound: Int = ...,
 ) -> tuple[IntegerTuple, ...]: ...
 def atomic_basis_odd(
-    n: int | Integer,
+    n: Int,
     basis: str,
-    p: int | Integer,
+    p: Int,
     *,
     profile: OddPrimaryProfile | None = ...,
     truncation_type: TruncationType | None = ...,
@@ -93,8 +93,8 @@ def atomic_basis_odd(
     **kwds: object,
 ) -> tuple[GenericAtomicMonomial, ...]: ...
 def steenrod_basis_error_check(
-    dim: int | Integer,
-    p: int | Integer,
+    dim: Int,
+    p: Int,
     *,
     generic: bool | None = ...,
     **kwds: object,

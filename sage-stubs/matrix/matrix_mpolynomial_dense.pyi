@@ -4,7 +4,7 @@ from sage.matrix.matrix import Matrix
 from sage.matrix.matrix_generic_dense import Matrix_generic_dense
 from sage.rings.fraction_field_element import FractionFieldElement
 from sage.rings.ideal import Ideal_generic
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.multi_polynomial import MPolynomial
 
 
@@ -46,7 +46,7 @@ class Matrix_mpolynomial_dense(Matrix_generic_dense[MPolynomial]):
     ) -> tuple[int | Integer, ...] | None: ...
     def _fitting_ideal(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> Ideal_generic: ...
     def determinant(
         self,

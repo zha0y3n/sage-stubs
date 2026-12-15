@@ -3,7 +3,7 @@ from typing import Generic, Literal, TypeVar, overload
 from sage.algebras.clifford_algebra import ExteriorAlgebraIdeal
 from sage.algebras.clifford_algebra_element import CliffordAlgebraElement
 from sage.data_structures.bitset import FrozenBitset
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import RingElement
 
 _Scalar = TypeVar(
@@ -17,7 +17,7 @@ class GBElement(Generic[_Scalar]):
         self,
         x: CliffordAlgebraElement[_Scalar],
         ls: FrozenBitset,
-        n: int | Integer,
+        n: Int,
     ) -> None: ...
     def __hash__(self) -> int: ...
     def __richcmp__(

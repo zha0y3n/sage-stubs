@@ -13,7 +13,7 @@ from sage.modules.free_module import (
 )
 from sage.modules.quotient_module import FreeModule_ambient_field_quotient
 from sage.rings.infinity import MinusInfinity, PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.sets.set import Set_generic
 from sage.structure.element import FieldElement, RingElement
 from sage.structure.parent import Parent
@@ -25,7 +25,7 @@ _NewRingScalar = TypeVar("_NewRingScalar", bound=RingElement)
 
 
 def MultiFilteredVectorSpace(
-    arg: int | Integer | Mapping[_Key, FilteredVectorSpace_class[_Scalar]],
+    arg: Int | Mapping[_Key, FilteredVectorSpace_class[_Scalar]],
     base_ring: Parent[_Scalar] | None = ...,
     check: bool = ...,
 ) -> MultiFilteredVectorSpace_class[_Key, _Scalar]: ...
@@ -38,7 +38,7 @@ class MultiFilteredVectorSpace_class(
     def __init__(
         self,
         base_ring: Parent[_Scalar],
-        dim: int | Integer,
+        dim: Int,
         filtrations: Mapping[_Key, FilteredVectorSpace_class[_Scalar]],
         check: bool = ...,
     ) -> None: ...
@@ -97,20 +97,20 @@ class MultiFilteredVectorSpace_class(
     ) -> MultiFilteredVectorSpace_class[_Key, _Scalar]: ...
     def exterior_power(
         self,
-        n: int | Integer,
+        n: Int,
     ) -> MultiFilteredVectorSpace_class[_Key, _Scalar]: ...
     def wedge(
         self,
-        n: int | Integer,
+        n: Int,
     ) -> MultiFilteredVectorSpace_class[_Key, _Scalar]: ...
     def symmetric_power(
         self,
-        n: int | Integer,
+        n: Int,
     ) -> MultiFilteredVectorSpace_class[_Key, _Scalar]: ...
     def dual(self) -> MultiFilteredVectorSpace_class[_Key, _Scalar]: ...
     def shift(
         self,
-        deg: int | Integer,
+        deg: Int,
     ) -> MultiFilteredVectorSpace_class[_Key, _Scalar]: ...
     def random_deformation(
         self,

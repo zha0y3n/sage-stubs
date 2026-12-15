@@ -16,7 +16,7 @@ from sage.modules.free_module import (
     FreeModule_submodule_with_basis_pid,
 )
 from sage.modules.free_module_element import FreeModuleElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import FieldElement, RingElement
 from sage.structure.parent import ElementConstructorInput, Parent
 
@@ -40,7 +40,7 @@ type InnerProductMatrix[_Scalar: RingElement] = (
 @overload
 def FreeQuadraticModule(
     base_ring: Parent[_FieldScalar],
-    rank: int | Integer,
+    rank: Int,
     inner_product_matrix: InnerProductMatrix[_FieldScalar],
     sparse: bool = ...,
     inner_product_ring: None = ...,
@@ -48,7 +48,7 @@ def FreeQuadraticModule(
 @overload
 def FreeQuadraticModule(
     base_ring: Parent[_Scalar],
-    rank: int | Integer,
+    rank: Int,
     inner_product_matrix: InnerProductMatrix[_Scalar],
     sparse: bool = ...,
     inner_product_ring: Parent | None = ...,
@@ -56,7 +56,7 @@ def FreeQuadraticModule(
 
 def QuadraticSpace(
     K: Parent[_FieldScalar],
-    dimension: int | Integer,
+    dimension: Int,
     inner_product_matrix: InnerProductMatrix[_FieldScalar],
     sparse: bool = ...,
 ) -> FreeQuadraticModule_ambient_field[_FieldScalar]: ...
@@ -70,8 +70,8 @@ class FreeQuadraticModule_generic(
     def __init__(
         self,
         base_ring: Parent[_Scalar],
-        rank: int | Integer,
-        degree: int | Integer,
+        rank: Int,
+        degree: Int,
         inner_product_matrix: Matrix[_Scalar],
         sparse: bool = ...,
     ) -> None: ...
@@ -140,7 +140,7 @@ class FreeQuadraticModule_ambient(
     def __init__(
         self,
         base_ring: Parent[_Scalar],
-        rank: int | Integer,
+        rank: Int,
         inner_product_matrix: Matrix[_Scalar],
         sparse: bool = ...,
     ) -> None: ...

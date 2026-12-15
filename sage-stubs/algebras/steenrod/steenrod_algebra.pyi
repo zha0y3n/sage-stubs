@@ -8,7 +8,7 @@ from sage.modules.with_basis.morphism import ModuleMorphism
 from sage.rings.finite_rings.element_base import FiniteRingElement
 from sage.rings.finite_rings.finite_field_base import FiniteField
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.sets.family import AbstractFamily
 
 
@@ -58,7 +58,7 @@ def SteenrodAlgebra(
 ) -> SteenrodAlgebra_generic: ...
 @overload
 def SteenrodAlgebra(
-    p: int | Integer = ...,
+    p: Int = ...,
     basis: str = ...,
     generic: SteenrodGenericFlag = ...,
     **kwds: object,
@@ -67,17 +67,17 @@ def SteenrodAlgebra(
 
 @overload
 def AA(
-    n: int | Integer | None = ...,
+    n: Int | None = ...,
     p: Literal[2] = ...,
 ) -> SteenrodAlgebra_mod_two: ...
 @overload
 def AA(
-    n: int | Integer | None = ...,
-    p: int | Integer = ...,
+    n: Int | None = ...,
+    p: Int = ...,
 ) -> SteenrodAlgebra_generic | SteenrodAlgebra_mod_two: ...
 
 
-def Sq(*nums: int | Integer) -> SteenrodAlgebra_mod_two.Element: ...
+def Sq(*nums: Int) -> SteenrodAlgebra_mod_two.Element: ...
 
 
 class SteenrodAlgebra_generic(CombinatorialFreeModule):
@@ -116,20 +116,20 @@ class SteenrodAlgebra_generic(CombinatorialFreeModule):
     @staticmethod
     def __classcall__(
         class_: type[SteenrodAlgebra_generic],
-        p: int | Integer = ...,
+        p: Int = ...,
         basis: str = ...,
         **kwds: object,
     ) -> SteenrodAlgebra_generic: ...
     def __init__(
         self,
-        p: int | Integer = ...,
+        p: Int = ...,
         basis: str = ...,
         **kwds: object,
     ) -> None: ...
     def base_ring(self) -> FiniteField: ...
     def free_graded_module(
         self,
-        generator_degrees: Iterable[int | Integer],
+        generator_degrees: Iterable[Int],
         names: str | Sequence[str] | None = ...,
     ) -> SteenrodFreeModule: ...
     def _basis_key_iterator(self) -> Iterator[SteenrodBasisKey]: ...
@@ -142,12 +142,12 @@ class SteenrodAlgebra_generic(CombinatorialFreeModule):
     def _latex_term(self, t: SteenrodBasisKey) -> str: ...
     def profile(
         self,
-        i: int | Integer,
-        component: int | Integer = ...,
+        i: Int,
+        component: Int = ...,
     ) -> SteenrodProfileValue: ...
     def homogeneous_component(
         self,
-        n: int | Integer,
+        n: Int,
     ) -> CombinatorialFreeModule: ...
     __getitem__ = homogeneous_component
     def one_basis(self) -> SteenrodBasisKey: ...
@@ -160,13 +160,13 @@ class SteenrodAlgebra_generic(CombinatorialFreeModule):
     def term(
         self,
         index: SteenrodBasisKey,
-        coeff: FiniteRingElement | int | Integer = ...,
+        coeff: FiniteRingElement | Int = ...,
     ) -> SteenrodAlgebra_generic.Element: ...
     def _from_dict(
         self,
         d: Mapping[
             SteenrodBasisKey,
-            FiniteRingElement | int | Integer,
+            FiniteRingElement | Int,
         ],
         coerce: bool = ...,
         remove_zeros: bool = ...,
@@ -225,7 +225,7 @@ class SteenrodAlgebra_generic(CombinatorialFreeModule):
     def __contains__(self, x: object) -> bool: ...
     def basis(
         self,
-        d: int | Integer | None = ...,
+        d: Int | None = ...,
     ) -> AbstractFamily: ...
     def _check_profile_on_basis(
         self,
@@ -233,29 +233,29 @@ class SteenrodAlgebra_generic(CombinatorialFreeModule):
     ) -> bool: ...
     def P(
         self,
-        *nums: int | Integer,
+        *nums: Int,
     ) -> SteenrodAlgebra_generic.Element: ...
     def Q_exp(
         self,
-        *nums: int | Integer,
+        *nums: Int,
     ) -> SteenrodAlgebra_generic.Element: ...
     def Q(
         self,
-        *nums: int | Integer,
+        *nums: Int,
     ) -> SteenrodAlgebra_generic.Element: ...
     def _an_element_(self) -> SteenrodAlgebra_generic.Element: ...
     def an_element(self) -> SteenrodAlgebra_generic.Element: ...
     def pst(
         self,
-        s: int | Integer,
-        t: int | Integer,
+        s: Int,
+        t: Int,
     ) -> SteenrodAlgebra_generic.Element: ...
     def ngens(self) -> int | Integer | PlusInfinity: ...
     def gens(self) -> AbstractFamily: ...
     algebra_generators = gens
     def gen(
         self,
-        i: int | Integer = ...,
+        i: Int = ...,
     ) -> SteenrodAlgebra_generic.Element: ...
     def is_commutative(self) -> bool: ...
     def is_finite(self) -> bool: ...
@@ -272,7 +272,7 @@ class SteenrodAlgebra_generic(CombinatorialFreeModule):
 class SteenrodAlgebra_mod_two(SteenrodAlgebra_generic):
     def Sq(
         self,
-        *nums: int | Integer,
+        *nums: Int,
     ) -> SteenrodAlgebra_mod_two.Element: ...
 
 

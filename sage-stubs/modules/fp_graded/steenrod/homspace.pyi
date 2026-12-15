@@ -13,7 +13,7 @@ from sage.modules.fp_graded.steenrod.morphism import (
     SteenrodFreeModuleMorphism,
 )
 from sage.rings.finite_rings.element_base import FiniteRingElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import RingElement
 
 type SteenrodModule = SteenrodFPModule | SteenrodFreeModule
@@ -38,11 +38,11 @@ class SteenrodFPModuleHomspace(
     ) -> SteenrodFPModuleMorphism: ...
     def an_element(
         self,
-        n: int | Integer = ...,
+        n: Int = ...,
     ) -> SteenrodFPModuleMorphism: ...
     def basis_elements(
         self,
-        n: int | Integer,
+        n: Int,
     ) -> list[SteenrodFPModuleMorphism]: ...
     def zero(self) -> SteenrodFPModuleMorphism: ...
     def identity(self) -> SteenrodFPModuleMorphism: ...
@@ -65,11 +65,11 @@ class SteenrodFreeModuleHomspace(
     ) -> SteenrodFreeModuleMorphism: ...
     def an_element(
         self,
-        n: int | Integer = ...,
+        n: Int = ...,
     ) -> SteenrodFreeModuleMorphism: ...
     def basis_elements(
         self,
-        n: int | Integer,
+        n: Int,
     ) -> list[SteenrodFreeModuleMorphism]: ...
     def zero(self) -> SteenrodFreeModuleMorphism: ...
     def identity(self) -> SteenrodFreeModuleMorphism: ...

@@ -11,7 +11,7 @@ from sage.matrix.matrix_space import MatrixData, MatrixSpace
 from sage.misc.sage_input import SageInputBuilder, SageInputExpression
 from sage.modules.free_module import FreeModule_generic
 from sage.modules.free_module_element import FreeModuleElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import FieldElement, RingElement
 from sage.structure.parent import ElementConstructorInput, Parent
 from sympy.matrices.matrixbase import MatrixBase
@@ -27,10 +27,10 @@ class _MpmathMatrix(Protocol):
     cols: int
 
 class _ColumnSource[V](Protocol):
-    def column(self, i: int | Integer, /, from_list: bool = ...) -> V: ...
+    def column(self, i: Int, /, from_list: bool = ...) -> V: ...
 
 class _RowSource[V](Protocol):
-    def row(self, i: int | Integer, /, from_list: bool = ...) -> V: ...
+    def row(self, i: Int, /, from_list: bool = ...) -> V: ...
 
 class Matrix(
     Matrix0[_Scalar],
@@ -165,12 +165,12 @@ class Matrix(
     ) -> list[FreeModuleElement[_Scalar]] | tuple[FreeModuleElement[_Scalar], ...]: ...
     def column(
         self,
-        i: int | Integer,
+        i: Int,
         from_list: bool = ...,
     ) -> FreeModuleElement[_Scalar]: ...
     def row(
         self,
-        i: int | Integer,
+        i: Int,
         from_list: bool = ...,
     ) -> FreeModuleElement[_Scalar]: ...
     def stack(
@@ -185,42 +185,42 @@ class Matrix(
     ) -> Self: ...
     def matrix_from_columns(
         self,
-        columns: Iterable[int | Integer],
+        columns: Iterable[Int],
     ) -> Self: ...
     def delete_columns(
         self,
-        dcols: Iterable[int | Integer],
+        dcols: Iterable[Int],
         check: bool = ...,
     ) -> Self: ...
     def matrix_from_rows(
         self,
-        rows: Iterable[int | Integer],
+        rows: Iterable[Int],
     ) -> Self: ...
     def delete_rows(
         self,
-        drows: Iterable[int | Integer],
+        drows: Iterable[Int],
         check: bool = ...,
     ) -> Self: ...
     def matrix_from_rows_and_columns(
         self,
-        rows: Iterable[int | Integer],
-        columns: Iterable[int | Integer],
+        rows: Iterable[Int],
+        columns: Iterable[Int],
     ) -> Self: ...
     def submatrix(
         self,
-        row: int | Integer = ...,
-        col: int | Integer = ...,
-        nrows: int | Integer = ...,
-        ncols: int | Integer = ...,
+        row: Int = ...,
+        col: Int = ...,
+        nrows: Int = ...,
+        ncols: Int = ...,
     ) -> Self: ...
     def set_row(
         self,
-        row: int | Integer,
+        row: Int,
         v: Sequence[ElementConstructorInput] | FreeModuleElement[_Scalar],
     ) -> None: ...
     def set_column(
         self,
-        col: int | Integer,
+        col: Int,
         v: Sequence[ElementConstructorInput] | FreeModuleElement[_Scalar],
     ) -> None: ...
     @overload
@@ -237,14 +237,14 @@ class Matrix(
     def sparse_matrix(self) -> Matrix[_Scalar]: ...
     def matrix_space(
         self,
-        nrows: int | Integer | None = ...,
-        ncols: int | Integer | None = ...,
+        nrows: Int | None = ...,
+        ncols: Int | None = ...,
         sparse: bool | None = ...,
     ) -> MatrixSpace[_Scalar]: ...
     def new_matrix(
         self,
-        nrows: int | Integer | None = ...,
-        ncols: int | Integer | None = ...,
+        nrows: Int | None = ...,
+        ncols: Int | None = ...,
         entries: MatrixData[_Scalar] = ...,
         coerce: bool = ...,
         copy: bool = ...,

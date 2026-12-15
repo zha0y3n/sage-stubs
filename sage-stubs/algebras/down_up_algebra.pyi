@@ -6,7 +6,7 @@ from typing import Generic, Literal, Protocol, Self, TypeVar, overload
 from sage.categories.rings import Rings
 from sage.combinat.free_module import CombinatorialFreeModule
 from sage.modules.free_module_element import FreeModuleElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import RingElement
 
 type DownUpExponent = int | Integer
@@ -35,7 +35,7 @@ _Coefficient = TypeVar(
 
 class _WeightSequence(Protocol[_Coefficient]):
     @overload
-    def __getitem__(self, i: int | Integer) -> _Coefficient: ...
+    def __getitem__(self, i: Int) -> _Coefficient: ...
     @overload
     def __getitem__(self, i: slice) -> _WeightSequence[_Coefficient]: ...
     def __iter__(self) -> Iterator[_Coefficient]: ...
@@ -75,12 +75,12 @@ class _DownUpElement(Protocol[_Coefficient]):
         self,
         other: DownUpCoefficientInput[_Coefficient],
     ) -> Self: ...
-    def __pow__(self, exponent: int | Integer) -> Self: ...
+    def __pow__(self, exponent: Int) -> Self: ...
 
 class _VermaBasis(Protocol[_Coefficient]):
     def __getitem__(
         self,
-        n: int | Integer,
+        n: Int,
     ) -> VermaModule.Element[_Coefficient]: ...
     def __iter__(self) -> Iterator[VermaModule.Element[_Coefficient]]: ...
     def keys(self) -> Iterable[Integer]: ...
@@ -167,11 +167,11 @@ class VermaModule(
     def _action_on_basis(
         self,
         m: DownUpBasisIndex,
-        n: int | Integer,
+        n: Int,
     ) -> VermaModule.Element[_Coefficient]: ...
     def term(
         self,
-        n: int | Integer,
+        n: Int,
         coefficient: _Coefficient,
     ) -> VermaModule.Element[_Coefficient]: ...
     def zero(self) -> VermaModule.Element[_Coefficient]: ...

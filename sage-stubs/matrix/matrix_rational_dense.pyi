@@ -7,7 +7,7 @@ from sage.matrix.matrix_integer_dense import Matrix_integer_dense
 from sage.matrix.matrix_space import MatrixSpace
 from sage.modules.free_module import FreeModule_generic
 from sage.modules.free_module_element import FreeModuleElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.rational import Rational
 from sage.structure.parent import ElementConstructorInput
@@ -43,30 +43,30 @@ class Matrix_rational_dense(Matrix_dense[Rational]):
     def list(self) -> list[Rational]: ...
     def matrix_from_columns(
         self,
-        columns: Iterable[int | Integer],
+        columns: Iterable[Int],
     ) -> Self: ...
     def add_to_entry(
         self,
-        i: int | Integer,
-        j: int | Integer,
+        i: Int,
+        j: Int,
         elt: ElementConstructorInput,
     ) -> None: ...
     def row(
         self,
-        i: int | Integer,
+        i: Int,
         from_list: bool = ...,
     ) -> FreeModuleElement[Rational]: ...
     def column(
         self,
-        i: int | Integer,
+        i: Int,
         from_list: bool = ...,
     ) -> FreeModuleElement[Rational]: ...
     def transpose(self) -> Self: ...
     def antitranspose(self) -> Self: ...
     def set_row_to_multiple_of_row(
         self,
-        i: int | Integer,
-        j: int | Integer,
+        i: Int,
+        j: Int,
         s: ElementConstructorInput,
     ) -> None: ...
     def inverse(
@@ -99,13 +99,13 @@ class Matrix_rational_dense(Matrix_dense[Rational]):
     ) -> Polynomial: ...
     def prod_of_row_sums(
         self,
-        cols: Iterable[int | Integer],
+        cols: Iterable[Int],
     ) -> Rational: ...
     @overload
     def echelonize(
         self,
         algorithm: str | None = ...,
-        height_guess: int | Integer | None = ...,
+        height_guess: Int | None = ...,
         proof: bool | None = ...,
         **kwds: object,
     ) -> None: ...
@@ -120,7 +120,7 @@ class Matrix_rational_dense(Matrix_dense[Rational]):
     def echelon_form(
         self,
         algorithm: str | None = ...,
-        height_guess: int | Integer | None = ...,
+        height_guess: Int | None = ...,
         proof: bool | None = ...,
         **kwds: object,
     ) -> Self: ...
@@ -164,7 +164,7 @@ class Matrix_rational_dense(Matrix_dense[Rational]):
         is_diagonalizable: bool = ...,
         dual: Literal[False] = ...,
         algorithm: str | None = ...,
-        height_guess: int | Integer | None = ...,
+        height_guess: Int | None = ...,
         proof: bool | None = ...,
     ) -> Sequence[_RationalDecompositionFactor]: ...
     @overload
@@ -173,7 +173,7 @@ class Matrix_rational_dense(Matrix_dense[Rational]):
         is_diagonalizable: bool,
         dual: Literal[True],
         algorithm: str | None = ...,
-        height_guess: int | Integer | None = ...,
+        height_guess: Int | None = ...,
         proof: bool | None = ...,
     ) -> tuple[
         Sequence[_RationalDecompositionFactor],
@@ -185,7 +185,7 @@ class Matrix_rational_dense(Matrix_dense[Rational]):
         is_diagonalizable: bool = ...,
         dual: bool = ...,
         algorithm: str | None = ...,
-        height_guess: int | Integer | None = ...,
+        height_guess: Int | None = ...,
         proof: bool | None = ...,
     ) -> (
         Sequence[_RationalDecompositionFactor]
@@ -274,8 +274,8 @@ class Matrix_rational_dense(Matrix_dense[Rational]):
     def randomize(
         self,
         density: float = ...,
-        num_bound: int | Integer = ...,
-        den_bound: int | Integer = ...,
+        num_bound: Int = ...,
+        den_bound: Int = ...,
         distribution: str | None = ...,
         nonzero: bool = ...,
     ) -> None: ...

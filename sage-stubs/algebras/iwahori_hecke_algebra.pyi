@@ -10,7 +10,7 @@ from sage.combinat.root_system.coxeter_type import (
     CoxeterType,
     CoxeterTypeData,
 )
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import RingElement
 from sage.structure.parent import Parent
 from sage.structure.unique_representation import UniqueRepresentation
@@ -137,8 +137,8 @@ class IwahoriHeckeAlgebra(
     def __classcall_private__(
         cls: type[Self],
         W: CoxeterGroupInput[_WElement],
-        q1: _Coefficient | Integer | int,
-        q2: _Coefficient | Integer | int = -1,
+        q1: _Coefficient | Int,
+        q2: _Coefficient | Int = -1,
         base_ring: _CoefficientRing[_Coefficient] | None = None,
     ) -> Self: ...
     def __init__(

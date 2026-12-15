@@ -12,7 +12,7 @@ from sage.algebras.iwahori_hecke_algebra import (
 )
 from sage.combinat.partition import Partition
 from sage.combinat.root_system.coxeter_type import CoxeterIndex
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import RingElement
 
 _Coefficient = TypeVar(
@@ -41,7 +41,7 @@ class NilCoxeterAlgebra(
     def _repr_(self) -> str: ...
     def homogeneous_generator_noncommutative_variables(
         self,
-        r: int | Integer,
+        r: Int,
     ) -> _HeckeElement[_Coefficient, _WElement]: ...
     def homogeneous_noncommutative_variables(
         self,

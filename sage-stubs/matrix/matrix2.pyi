@@ -15,7 +15,7 @@ from sage.plot.graphics import Graphics
 from sage.repl.image import Image
 from sage.rings.finite_rings.integer_mod import IntegerMod_abstract
 from sage.rings.ideal import Ideal_generic
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.rational import Rational
 from sage.structure.element import Element, RingElement
@@ -105,7 +105,7 @@ class Matrix(
     def pivot_rows(self) -> tuple[int, ...]: ...
     def prod_of_row_sums(
         self,
-        cols: Iterable[int | Integer],
+        cols: Iterable[Int],
     ) -> _Scalar: ...
     def elementwise_product(
         self,
@@ -116,7 +116,7 @@ class Matrix(
     def permanent(self, algorithm: str = ...) -> _Scalar: ...
     def permanental_minor(
         self,
-        k: int | Integer,
+        k: Int,
         algorithm: str = ...,
     ) -> _Scalar: ...
     def pseudoinverse(
@@ -130,11 +130,11 @@ class Matrix(
         complement: bool = ...,
         use_complement: bool | None = ...,
     ) -> list[_Scalar]: ...
-    def minors(self, k: int | Integer) -> list[_Scalar]: ...
+    def minors(self, k: Int) -> list[_Scalar]: ...
     def minor(
         self,
-        rows: Sequence[int | Integer],
-        columns: Sequence[int | Integer],
+        rows: Sequence[Int],
+        columns: Sequence[Int],
     ) -> _Scalar: ...
     def determinant(
         self,
@@ -207,7 +207,7 @@ class Matrix(
     def denominator(self) -> RingElement: ...
     def diagonal(
         self,
-        offset: int | Integer = ...,
+        offset: Int = ...,
     ) -> list[_Scalar]: ...
     def trace(self) -> _Scalar: ...
     def trace_of_product(
@@ -330,8 +330,8 @@ class Matrix(
     ) -> list[FreeModuleElement[_Scalar]]: ...
     def wiedemann(
         self,
-        i: int | Integer,
-        t: int | Integer = ...,
+        i: Int,
+        t: Int = ...,
     ) -> Polynomial: ...
     @overload
     def cyclic_subspace(
@@ -432,7 +432,10 @@ class Matrix(
     def echelon_form(
         self,
         algorithm: str = ...,
-        cutoff: int = ...,
+        proof: bool | None = ...,
+        include_zero_rows: bool = ...,
+        transformation: bool = ...,
+        D: object = ...,
         **kwds: _MatrixOption,
     ) -> Matrix[_Scalar]: ...
     def extended_echelon_form(
@@ -588,8 +591,8 @@ class Matrix(
     ) -> None: ...
     def subdivide(
         self,
-        row_lines: Iterable[int | Integer] | None = ...,
-        col_lines: Iterable[int | Integer] | None = ...,
+        row_lines: Iterable[Int] | None = ...,
+        col_lines: Iterable[Int] | None = ...,
     ) -> None: ...
     def subdivision(
         self,
@@ -622,7 +625,7 @@ class Matrix(
     def is_one(self) -> bool: ...
     def is_scalar(
         self,
-        a: _Scalar | int | Integer | None = ...,
+        a: _Scalar | Int | None = ...,
     ) -> bool: ...
     def is_diagonal(self) -> bool: ...
     def is_triangular(
@@ -637,7 +640,7 @@ class Matrix(
     def as_sum_of_permutations(self) -> CombinatorialFreeModule.Element: ...
     def visualize_structure(
         self,
-        maxsize: int | Integer | None = ...,
+        maxsize: Int | None = ...,
     ) -> Image: ...
     def is_positive_semidefinite(self) -> bool: ...
     def is_positive_definite(self) -> bool: ...
@@ -744,7 +747,7 @@ class Matrix(
     ) -> list[_Scalar]: ...
     def fitting_ideal(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> Ideal_generic: ...
     def is_positive_operator_on(
         self,
@@ -791,10 +794,9 @@ class Matrix(
     def krylov_matrix(
         self,
         M: Matrix[_Scalar],
-        shifts: Sequence[int | Integer] | FreeModuleElement[Integer] | None = ...,
-        degrees: int
-        | Integer
-        | Sequence[int | Integer]
+        shifts: Sequence[Int] | FreeModuleElement[Integer] | None = ...,
+        degrees: Int
+        | Sequence[Int]
         | FreeModuleElement[Integer]
         | None = ...,
     ) -> Matrix[_Scalar]: ...
@@ -802,10 +804,9 @@ class Matrix(
     def krylov_basis(
         self,
         M: Matrix[_Scalar],
-        shifts: Sequence[int | Integer] | FreeModuleElement[Integer] | None = ...,
-        degrees: int
-        | Integer
-        | Sequence[int | Integer]
+        shifts: Sequence[Int] | FreeModuleElement[Integer] | None = ...,
+        degrees: Int
+        | Sequence[Int]
         | FreeModuleElement[Integer]
         | None = ...,
         output_rows: Literal[True] = ...,
@@ -815,10 +816,9 @@ class Matrix(
     def krylov_basis(
         self,
         M: Matrix[_Scalar],
-        shifts: Sequence[int | Integer] | FreeModuleElement[Integer] | None,
-        degrees: int
-        | Integer
-        | Sequence[int | Integer]
+        shifts: Sequence[Int] | FreeModuleElement[Integer] | None,
+        degrees: Int
+        | Sequence[Int]
         | FreeModuleElement[Integer]
         | None,
         output_rows: Literal[False],
@@ -828,10 +828,9 @@ class Matrix(
     def krylov_kernel_basis(
         self,
         M: Matrix[_Scalar],
-        shifts: Sequence[int | Integer] | FreeModuleElement[Integer] | None = ...,
-        degrees: int
-        | Integer
-        | Sequence[int | Integer]
+        shifts: Sequence[Int] | FreeModuleElement[Integer] | None = ...,
+        degrees: Int
+        | Sequence[Int]
         | FreeModuleElement[Integer]
         | None = ...,
         output_rows: Literal[True] = ...,
@@ -842,10 +841,9 @@ class Matrix(
     def krylov_kernel_basis(
         self,
         M: Matrix[_Scalar],
-        shifts: Sequence[int | Integer] | FreeModuleElement[Integer] | None,
-        degrees: int
-        | Integer
-        | Sequence[int | Integer]
+        shifts: Sequence[Int] | FreeModuleElement[Integer] | None,
+        degrees: Int
+        | Sequence[Int]
         | FreeModuleElement[Integer]
         | None,
         output_rows: Literal[False],

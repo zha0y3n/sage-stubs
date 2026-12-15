@@ -6,7 +6,7 @@ from sage.matrix.matrix_integer_sparse import Matrix_integer_sparse
 from sage.matrix.matrix_rational_dense import Matrix_rational_dense
 from sage.matrix.matrix_space import MatrixData, MatrixSpace
 from sage.matrix.matrix_sparse import Matrix_sparse
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.rational import Rational
 from sage.structure.element import RingElement
 
@@ -33,7 +33,7 @@ class Matrix_rational_sparse(Matrix_sparse[Rational]):
         self,
         i: int,
         j: int,
-        elt: int | Integer | Rational,
+        elt: Int | Rational,
     ) -> None: ...
     def _matrix_times_matrix_dense(
         self,
@@ -55,33 +55,33 @@ class Matrix_rational_sparse(Matrix_sparse[Rational]):
     # Exact sparse echelonization
     def echelonize(
         self,
-        height_guess: int | Integer | None = ...,
+        height_guess: Int | None = ...,
         proof: bool = ...,
         **kwds: object,
     ) -> None: ...
     def echelon_form(
         self,
         algorithm: str = ...,
-        height_guess: int | Integer | None = ...,
+        height_guess: Int | None = ...,
         proof: bool = ...,
         **kwds: object,
     ) -> Self: ...
     def _echelonize_multimodular(
         self,
-        height_guess: int | Integer | None = ...,
+        height_guess: Int | None = ...,
         proof: bool = ...,
         **kwds: object,
     ) -> tuple[int, ...]: ...
     def _echelon_form_multimodular(
         self,
-        height_guess: int | Integer | None = ...,
+        height_guess: Int | None = ...,
         proof: bool = ...,
     ) -> tuple[Self, tuple[int, ...]]: ...
     def set_row_to_multiple_of_row(
         self,
         i: int,
         j: int,
-        s: int | Integer | Rational,
+        s: Int | Rational,
     ) -> None: ...
     def dense_matrix(self) -> Matrix_rational_dense: ...
     def _set_row_to_negative_of_row_of_A_using_subset_of_columns(

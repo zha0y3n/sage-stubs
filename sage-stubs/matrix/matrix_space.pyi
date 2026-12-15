@@ -11,7 +11,7 @@ from sage.modules.free_module import FreeModule_generic
 from sage.modules.free_module_element import FreeModuleElement
 from sage.modules.with_basis.subquotient import SubmoduleWithBasis
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.sets.family import AbstractFamily
 from sage.structure.element import Element, RingElement
 from sage.structure.parent import ElementConstructorInput, Parent
@@ -36,8 +36,8 @@ type MatrixData[_T: RingElement] = (
 
 def get_matrix_class(
     R: Parent[_Scalar],
-    nrows: int | Integer,
-    ncols: int | Integer,
+    nrows: Int,
+    ncols: Int,
     sparse: bool,
     implementation: str | type[Matrix[_Scalar]] | None,
 ) -> type[Matrix[_Scalar]]: ...
@@ -45,8 +45,8 @@ def get_matrix_class(
 
 def dict_to_list(
     entries: Mapping[tuple[int, int], _Entry],
-    nrows: int | Integer,
-    ncols: int | Integer,
+    nrows: Int,
+    ncols: Int,
 ) -> list[_Entry | int]: ...
 
 
@@ -63,13 +63,13 @@ class MatrixSpace(
     def __classcall__(
         class_: type[MatrixSpace[_Scalar]],
         base_ring: Parent[_Scalar],
-        nrows_or_row_keys: int | Integer | MatrixIndexKeys | None = ...,
-        ncols_or_column_keys: int | Integer | MatrixIndexKeys | None = ...,
+        nrows_or_row_keys: Int | MatrixIndexKeys | None = ...,
+        ncols_or_column_keys: Int | MatrixIndexKeys | None = ...,
         sparse: bool = ...,
         implementation: str | type[Matrix[_Scalar]] | None = ...,
         *,
-        nrows: int | Integer | None = ...,
-        ncols: int | Integer | None = ...,
+        nrows: Int | None = ...,
+        ncols: Int | None = ...,
         row_keys: MatrixIndexKeys | None = ...,
         column_keys: MatrixIndexKeys | None = ...,
         **kwds: object,
@@ -78,8 +78,8 @@ class MatrixSpace(
     def __init__(
         self,
         base_ring: Parent[_Scalar],
-        nrows: int | Integer,
-        ncols: int | Integer | None = ...,
+        nrows: Int,
+        ncols: Int | None = ...,
         sparse: bool = ...,
         implementation: str | type[Matrix[_Scalar]] | None = ...,
     ) -> None: ...
@@ -128,7 +128,7 @@ class MatrixSpace(
     @overload
     def __getitem__(
         self,
-        x: int | Integer,
+        x: Int,
     ) -> Matrix[_Scalar]: ...
     @overload
     def __getitem__(
@@ -165,7 +165,7 @@ class MatrixSpace(
     def is_dense(self) -> bool: ...
     def is_sparse(self) -> bool: ...
     def is_finite(self) -> bool: ...
-    def gen(self, n: int | Integer) -> Matrix[_Scalar]: ...
+    def gen(self, n: Int) -> Matrix[_Scalar]: ...
     def zero_matrix(self) -> Matrix[_Scalar]: ...
     zero = zero_matrix
     def ngens(self) -> int: ...
@@ -178,8 +178,8 @@ class MatrixSpace(
 
     def matrix_space(
         self,
-        nrows: int | Integer | None = ...,
-        ncols: int | Integer | None = ...,
+        nrows: Int | None = ...,
+        ncols: Int | None = ...,
         sparse: bool = ...,
     ) -> MatrixSpace[_Scalar]: ...
 

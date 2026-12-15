@@ -7,7 +7,7 @@ from sage.matrix.matrix_dense import Matrix_dense
 from sage.matrix.matrix_rational_dense import Matrix_rational_dense
 from sage.matrix.matrix_space import MatrixData, MatrixSpace
 from sage.rings.finite_rings.integer_mod import IntegerMod_abstract
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.number_field.number_field_element import NumberFieldElement
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.rational import Rational
@@ -68,8 +68,8 @@ class Matrix_cyclo_dense(Matrix_dense[NumberFieldElement]):
     def randomize(
         self,
         density: float = ...,
-        num_bound: int | Integer = ...,
-        den_bound: int | Integer = ...,
+        num_bound: Int = ...,
+        den_bound: Int = ...,
         distribution: CyclotomicRandomDistribution = ...,
         nonzero: bool = ...,
         *args: object,
@@ -92,7 +92,7 @@ class Matrix_cyclo_dense(Matrix_dense[NumberFieldElement]):
     ) -> Polynomial: ...
     def _charpoly_mod(
         self,
-        p: int | Integer,
+        p: Int,
     ) -> CyclotomicReductionMatrix: ...
     def _charpoly_multimodular(
         self,
@@ -101,11 +101,11 @@ class Matrix_cyclo_dense(Matrix_dense[NumberFieldElement]):
     ) -> Polynomial: ...
     def _reductions(
         self,
-        p: int | Integer,
+        p: Int,
     ) -> tuple[list[CyclotomicReductionMatrix], Integer]: ...
     def _reduction_matrix(
         self,
-        p: int | Integer,
+        p: Int,
     ) -> tuple[
         CyclotomicReductionMatrix,
         CyclotomicReductionMatrix,
@@ -114,7 +114,7 @@ class Matrix_cyclo_dense(Matrix_dense[NumberFieldElement]):
     def echelon_form(
         self,
         algorithm: CyclotomicEchelonAlgorithm = ...,
-        height_guess: int | Integer | Rational | RealNumber | None = ...,
+        height_guess: Int | Rational | RealNumber | None = ...,
     ) -> Self: ...
     @overload
     def echelon_form(
@@ -125,12 +125,12 @@ class Matrix_cyclo_dense(Matrix_dense[NumberFieldElement]):
     ) -> Never: ...
     def _echelon_form_multimodular(
         self,
-        num_primes: int | Integer = ...,
-        height_guess: int | Integer | Rational | RealNumber | None = ...,
+        num_primes: Int = ...,
+        height_guess: Int | Rational | RealNumber | None = ...,
     ) -> Self: ...
     def _echelon_form_one_prime(
         self,
-        p: int | Integer,
+        p: Int,
     ) -> tuple[
         Self | CyclotomicReductionMatrix,
         tuple[int, ...] | range,

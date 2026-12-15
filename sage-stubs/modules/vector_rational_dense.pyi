@@ -3,7 +3,7 @@ from typing import Self
 
 from sage.modules.free_module import FreeModule_generic
 from sage.modules.free_module_element import FreeModuleElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.rational import Rational
 from sage.structure.parent import ElementConstructorInput
 
@@ -12,7 +12,7 @@ class Vector_rational_dense(FreeModuleElement[Rational]):
     def __init__(
         self,
         parent: FreeModule_generic[Rational],
-        x: Sequence[ElementConstructorInput] | int | Integer | Rational,
+        x: Sequence[ElementConstructorInput] | Int | Rational,
         coerce: bool = ...,
         copy: bool = ...,
     ) -> None: ...

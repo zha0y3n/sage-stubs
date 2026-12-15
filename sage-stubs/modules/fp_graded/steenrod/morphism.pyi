@@ -5,7 +5,7 @@ from sage.modules.fp_graded.free_morphism import FreeGradedModuleMorphism
 from sage.modules.fp_graded.morphism import FPModuleMorphism
 from sage.modules.fp_graded.steenrod.profile import SteenrodProfile
 from sage.rings.finite_rings.element_base import FiniteRingElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import RingElement
 
 type SteenrodActionMethod = Callable[
@@ -27,7 +27,7 @@ class SteenrodFPModuleMorphism(
     ) -> SteenrodFPModuleMorphism: ...
     def suspension(
         self,
-        t: int | Integer,
+        t: Int,
     ) -> SteenrodFPModuleMorphism: ...
     def lift(
         self,
@@ -41,17 +41,17 @@ class SteenrodFPModuleMorphism(
     def homology(
         self,
         f: SteenrodFPModuleMorphism,
-        top_dim: int | Integer | None = ...,
+        top_dim: Int | None = ...,
         verbose: bool = ...,
     ) -> SteenrodFPModuleMorphism: ...
     def is_injective(
         self,
-        top_dim: int | Integer | None = ...,
+        top_dim: Int | None = ...,
         verbose: bool = ...,
     ) -> bool: ...
     def kernel_inclusion(
         self,
-        top_dim: int | Integer | None = ...,
+        top_dim: Int | None = ...,
         verbose: bool = ...,
     ) -> SteenrodFPModuleMorphism: ...
     def cokernel_projection(
@@ -60,17 +60,17 @@ class SteenrodFPModuleMorphism(
     ) -> SteenrodFPModuleMorphism: ...
     def image(
         self,
-        top_dim: int | Integer | None = ...,
+        top_dim: Int | None = ...,
         verbose: bool = ...,
     ) -> SteenrodFPModuleMorphism: ...
     def _resolve_kernel(
         self,
-        top_dim: int | Integer | None = ...,
+        top_dim: Int | None = ...,
         verbose: bool = ...,
     ) -> SteenrodFreeModuleMorphism: ...
     def _resolve_image(
         self,
-        top_dim: int | Integer | None = ...,
+        top_dim: Int | None = ...,
         verbose: bool = ...,
     ) -> SteenrodFreeModuleMorphism: ...
     def _action(
@@ -94,7 +94,7 @@ class SteenrodFreeModuleMorphism(
     ) -> SteenrodFreeModuleMorphism: ...
     def suspension(
         self,
-        t: int | Integer,
+        t: Int,
     ) -> SteenrodFreeModuleMorphism: ...
     def fp_module(self) -> SteenrodFPModule | SteenrodFreeModule: ...
 

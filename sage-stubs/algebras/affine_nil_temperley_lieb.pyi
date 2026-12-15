@@ -3,14 +3,14 @@ from typing import Protocol
 
 from sage.combinat.free_module import CombinatorialFreeModule
 from sage.combinat.root_system.weyl_group import WeylGroupElement, WeylGroup_gens
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.ring import Ring
 
 
 class AffineNilTemperleyLiebGeneratorFamily(Protocol):
     """The finite family ``i ↦ a_i`` indexed by affine Dynkin vertices."""
 
-    def __getitem__(self, i: int | Integer) -> CombinatorialFreeModule.Element: ...
+    def __getitem__(self, i: Int) -> CombinatorialFreeModule.Element: ...
     def __iter__(self) -> Iterator[CombinatorialFreeModule.Element]: ...
     def keys(self) -> Iterable[int]: ...
     def values(self) -> Iterable[CombinatorialFreeModule.Element]: ...
@@ -23,7 +23,7 @@ class AffineNilTemperleyLiebTypeA(CombinatorialFreeModule):
 
     def __init__(
         self,
-        n: int | Integer,
+        n: Int,
         R: Ring = ...,
         prefix: str = "a",
     ) -> None: ...
@@ -38,7 +38,7 @@ class AffineNilTemperleyLiebTypeA(CombinatorialFreeModule):
     def algebra_generators(self) -> AffineNilTemperleyLiebGeneratorFamily: ...
     def algebra_generator(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> CombinatorialFreeModule.Element: ...
     def product_on_basis(
         self,
@@ -48,7 +48,7 @@ class AffineNilTemperleyLiebTypeA(CombinatorialFreeModule):
     def has_no_braid_relation(
         self,
         w: WeylGroupElement,
-        i: int | Integer,
+        i: Int,
     ) -> bool: ...
     def _repr_term(
         self,

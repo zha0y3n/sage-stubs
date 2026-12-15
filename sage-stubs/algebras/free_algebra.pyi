@@ -19,7 +19,7 @@ from sage.matrix.matrix0 import Matrix
 from sage.monoids.free_monoid import FreeMonoid
 from sage.monoids.free_monoid_element import FreeMonoidElement
 from sage.rings.ideal import Ideal_generic
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.plural import NCPolynomialRing_plural
 from sage.rings.polynomial.term_order import TermOrder
 from sage.structure.element import Element, RingElement
@@ -157,7 +157,7 @@ class FreeAlgebra_generic(
     def __init__(
         self,
         R: Rings.ParentMethods[_Coefficient],
-        n: int | Integer,
+        n: Int,
         names: FreeAlgebraNames,
         degrees: Sequence[FreeAlgebraDegree] | None = ...,
     ) -> None: ...
@@ -183,7 +183,7 @@ class FreeAlgebra_generic(
         im_gens: Sequence[_TargetElement],
         base_map: Callable[[_Coefficient], _TargetElement] | None = ...,
     ) -> bool: ...
-    def gen(self, i: int | Integer) -> FreeAlgebraElement[_Coefficient]: ...
+    def gen(self, i: Int) -> FreeAlgebraElement[_Coefficient]: ...
     def algebra_generators(
         self,
     ) -> FreeAlgebraGeneratorFamily[FreeAlgebraElement[_Coefficient]]: ...
@@ -259,7 +259,7 @@ class PBWBasisOfFreeAlgebra(
     def __classcall_private__(
         class_: type[PBWBasisOfFreeAlgebra[_Coefficient]],
         R: FreeAlgebra_generic[_Coefficient] | Rings.ParentMethods[_Coefficient],
-        n: int | Integer | None = ...,
+        n: Int | None = ...,
         names: FreeAlgebraNames | None = ...,
     ) -> PBWBasisOfFreeAlgebra[_Coefficient]: ...
     def __init__(self, alg: FreeAlgebra_generic[_Coefficient]) -> None: ...
@@ -279,7 +279,7 @@ class PBWBasisOfFreeAlgebra(
         self,
     ) -> tuple[PBWBasisOfFreeAlgebra.Element, ...]: ...
     def gens(self) -> tuple[PBWBasisOfFreeAlgebra.Element, ...]: ...
-    def gen(self, i: int | Integer) -> PBWBasisOfFreeAlgebra.Element: ...
+    def gen(self, i: Int) -> PBWBasisOfFreeAlgebra.Element: ...
     def free_algebra(self) -> FreeAlgebra_generic[_Coefficient]: ...
     def product(
         self,

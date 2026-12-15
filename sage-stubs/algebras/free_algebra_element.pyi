@@ -4,7 +4,7 @@ from typing import Generic, Self, TypeVar, overload
 from sage.algebras.free_algebra import FreeAlgebra_generic, PBWBasisOfFreeAlgebra
 from sage.modules.with_basis.indexed_element import IndexedFreeModuleElement
 from sage.monoids.free_monoid_element import FreeMonoidElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import AlgebraElement, Element, RingElement
 from sage.structure.factorization import Factorization
 from sage.structure.parent import Parent
@@ -53,7 +53,7 @@ class FreeAlgebraElement(
     def __invert__(self) -> Self: ...
     def _acted_upon_(
         self,
-        scalar: RingElement | int | Integer | Factorization,
+        scalar: RingElement | Int | Factorization,
         self_on_left: bool = ...,
     ) -> Self | Factorization | None: ...
     def _im_gens_[CodomainElement: Element](

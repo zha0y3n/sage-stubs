@@ -7,7 +7,7 @@ from sage.matrix.matrix_numpy_dense import Matrix_numpy_dense
 from sage.modules.free_module_element import FreeModuleElement
 from sage.rings.complex_double import ComplexDoubleElement, ComplexDoubleField_class
 from sage.rings.infinity import MinusInfinity, PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.real_double import RealDoubleElement, RealDoubleField_class
 
 _DoubleScalar = TypeVar(
@@ -326,7 +326,7 @@ class Matrix_double_dense(
     ) -> Self: ...
     def round(
         self,
-        ndigits: int | Integer = ...,
+        ndigits: Int = ...,
     ) -> Self: ...
     def _normalize_columns(self) -> Self: ...
     def _normalize_rows(self) -> Self: ...

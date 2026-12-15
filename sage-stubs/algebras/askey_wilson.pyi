@@ -9,7 +9,7 @@ from sage.combinat.free_module import CombinatorialFreeModule
 from sage.matrix.matrix0 import Matrix
 from sage.matrix.matrix_space import MatrixSpace
 from sage.modules.with_basis.morphism import ModuleMorphismByLinearity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.laurent_polynomial import LaurentPolynomial_univariate
 from sage.structure.element import Element, RingElement
 
@@ -36,7 +36,7 @@ class AskeyWilsonBasisIndex(Protocol):
 
 class MultiplicativeAlgebraElement(Element, Protocol):
     def __mul__(self: Self, other: Self) -> Self: ...
-    def __pow__(self: Self, exponent: int | Integer) -> Self: ...
+    def __pow__(self: Self, exponent: Int) -> Self: ...
 
 _Coefficient = TypeVar(
     "_Coefficient",
@@ -90,7 +90,7 @@ class AskeyWilsonElement(
         self,
         other: AskeyWilsonCoefficientInput[_Coefficient],
     ) -> Self: ...
-    def __pow__(self, exponent: int | Integer) -> Self: ...
+    def __pow__(self, exponent: Int) -> Self: ...
 
 class AskeyWilsonAlgebra(
     CombinatorialFreeModule,

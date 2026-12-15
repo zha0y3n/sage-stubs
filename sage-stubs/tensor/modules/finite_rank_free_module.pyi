@@ -6,7 +6,7 @@ from sage.categories.pushout import VectorFunctor
 from sage.matrix.matrix2 import Matrix
 from sage.rings.commutative_ring import CommutativeRing
 from sage.rings.commutative_ring_element import CommutativeRingElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.category_object import CategoryObject
 from sage.structure.element import Element as SageElement
 from sage.structure.parent import Parent
@@ -52,7 +52,7 @@ class FiniteRankFreeModule_abstract(UniqueRepresentation, ReflexiveModule_abstra
     def __init__(
         self,
         ring: CommutativeRing,
-        rank: int | Integer,
+        rank: Int,
         name: _Name = ...,
         latex_name: _Name = ...,
         category: CategoryObject | None = ...,
@@ -75,10 +75,10 @@ class FiniteRankFreeModule(ReflexiveModule_base, FiniteRankFreeModule_abstract):
     def __classcall_private__(
         cls: type[FiniteRankFreeModule],
         ring: CommutativeRing,
-        rank: int | Integer,
+        rank: Int,
         name: _Name = ...,
         latex_name: _Name = ...,
-        start_index: int | Integer = ...,
+        start_index: Int = ...,
         output_formatter: _OutputFormatter | None = ...,
         category: CategoryObject | None = ...,
         ambient: ReflexiveModule_abstract | None = ...,
@@ -86,10 +86,10 @@ class FiniteRankFreeModule(ReflexiveModule_base, FiniteRankFreeModule_abstract):
     def __init__(
         self,
         ring: CommutativeRing,
-        rank: int | Integer,
+        rank: Int,
         name: _Name = ...,
         latex_name: _Name = ...,
-        start_index: int | Integer = ...,
+        start_index: Int = ...,
         output_formatter: _OutputFormatter | None = ...,
         category: CategoryObject | None = ...,
         ambient: ReflexiveModule_abstract | None = ...,
@@ -116,26 +116,26 @@ class FiniteRankFreeModule(ReflexiveModule_base, FiniteRankFreeModule_abstract):
     @overload
     def tensor_module(
         self,
-        k: int | Integer,
-        l: int | Integer,
+        k: Int,
+        l: Int,
         *,
         sym: _Symmetry = ...,
         antisym: _Symmetry = ...,
     ) -> FiniteRankFreeModule | ReflexiveModule_dual | TensorFreeModule | TensorFreeSubmodule_sym: ...
-    def symmetric_power(self, p: int | Integer) -> ReflexiveModule_abstract: ...
-    def dual_symmetric_power(self, p: int | Integer) -> ReflexiveModule_abstract: ...
+    def symmetric_power(self, p: Int) -> ReflexiveModule_abstract: ...
+    def dual_symmetric_power(self, p: Int) -> ReflexiveModule_abstract: ...
     @overload
     def exterior_power(self, p: Literal[0]) -> CommutativeRing: ...
     @overload
     def exterior_power(self, p: Literal[1]) -> FiniteRankFreeModule: ...
     @overload
-    def exterior_power(self, p: int | Integer) -> CommutativeRing | FiniteRankFreeModule | ExtPowerFreeModule: ...
+    def exterior_power(self, p: Int) -> CommutativeRing | FiniteRankFreeModule | ExtPowerFreeModule: ...
     @overload
     def dual_exterior_power(self, p: Literal[0]) -> CommutativeRing: ...
     @overload
     def dual_exterior_power(self, p: Literal[1]) -> FiniteRankDualFreeModule: ...
     @overload
-    def dual_exterior_power(self, p: int | Integer) -> CommutativeRing | FiniteRankDualFreeModule | ExtPowerDualFreeModule: ...
+    def dual_exterior_power(self, p: Int) -> CommutativeRing | FiniteRankDualFreeModule | ExtPowerDualFreeModule: ...
     def general_linear_group(self) -> FreeModuleLinearGroup: ...
     def basis(
         self,
@@ -170,7 +170,7 @@ class FiniteRankFreeModule(ReflexiveModule_base, FiniteRankFreeModule_abstract):
     @overload
     def alternating_contravariant_tensor(
         self,
-        degree: int | Integer,
+        degree: Int,
         name: _Name = ...,
         latex_name: _Name = ...,
     ) -> FreeModuleTensor | FiniteRankFreeModuleElement: ...
@@ -184,7 +184,7 @@ class FiniteRankFreeModule(ReflexiveModule_base, FiniteRankFreeModule_abstract):
     @overload
     def alternating_form(
         self,
-        degree: int | Integer,
+        degree: Int,
         name: _Name = ...,
         latex_name: _Name = ...,
     ) -> CommutativeRingElement | FreeModuleAltForm: ...
@@ -198,7 +198,7 @@ class FiniteRankFreeModule(ReflexiveModule_base, FiniteRankFreeModule_abstract):
     ) -> FreeModuleAutomorphism: ...
     def sym_bilinear_form(self, name: _Name = ..., latex_name: _Name = ...) -> FreeModuleTensor: ...
     def dual(self) -> FiniteRankDualFreeModule: ...
-    def irange(self, start: int | Integer | None = ...) -> Iterator[int]: ...
+    def irange(self, start: Int | None = ...) -> Iterator[int]: ...
     def default_basis(self) -> FreeModuleBasis | None: ...
     def set_default_basis(self, basis: FreeModuleBasis) -> None: ...
     def print_bases(self) -> None: ...

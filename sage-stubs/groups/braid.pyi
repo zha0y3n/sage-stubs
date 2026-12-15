@@ -19,7 +19,7 @@ from sage.modules.free_module import FreeModule_generic
 from sage.plot.graphics import Graphics
 from sage.plot.plot3d.base import Graphics3d
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.laurent_polynomial import LaurentPolynomial
 from sage.rings.ring import Ring
 from sage.rings.semirings.tropical_semiring import TropicalSemiringElement
@@ -82,7 +82,7 @@ class Braid(FiniteTypeArtinGroupElement):
     def LKB_matrix(self, variables: str = ...) -> LaurentMatrix: ...
     def TL_matrix(
         self,
-        drain_size: int | Integer,
+        drain_size: Int,
         variab: str | Element | None = ...,
         sparse: bool = ...,
     ) -> BraidMatrix: ...
@@ -163,14 +163,14 @@ class Braid(FiniteTypeArtinGroupElement):
     @overload
     def colored_jones_polynomial(
         self,
-        N: int | Integer,
+        N: Int,
         variab: str | None = ...,
         try_inverse: bool = ...,
     ) -> LaurentPolynomial: ...
     @overload
     def colored_jones_polynomial(
         self,
-        N: int | Integer,
+        N: Int,
         variab: Element,
         try_inverse: bool = ...,
     ) -> Element: ...
@@ -187,7 +187,7 @@ class RightQuantumWord:
 
     def __init__(self, words: FreeAlgebraElement) -> None: ...
     def reduced_word(self) -> FreeAlgebraElement: ...
-    def eps(self, N: int | Integer) -> LaurentPolynomial: ...
+    def eps(self, N: Int) -> LaurentPolynomial: ...
     def __repr__(self) -> str: ...
 
 
@@ -209,15 +209,15 @@ class BraidGroup_class(FiniteTypeArtinGroup):
     def some_elements(self) -> list[Braid]: ...
     def dimension_of_TL_space(
         self,
-        drain_size: int | Integer,
+        drain_size: Int,
     ) -> Integer: ...
     def TL_basis_with_drain(
         self,
-        drain_size: int | Integer,
+        drain_size: Int,
     ) -> tuple[tuple[int, ...], ...]: ...
     def TL_representation(
         self,
-        drain_size: int | Integer,
+        drain_size: Int,
         variab: str | Element | None = ...,
     ) -> tuple[BraidMatrix, ...]: ...
     def mapping_class_action(
@@ -246,7 +246,7 @@ class BraidGroup_class(FiniteTypeArtinGroup):
 
 @overload
 def BraidGroup(
-    n: int | Integer,
+    n: Int,
     names: str | Iterable[str] = ...,
 ) -> BraidGroup_class: ...
 @overload

@@ -4,7 +4,7 @@ from typing import Self
 from sage.interfaces.singular import Singular, SingularElement
 from sage.modules.free_module import FreeModule_generic
 from sage.modules.free_module_element import FreeModuleElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.parent import ElementConstructorInput
 
 
@@ -12,7 +12,7 @@ class Vector_integer_dense(FreeModuleElement[Integer]):
     def __init__(
         self,
         parent: FreeModule_generic[Integer],
-        x: Sequence[ElementConstructorInput] | int | Integer,
+        x: Sequence[ElementConstructorInput] | Int,
         coerce: bool = ...,
         copy: bool = ...,
     ) -> None: ...

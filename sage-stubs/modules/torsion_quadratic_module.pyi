@@ -10,7 +10,7 @@ from sage.modules.free_module import FreeModule_generic
 from sage.modules.free_module_element import FreeModuleElement
 from sage.quadratic_forms.genera.genus import GenusSymbol_global_ring
 from sage.rings.finite_rings.integer_mod import IntegerMod_abstract
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.rational import Rational
 from sage.structure.element import RingElement
 from sage.structure.unique_representation import CachedRepresentation
@@ -21,7 +21,7 @@ type QuadraticGenerator = FreeModuleElement[RingElement] | Sequence[RingElement]
 def TorsionQuadraticForm(q: Matrix[Rational]) -> TorsionQuadraticModule: ...
 def _brown_indecomposable(
     q: Matrix[Rational],
-    p: int | Integer,
+    p: Int,
 ) -> IntegerMod_abstract: ...
 
 class TorsionQuadraticModuleElement(FGP_Element[RingElement]):
@@ -90,7 +90,7 @@ class TorsionQuadraticModule(
     def normal_form(self, partial: bool = ...) -> TorsionQuadraticModule: ...
     def primary_part(
         self,
-        m: int | Integer,
+        m: Int,
     ) -> TorsionQuadraticModule: ...
     def submodule_with_gens(
         self,
@@ -98,7 +98,7 @@ class TorsionQuadraticModule(
     ) -> TorsionQuadraticModule: ...
     def twist(
         self,
-        s: int | Integer | Rational,
+        s: Int | Rational,
     ) -> TorsionQuadraticModule: ...
     def value_module(self) -> QmodnZ: ...
     def value_module_qf(self) -> QmodnZ: ...

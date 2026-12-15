@@ -7,7 +7,7 @@ from sage.manifolds.differentiable.manifold import DifferentiableManifold
 from sage.manifolds.differentiable.tensorfield import TensorField, TensorType
 from sage.manifolds.differentiable.vectorfield_module import VectorFieldModule
 from sage.manifolds.point import ManifoldPoint
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import Element, Expression
 from sage.tensor.modules.comp import Components
 from sage.tensor.modules.finite_rank_free_module import FiniteRankFreeModule
@@ -50,9 +50,9 @@ class TensorFieldParal(FreeModuleTensor, TensorField):
     lie_der = lie_derivative
     def restrict(self, subdomain: DifferentiableManifold, dest_map: DiffMap | None = None) -> TensorFieldParal: ...
     def __call__(self, *args: _TensorArgument) -> TensorFieldParal | _Scalar: ...
-    def contract(self, *args: int | Integer | TensorField | FreeModuleTensor) -> TensorFieldParal | _Scalar: ...
-    def symmetrize(self, *pos: int | Integer, basis: FreeModuleBasis | None = None) -> TensorFieldParal: ...
-    def antisymmetrize(self, *pos: int | Integer, basis: FreeModuleBasis | None = None) -> TensorFieldParal: ...
+    def contract(self, *args: Int | TensorField | FreeModuleTensor) -> TensorFieldParal | _Scalar: ...
+    def symmetrize(self, *pos: Int, basis: FreeModuleBasis | None = None) -> TensorFieldParal: ...
+    def antisymmetrize(self, *pos: Int, basis: FreeModuleBasis | None = None) -> TensorFieldParal: ...
     @overload
     def __mul__(self, other: TensorField) -> TensorFieldParal: ...
     @overload
@@ -70,7 +70,7 @@ class TensorFieldParal(FreeModuleTensor, TensorField):
     def display_comp(
         self,
         basis: FreeModuleBasis | None = None,
-        format_spec: int | Integer | None = None,
+        format_spec: Int | None = None,
         symbol: str | None = None,
         latex_symbol: str | None = None,
         index_labels: list[str] | None = None,

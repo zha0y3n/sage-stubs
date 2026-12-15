@@ -24,7 +24,7 @@ from sage.modules.with_basis.indexed_element import IndexedFreeModuleElement
 from sage.modules.with_basis.morphism import ModuleMorphismByLinearity
 from sage.modules.with_basis.subquotient import SubmoduleWithBasis
 from sage.quadratic_forms.quadratic_form import QuadraticForm
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.noncommutative_ideals import Ideal_nc, IdealSide
 from sage.rings.ring import Ring
 from sage.sets.family import Family
@@ -86,8 +86,8 @@ class CliffordAlgebraIndices(
 ):
     def __init__(
         self,
-        Qdim: int | Integer,
-        degree: int | Integer | None = ...,
+        Qdim: Int,
+        degree: Int | None = ...,
     ) -> None: ...
     def _element_constructor_(self, x: CliffordIndexInput) -> FrozenBitset: ...
     def __call__(
@@ -132,9 +132,9 @@ class CliffordAlgebra(
     ) -> CliffordAlgebraElement[_Coefficient]: ...
     def _basis_index_function(
         self,
-        x: int | Integer | tuple[int | Integer, ...],
+        x: Int | tuple[Int, ...],
     ) -> FrozenBitset: ...
-    def gen(self, i: int | Integer) -> CliffordAlgebraElement[_Coefficient]: ...
+    def gen(self, i: Int) -> CliffordAlgebraElement[_Coefficient]: ...
     def algebra_generators(
         self,
     ) -> _CliffordGeneratorFamily[_Coefficient]: ...
@@ -169,8 +169,8 @@ class ExteriorAlgebra(
     def __init__(
         self,
         R: Rings.ParentMethods[_Coefficient] | FreeModule_generic[_Coefficient],
-        names: CliffordGeneratorNames | int | Integer | None = ...,
-        n: int | Integer | None = ...,
+        names: CliffordGeneratorNames | Int | None = ...,
+        n: Int | None = ...,
     ) -> None: ...
     def _repr_(self) -> str: ...
     def _repr_term(self, m: CliffordBasisIndex) -> str: ...
@@ -212,7 +212,7 @@ class ExteriorAlgebra(
     ) -> PoorManMap: ...
     def _ideal_class_(
         self,
-        n: int | Integer = ...,
+        n: Int = ...,
     ) -> type[ExteriorAlgebraIdeal[_Coefficient]]: ...
 
 class ExteriorAlgebraDifferential(
@@ -238,7 +238,7 @@ class ExteriorAlgebraDifferential(
     @overload
     def homology(
         self,
-        deg: int | Integer,
+        deg: Int,
         *,
         base_ring: None = ...,
         generators: Literal[False] = ...,
@@ -258,7 +258,7 @@ class ExteriorAlgebraDifferential(
     @overload
     def homology(
         self,
-        deg: int | Integer,
+        deg: Int,
         *,
         base_ring: Parent[_HomologyCoefficient],
         generators: Literal[False] = ...,
@@ -278,7 +278,7 @@ class ExteriorAlgebraDifferential(
     @overload
     def homology(
         self,
-        deg: int | Integer,
+        deg: Int,
         *,
         base_ring: None = ...,
         generators: Literal[True],
@@ -298,7 +298,7 @@ class ExteriorAlgebraDifferential(
     @overload
     def homology(
         self,
-        deg: int | Integer,
+        deg: Int,
         *,
         base_ring: Parent[_HomologyCoefficient],
         generators: Literal[True],

@@ -6,7 +6,7 @@ from sage.categories.morphism import Morphism
 from sage.monoids.indexed_free_monoid import IndexedFreeAbelianMonoidElement
 from sage.modules.with_basis.indexed_element import IndexedFreeModuleElement
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.infinite_polynomial_element import InfinitePolynomial
 from sage.rings.polynomial.infinite_polynomial_ring import InfinitePolynomialRing_dense
 from sage.rings.polynomial.multi_polynomial import MPolynomial
@@ -78,13 +78,13 @@ class DifferentialWeylAlgebra(
         cls: type[DifferentialWeylAlgebra[_Scalar]],
         R: CommutativeRing | PolynomialRingType | InfinitePolynomialRing_dense,
         names: str | Iterable[str] | None = ...,
-        n: int | Integer | PlusInfinity | None = ...,
+        n: Int | PlusInfinity | None = ...,
     ) -> DifferentialWeylAlgebra[_Scalar] | InfGenDifferentialWeylAlgebra[_Scalar]: ...
     def __init__(
         self,
         R: CommutativeRing,
         names: tuple[str, ...],
-        n: int | Integer | None = ...,
+        n: Int | None = ...,
     ) -> None: ...
     def base_ring(self) -> CommutativeRing: ...
     def variable_names(self) -> tuple[str, ...]: ...
@@ -106,7 +106,7 @@ class DifferentialWeylAlgebra(
     def differentials(self) -> AbstractFamily: ...
     def gen(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> DifferentialWeylAlgebraElement[_Scalar]: ...
     def ngens(self) -> int: ...
     def one(self) -> DifferentialWeylAlgebraElement[_Scalar]: ...
@@ -174,13 +174,13 @@ class InfGenDifferentialWeylAlgebra(
     def _coerce_map_from_(self, R: object) -> bool | Morphism | None: ...
     def gen(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> InfGenDifferentialWeylAlgebraElement[_Scalar]: ...
     def polynomial_gens(self) -> AbstractFamily: ...
     def gens(self) -> tuple[AbstractFamily, AbstractFamily]: ...
     def differential(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> InfGenDifferentialWeylAlgebraElement[_Scalar]: ...
     def differentials(self) -> AbstractFamily: ...
     def zero(self) -> InfGenDifferentialWeylAlgebraElement[_Scalar]: ...

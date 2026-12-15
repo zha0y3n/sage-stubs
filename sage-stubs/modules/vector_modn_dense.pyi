@@ -8,7 +8,7 @@ from sage.rings.finite_rings.integer_mod import (
     IntegerMod_int,
     IntegerMod_int64,
 )
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.parent import ElementConstructorInput
 
 MAX_MODULUS: int
@@ -23,8 +23,7 @@ class Vector_modn_dense(FreeModuleElement[IntegerMod_abstract]):
         x: (
             Sequence[ElementConstructorInput]
             | range
-            | int
-            | Integer
+            | Int
             | IntegerMod_abstract
         ),
         coerce: bool = ...,

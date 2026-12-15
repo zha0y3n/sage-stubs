@@ -18,7 +18,7 @@ from sage.modules.with_basis.subquotient import (
     QuotientModuleWithBasis,
     SubmoduleWithBasis,
 )
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.sets.family import AbstractFamily
 from sage.structure.element import Element, RingElement
 from sage.structure.parent import ElementConstructorInput, Parent
@@ -74,11 +74,11 @@ class Representation_abstract(Generic[_Actor, _Index, _Scalar]):
     def brauer_character(self) -> FreeModuleElement[RingElement]: ...
     def exterior_power(
         self,
-        degree: int | Integer | None = ...,
+        degree: Int | None = ...,
     ) -> Representation_Exterior[_Actor, _Index, _Scalar] | Representation_ExteriorAlgebra[_Actor, _Index, _Scalar]: ...
     def symmetric_power(
         self,
-        degree: int | Integer | None = ...,
+        degree: Int | None = ...,
     ) -> Representation_Symmetric[_Actor, _Index, _Scalar]: ...
     def schur_functor(
         self,
@@ -226,7 +226,7 @@ class Representation_Exterior(
     def __init__(
         self,
         rep: Representation_abstract[_Actor, _Index, _Scalar],
-        degree: int | Integer | None = ...,
+        degree: Int | None = ...,
         category: Category | None = ...,
         **options: object,
     ) -> None: ...
@@ -261,7 +261,7 @@ class Representation_ExteriorAlgebra(
     def __init__(
         self,
         rep: Representation_abstract[_Actor, _Index, _Scalar],
-        degree: int | Integer | None = ...,
+        degree: Int | None = ...,
         category: Category | None = ...,
         **options: object,
     ) -> None: ...
@@ -281,7 +281,7 @@ class Representation_Symmetric(
     def __init__(
         self,
         rep: Representation_abstract[_Actor, _Index, _Scalar],
-        degree: int | Integer,
+        degree: Int,
         **options: object,
     ) -> None: ...
     def _repr_(self) -> str: ...

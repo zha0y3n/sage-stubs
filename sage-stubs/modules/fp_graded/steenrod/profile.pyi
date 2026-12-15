@@ -1,7 +1,7 @@
 from collections.abc import Iterable
 from typing import Literal, overload
 
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import RingElement
 
 type ProfileEntry = int | Integer
@@ -24,7 +24,7 @@ def profile_elt(
 @overload
 def profile_elt(
     elt: SteenrodProfileInput,
-    char: int | Integer,
+    char: Int,
 ) -> SteenrodProfile: ...
 
 @overload
@@ -35,7 +35,7 @@ def enveloping_profile_elements(
 @overload
 def enveloping_profile_elements(
     alist: Iterable[SteenrodProfileInput],
-    char: int | Integer,
+    char: Int,
 ) -> SteenrodProfile: ...
 
 @overload
@@ -46,5 +46,5 @@ def find_min_profile(
 @overload
 def find_min_profile(
     prof: SteenrodSupport,
-    char: int | Integer,
+    char: Int,
 ) -> SteenrodProfile: ...

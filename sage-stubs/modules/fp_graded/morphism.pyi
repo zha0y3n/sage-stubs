@@ -5,7 +5,7 @@ from sage.categories.morphism import Morphism
 from sage.matrix.matrix0 import Matrix
 from sage.modules.fg_pid.fgp_morphism import FGP_Morphism
 from sage.modules.free_module_morphism import FreeModuleMorphism
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import RingElement
 from sage.structure.parent import Parent
 
@@ -67,8 +67,8 @@ type GradedPieceMorphism[_GroundElement: RingElement] = (
 def _create_relations_matrix(
     module: GradedModule[_AlgebraElement, _GroundElement],
     relations: Sequence[Sequence[_AlgebraElement]],
-    source_degs: Sequence[int | Integer],
-    target_degs: Sequence[int | Integer],
+    source_degs: Sequence[Int],
+    target_degs: Sequence[Int],
 ) -> tuple[
     list[list[GradedPieceMorphism[_GroundElement]]],
     Matrix[_GroundElement],
@@ -171,7 +171,7 @@ class FPModuleMorphism(
     def _repr_defn(self) -> str: ...
     def vector_presentation(
         self,
-        n: int | Integer,
+        n: Int,
     ) -> GradedPieceMorphism[_GroundElement]: ...
     def solve(
         self,
@@ -207,7 +207,7 @@ class FPModuleMorphism(
             _AlgebraElement,
             _GroundElement,
         ],
-        top_dim: int | Integer | None = ...,
+        top_dim: Int | None = ...,
         verbose: bool = ...,
     ) -> FPModuleMorphism[
         _AlgebraElement,
@@ -215,7 +215,7 @@ class FPModuleMorphism(
     ]: ...
     def suspension(
         self,
-        t: int | Integer,
+        t: Int,
     ) -> FPModuleMorphism[
         _AlgebraElement,
         _GroundElement,
@@ -228,7 +228,7 @@ class FPModuleMorphism(
     ]: ...
     def kernel_inclusion(
         self,
-        top_dim: int | Integer | None = ...,
+        top_dim: Int | None = ...,
         verbose: bool = ...,
     ) -> FPModuleMorphism[
         _AlgebraElement,
@@ -236,7 +236,7 @@ class FPModuleMorphism(
     ]: ...
     def image(
         self,
-        top_dim: int | Integer | None = ...,
+        top_dim: Int | None = ...,
         verbose: bool = ...,
     ) -> FPModuleMorphism[
         _AlgebraElement,
@@ -244,13 +244,13 @@ class FPModuleMorphism(
     ]: ...
     def is_injective(
         self,
-        top_dim: int | Integer | None = ...,
+        top_dim: Int | None = ...,
         verbose: bool = ...,
     ) -> bool: ...
     def is_surjective(self) -> bool: ...
     def _resolve_kernel(
         self,
-        top_dim: int | Integer | None = ...,
+        top_dim: Int | None = ...,
         verbose: bool = ...,
     ) -> FreeGradedModuleMorphism[
         _AlgebraElement,
@@ -258,7 +258,7 @@ class FPModuleMorphism(
     ]: ...
     def _resolve_image(
         self,
-        top_dim: int | Integer | None = ...,
+        top_dim: Int | None = ...,
         verbose: bool = ...,
     ) -> FreeGradedModuleMorphism[
         _AlgebraElement,

@@ -2,7 +2,7 @@ from collections.abc import Iterable, Sequence
 from typing import TypeAlias
 
 from sage.categories.morphism import Morphism
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.category_object import CategoryObject
 from sage.structure.element import Element, Expression
 from sage.tensor.modules.comp import Components
@@ -23,7 +23,7 @@ class TensorFreeSubmodule_sym(TensorFreeModule):
     def __init__(
         self,
         fmodule: FiniteRankFreeModule,
-        tensor_type: _TensorType | Sequence[int | Integer],
+        tensor_type: _TensorType | Sequence[Int],
         name: str | None = ...,
         latex_name: str | None = ...,
         sym: _Symmetry = ...,

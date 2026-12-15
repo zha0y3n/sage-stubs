@@ -5,7 +5,7 @@ from sage.matrix.matrix_dense import Matrix_dense
 from sage.matrix.matrix_space import MatrixData, MatrixSpace
 from sage.rings.finite_rings.element_base import FiniteRingElement
 from sage.rings.finite_rings.integer_mod import IntegerMod_int
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.parent import ElementConstructorInput, Parent
 
 _FieldElement = TypeVar(
@@ -75,13 +75,13 @@ class Matrix_gfpn_dense(
     ) -> None: ...
     def get_slice(
         self,
-        i: int | Integer,
-        j: int | Integer,
+        i: Int,
+        j: Int,
     ) -> Self: ...
     def _rowlist_(
         self,
-        i: int | Integer,
-        j: int | Integer = ...,
+        i: Int,
+        j: Int = ...,
     ) -> list[int]: ...
     def _list(self) -> list[_FieldElement]: ...
     def _richcmp_(self, right: Self, op: int) -> bool: ...
@@ -92,7 +92,7 @@ class Matrix_gfpn_dense(
     def _multiply_strassen(
         self,
         right: Self,
-        cutoff: int | Integer = ...,
+        cutoff: Int = ...,
     ) -> Self: ...
     def __truediv__(
         self,
@@ -118,16 +118,16 @@ def mtx_unpickle[
     _T: FiniteRingElement,
 ](
     field_or_space: MatrixSpace[_T],
-    nrows: int | Integer,
-    ncols: int | Integer,
+    nrows: Int,
+    ncols: Int,
     data: bytes | str,
     mutable: bool,
 ) -> Matrix_gfpn_dense[_T]: ...
 @overload
 def mtx_unpickle(
-    field_or_space: int | Integer,
-    nrows: int | Integer,
-    ncols: int | Integer,
+    field_or_space: Int,
+    nrows: Int,
+    ncols: Int,
     data: bytes | str,
     mutable: bool,
 ) -> Matrix_gfpn_dense[FiniteRingElement]: ...

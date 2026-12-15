@@ -16,7 +16,7 @@ from sage.modules.module import Module
 from sage.modules.module_functors import QuotientModuleFunctor
 from sage.rings.ideal import Ideal_generic
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import RingElement
 from sage.structure.parent import ElementConstructorInput, Parent
 
@@ -120,8 +120,8 @@ class FGP_Module_class(
         x: FGP_Element[_Scalar] | FreeModuleElement[_Scalar],
         reduce: bool = ...,
     ) -> FreeModuleElement[_Scalar]: ...
-    def gen(self, i: int | Integer) -> FGP_Element[_Scalar]: ...
-    def smith_form_gen(self, i: int | Integer) -> FGP_Element[_Scalar]: ...
+    def gen(self, i: Int) -> FGP_Element[_Scalar]: ...
+    def smith_form_gen(self, i: Int) -> FGP_Element[_Scalar]: ...
     def optimized(
         self,
     ) -> tuple[FGP_Module_class[_Scalar], Matrix[_Scalar] | None]: ...
@@ -167,17 +167,17 @@ class FGP_Module_class(
     ) -> Morphism[FreeModuleElement[_Scalar], FGP_Element[_Scalar]]: ...
 
 def random_fgp_module(
-    n: int | Integer,
+    n: Int,
     R: Parent[_Scalar] = ...,
     finite: bool = ...,
 ) -> FGP_Module_class[_Scalar]: ...
 def random_fgp_morphism_0(
-    n: int | Integer,
+    n: Int,
     R: Parent[_Scalar] = ...,
     finite: bool = ...,
 ) -> FGP_Morphism[_Scalar]: ...
 def _test_morphism_0(
-    n: int | Integer,
+    n: Int,
     R: Parent[_Scalar] = ...,
     finite: bool = ...,
 ) -> None: ...

@@ -10,7 +10,7 @@ from sage.modules.free_module import (
 from sage.modules.free_module_element import FreeModuleElement
 from sage.modules.quotient_module import FreeModule_ambient_field_quotient
 from sage.rings.infinity import MinusInfinity, PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import FieldElement, RingElement
 from sage.structure.parent import ElementConstructorInput, Parent
 
@@ -45,7 +45,7 @@ def normalize_degree(
     deg: FiltrationDegree,
 ) -> Integer | PlusInfinity | MinusInfinity: ...
 def construct_from_dim_degree(
-    dim: int | Integer,
+    dim: Int,
     max_degree: FiltrationDegree | None,
     base_ring: Parent[_Scalar],
     check: bool,
@@ -70,9 +70,9 @@ class FilteredVectorSpace_class(
     def __init__(
         self,
         base_ring: Parent[_Scalar],
-        dim: int | Integer,
+        dim: Int,
         generators: Sequence[FreeModuleElement[_Scalar]],
-        filtration: Mapping[FiltrationDegree, Iterable[int | Integer]],
+        filtration: Mapping[FiltrationDegree, Iterable[Int]],
         check: bool = ...,
     ) -> None: ...
     @overload
@@ -107,11 +107,11 @@ class FilteredVectorSpace_class(
         dict[Integer | PlusInfinity, tuple[Integer, ...]],
     ]: ...
     def _repr_field_name(self) -> str: ...
-    def _repr_vector_space(self, dim: int | Integer) -> str: ...
+    def _repr_vector_space(self, dim: Int) -> str: ...
     def _repr_degrees(
         self,
-        min_deg: int | Integer,
-        max_deg: int | Integer,
+        min_deg: Int,
+        max_deg: Int,
     ) -> list[str]: ...
     def _repr_(self) -> str: ...
     def __eq__(self, other: object) -> bool: ...
@@ -136,25 +136,25 @@ class FilteredVectorSpace_class(
     ) -> FilteredVectorSpace_class[_Scalar]: ...
     def _power_operation(
         self,
-        n: int | Integer,
+        n: Int,
         operation: str,
     ) -> FilteredVectorSpace_class[_Scalar]: ...
     def exterior_power(
         self,
-        n: int | Integer,
+        n: Int,
     ) -> FilteredVectorSpace_class[_Scalar]: ...
     def wedge(
         self,
-        n: int | Integer,
+        n: Int,
     ) -> FilteredVectorSpace_class[_Scalar]: ...
     def symmetric_power(
         self,
-        n: int | Integer,
+        n: Int,
     ) -> FilteredVectorSpace_class[_Scalar]: ...
     def dual(self) -> FilteredVectorSpace_class[_Scalar]: ...
     def shift(
         self,
-        deg: int | Integer,
+        deg: Int,
     ) -> FilteredVectorSpace_class[_Scalar]: ...
     def random_deformation(
         self,

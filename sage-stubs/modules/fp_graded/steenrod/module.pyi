@@ -13,7 +13,7 @@ from sage.modules.fp_graded.free_module import (
 from sage.modules.fp_graded.module import FPModule, FPRelations
 from sage.modules.fp_graded.steenrod.profile import SteenrodProfile
 from sage.rings.finite_rings.element_base import FiniteRingElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import RingElement
 
 type SteenrodModuleElement = (
@@ -54,12 +54,12 @@ class SteenrodFPModule(
     ) -> SteenrodFPModuleHomspace: ...
     def minimal_presentation(
         self,
-        top_dim: int | Integer | None = ...,
+        top_dim: Int | None = ...,
         verbose: bool = ...,
     ) -> SteenrodFPModuleMorphism: ...
     def suspension(
         self,
-        t: int | Integer,
+        t: Int,
     ) -> SteenrodFPModule: ...
     def submodule_inclusion(
         self,
@@ -68,7 +68,7 @@ class SteenrodFPModule(
     def resolution(
         self,
         k: int,
-        top_dim: int | Integer | None = ...,
+        top_dim: Int | None = ...,
         verbose: bool = ...,
     ) -> list[SteenrodFreeModuleMorphism]: ...
 
@@ -88,17 +88,17 @@ class SteenrodFreeModule(
     ) -> SteenrodFreeModuleHomspace: ...
     def suspension(
         self,
-        t: int | Integer,
+        t: Int,
     ) -> SteenrodFreeModule: ...
     def resolution(
         self,
         k: int,
-        top_dim: int | Integer | None = ...,
+        top_dim: Int | None = ...,
         verbose: bool = ...,
     ) -> list[SteenrodFreeModuleMorphism]: ...
     def minimal_presentation(
         self,
-        top_dim: int | Integer | None = ...,
+        top_dim: Int | None = ...,
         verbose: bool = ...,
     ) -> SteenrodFreeModuleMorphism: ...
 

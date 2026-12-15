@@ -4,7 +4,7 @@ from typing import Generic, Literal, Protocol, Self, TypeVar, overload
 from sage.groups.perm_gps.permgroup_element import PermutationGroupElement
 from sage.modules.free_module_element import FreeModuleElement
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import Element, Expression, RingElement
 from sage.structure.element import Matrix as MatrixElement
 from sage.structure.parent import ElementConstructorInput, Parent
@@ -381,7 +381,7 @@ class Matrix(MatrixElement[_Scalar], Generic[_Scalar]):
     @overload
     def __pow__[M, I](
         self: _MatrixPowerData[M, I],
-        n: int | Integer,
+        n: Int,
         ignored: None = ...,
     ) -> M | I: ...
     @overload

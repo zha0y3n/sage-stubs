@@ -45,6 +45,7 @@ reports/
 !.env.example
 
 # Editor & OS files
+.vscode/
 .idea/
 *.swp
 *.swo

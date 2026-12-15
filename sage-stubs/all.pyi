@@ -9,7 +9,7 @@ from sage.algebras.quatalg.quaternion_algebra import QuaternionAlgebra_abstract
 from sage.groups.abelian_gps.abelian_group import AbelianGroup_class
 from sage.groups.additive_abelian.additive_abelian_group import AdditiveAbelianGroup_class
 from sage.rings.fraction_field import FractionField_generic
-from sage.rings.ideal import Ideal_generic, ideal as ideal
+from sage.rings.ideal import Ideal_generic
 from sage.rings.number_field.number_field import CyclotomicField as CyclotomicField
 from sage.rings.polynomial.polynomial_quotient_ring import PolynomialQuotientRing_generic
 from sage.rings.power_series_ring import PowerSeriesRing_generic
@@ -224,11 +224,11 @@ from sage.rings.all import (
     AlgebraicReal as AlgebraicReal,
     AlgebraicRealField as AlgebraicRealField,
     Integer as Integer,
-    IntegerRing_class,
     NonNegativeIntegerSemiring as NonNegativeIntegerSemiring,
     QQbar as QQbar,
     Rational as Rational,
     RationalField as RationalField,
+    ideal as ideal,
 )
 from sage.rings.complex_double import CDF as CDF
 from sage.rings.complex_mpfr import ComplexField_class, ComplexNumber as ComplexNumber
@@ -248,7 +248,7 @@ from sage.rings.infinity import (
     PlusInfinity,
     infinity as infinity,
 )
-from sage.rings.integer_ring import crt_basis as crt_basis
+from sage.rings.integer_ring import IntegerRing_class, crt_basis as crt_basis
 from sage.rings.laurent_series_ring import LaurentSeriesRing as LaurentSeriesRing
 from sage.rings.number_field.number_field import (
     NumberField_generic,
@@ -263,7 +263,7 @@ from sage.rings.polynomial.polynomial_ring import (
     polygens as polygens,
 )
 from sage.rings.polynomial.polynomial_ring_constructor import (
-    BooleanPolynomialRing as BooleanPolynomialRing,
+    BooleanPolynomialRing_constructor as BooleanPolynomialRing,
 )
 from sage.rings.real_arb import RealBallField as RealBallField
 from sage.rings.real_double import RDF as RDF
@@ -663,7 +663,7 @@ def CRT_list(
 def xgcd(a: int | Integer, b: int | Integer) -> tuple[Integer, Integer, Integer]: ...
 def inverse_mod(a: int | Integer, m: int | Integer) -> Integer: ...
 def power_mod(a: int | Integer, n: int | Integer, m: int | Integer) -> Integer: ...
-def is_pseudoprime(n: int | Integer, flag: int = 0) -> bool: ...
+def is_pseudoprime(n: int | Integer) -> bool: ...
 def is_square(
     n: int | Integer | Element, root: bool = False
 ) -> bool | tuple[bool, Integer]: ...

@@ -143,13 +143,6 @@ def span(
     check: bool = ...,
     already_echelonized: bool = ...,
 ) -> Module_free_ambient[_Scalar]: ...
-def vector_space(
-    span: GeneratorFamily[_FieldScalar],
-    base_ring: Parent[_FieldScalar] | None = ...,
-    check: bool = ...,
-    already_echelonized: bool = ...,
-) -> FreeModule_generic_field[_FieldScalar]: ...
-def is_FreeModule(x: object) -> bool: ...
 
 
 class Module_free_ambient(

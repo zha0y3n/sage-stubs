@@ -1,9 +1,7 @@
 from sage.rings.ideal import (
     Ideal as Ideal,
 )
-from sage.rings.ideal import (
-    ideal as ideal,
-)
+ideal = Ideal
 from sage.rings.infinity import (
     Infinity as Infinity,
 )
@@ -25,9 +23,6 @@ from sage.rings.integer_ring import (
 )
 from sage.rings.integer_ring import (
     IntegerRing as IntegerRing,
-)
-from sage.rings.integer_ring import (
-    IntegerRing_class as IntegerRing_class,
 )
 from sage.rings.integer_ring import (
     crt_basis as crt_basis,

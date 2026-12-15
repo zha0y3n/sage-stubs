@@ -1,3 +1,3 @@
-from sage.libs.gap.element import ElementLibGAP
+from sage.groups.libgap_wrapper import ElementLibGAP
 
 class MatrixGroupElement_gap(ElementLibGAP): ...

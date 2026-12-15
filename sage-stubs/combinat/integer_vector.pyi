@@ -1,7 +1,7 @@
 from collections.abc import Iterable
 from typing import ClassVar
 
-from sage.modules.specht_module import SpechtModule
+from sage.combinat.specht_module import SpechtModule
 from sage.rings.commutative_ring import CommutativeRing
 from sage.structure.list_clone import ClonableArray
 

@@ -36,7 +36,7 @@ class SymbolicOperator(Protocol):
     ) -> SymbolicInput: ...
 
 
-class RootConvergence(Protocol):
+class _RootConvergence(Protocol):
     converged: bool
     flag: str
     function_calls: int
@@ -445,7 +445,7 @@ class Expression(Expression_abc):
         maxiter: int,
         full_output: Literal[True],
         imaginary_tolerance: float = 1e-8,
-    ) -> tuple[float, RootConvergence]: ...
+    ) -> tuple[float, _RootConvergence]: ...
     def find_local_maximum(
         self,
         a: float,

@@ -7,13 +7,13 @@ from typing import Protocol, SupportsIndex
 
 # A value that converts to PARI through its `__pari__` method, as a SageMath
 # element does.
-class SupportsPari(Protocol):
+class _SupportsPari(Protocol):
     def __pari__(self) -> Gen: ...
 
 # What `objtogen` in cypari2/convert.pyx converts to a PARI object: a `Gen`,
 # a value with `__pari__`, a Python number, a GP expression as a string, and
 # a sequence of these (a PARI vector).
-type PariInput = Gen | SupportsPari | int | float | complex | str | Sequence[PariInput]
+type PariInput = Gen | _SupportsPari | int | float | complex | str | Sequence[PariInput]
 
 class Gen_base:
     def type(self) -> str: ...

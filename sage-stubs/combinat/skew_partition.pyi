@@ -5,7 +5,7 @@ from sage.sets.finite_set import FiniteSet
 from sage.combinat.posets.posets import FinitePoset
 from sage.graphs.digraph import DiGraph
 from sage.combinat.sf.sfa import SymmetricFunction
-from sage.algebras.specht_module import SpechtModule
+from sage.combinat.specht_module import SpechtModule
 from sage.rings.ring import Ring
 
 class SkewPartition(Element):

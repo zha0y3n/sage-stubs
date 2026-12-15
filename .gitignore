@@ -1,11 +1,54 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Packaging & build artifacts
 build/
 dist/
+wheels/
 *.egg-info/
-__pycache__/
-*.pyc
+*.egg
+.installed.cfg
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Type checkers, linters & test caches
 .mypy_cache/
 .ruff_cache/
 .basedpyright/
+.pyright/
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# SageMath generated files
+*.sage.py
+
+# Reports & local worktrees
 reports/
-.venv/
-.worktrees
+.worktrees/
+
+# Local environment & secrets
+.env
+.env.*
+!.env.example
+
+# Editor & OS files
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini

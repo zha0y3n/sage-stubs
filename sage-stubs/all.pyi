@@ -276,8 +276,8 @@ from sage.rings.infinity import (
     PlusInfinity,
     infinity as infinity,
 )
+from sage.rings.integer import Int
 from sage.rings.integer_ring import IntegerRing_class, crt_basis as crt_basis
-from sage.rings.laurent_series_ring import LaurentSeriesRing as LaurentSeriesRing
 from sage.rings.number_field.number_field import (
     NumberField_generic,
 )
@@ -356,9 +356,9 @@ type SageGlobal = (
 class _Factory_GF:
     def __call__(
         self,
-        q: int | Integer,
+        q: Int,
         name: str = "a",
-        modulus: int | Polynomial | None = None,
+        modulus: int | str | Polynomial | None = None,
         proof: bool = True,
         **kwds: FactoryArgument,
     ) -> _FiniteFieldType: ...
@@ -367,7 +367,7 @@ GF: _Factory_GF
 FiniteField: _Factory_GF
 
 class _Factory_IntegerModRing:
-    def __call__(self, order: int | Integer = ...) -> IntegerModRing_generic: ...
+    def __call__(self, order: Int = ...) -> IntegerModRing_generic: ...
 
 IntegerModRing: _Factory_IntegerModRing
 Integers: _Factory_IntegerModRing
@@ -381,11 +381,11 @@ IntegerRing: _Factory_IntegerRing
 class _Factory_PolynomialRing:
     @overload
     def __call__(
-        self, base_ring: Ring, n: int | Integer, names: str | list[str] | tuple[str, ...], *args: object, **kwds: object
+        self, base_ring: Ring, n: Int, names: str | list[str] | tuple[str, ...], *args: object, **kwds: object
     ) -> MPolynomialRing_base: ...
     @overload
     def __call__(
-        self, base_ring: Ring, names: str, n: int | Integer, *args: object, **kwds: object
+        self, base_ring: Ring, names: str, n: Int, *args: object, **kwds: object
     ) -> MPolynomialRing_base: ...
     @overload
     def __call__(
@@ -411,14 +411,14 @@ LaurentPolynomialRing: _Factory_LaurentPolynomialRing
 
 class _Factory_RealField:
     def __call__(
-        self, prec: int | Integer = ..., sci_not: int = ..., rnd: object = ...
+        self, prec: Int = ..., sci_not: int = ..., rnd: object = ...
     ) -> RealField_class: ...
 
 RealField: _Factory_RealField
 
 class _Factory_ComplexField:
     def __call__(
-        self, prec: int = ..., names: str | None = ...
+        self, prec: Int = ..., names: str | None = ...
     ) -> ComplexField_class: ...
 
 ComplexField: _Factory_ComplexField
@@ -430,13 +430,13 @@ class _Factory_NumberField:
         name: str | None = ...,
         check: bool = ...,
         names: str | tuple[str, ...] | None = ...,
-        embedding: Map | Morphism | None = ...,
+        embedding: Map | Morphism | Element | float | complex | None = ...,
         latex_name: str | None = ...,
-        assume_disc_small: Polynomial | MPolynomial = ...,
-        maximize_at_primes: Polynomial | MPolynomial | None = ...,
-        structure: Polynomial | MPolynomial | None = ...,
+        assume_disc_small: bool = ...,
+        maximize_at_primes: object = ...,
+        structure: object = ...,
         *,
-        latex_names: Polynomial | MPolynomial | None = ...,
+        latex_names: str | tuple[str, ...] | None = ...,
         **kwds: ElementConstructorInput,
     ) -> NumberField_generic: ...
 
@@ -448,7 +448,7 @@ class _Factory_QuadraticField:
         D: ElementConstructorInput,
         name: str | None = ...,
         check: bool = ...,
-        embedding: Map | Morphism | None = ...,
+        embedding: Map | Morphism | Element | bool | float | complex = ...,
         latex_name: str = ...,
         **args: ElementConstructorInput,
     ) -> NumberField_generic: ...
@@ -458,8 +458,8 @@ QuadraticField: _Factory_QuadraticField
 class _Factory_Qp:
     def __call__(
         self,
-        p: int | Integer,
-        prec: Integer | int | None = None,
+        p: Int,
+        prec: Int | None = None,
         type: str = "capped-rel",
         print_mode: str | None = None,
         names: str | tuple[str, ...] | None = None,
@@ -478,8 +478,8 @@ Qp: _Factory_Qp
 class _Factory_Zp:
     def __call__(
         self,
-        p: int | Integer,
-        prec: Integer | int | None = None,
+        p: Int,
+        prec: Int | None = None,
         type: str = "capped-rel",
         print_mode: str | None = None,
         names: str | tuple[str, ...] | None = None,
@@ -504,8 +504,8 @@ class _Factory_HyperellipticCurve:
     def __call__(
         self,
         f: object,
-        h: int = ...,
-        names: list[SageObject] = ...,
+        h: object = ...,
+        names: str | _Sequence[str] = ...,
         check_squarefree: bool = ...,
         distinguished_point: object = ...,
     ) -> SageObject: ...
@@ -601,7 +601,7 @@ VectorSpace: _Factory_VectorSpace
 class _Factory_PermutationGroup:
     def __call__(
         self,
-        group_generators: Iterable[PermutationGroupGeneratorInput] | None = ...,
+        gens: Iterable[PermutationGroupGeneratorInput] | None = ...,
         *args: ElementConstructorInput,
         **kwds: ElementConstructorInput,
     ) -> PermutationGroup_generic: ...
@@ -620,8 +620,10 @@ class _Factory_PowerSeriesRing:
         name: str | None = None,
         arg2: object = None,
         names: str | None = None,
-        default_prec: int | None = None,
         sparse: bool = False,
+        default_prec: Int | None = None,
+        order: str = "negdeglex",
+        num_gens: Int | None = None,
         implementation: str | None = None,
     ) -> PowerSeriesRing_generic: ...
 
@@ -685,26 +687,40 @@ AdditiveAbelianGroup: _Factory_AdditiveAbelianGroup
 
 BooleanPolynomialRing = _BooleanPolynomialRing
 
-def mod(x: Element | int | Integer, m: int | Integer) -> IntegerMod_abstract: ...
+def mod(n: Element | Int, m: Int, parent: Parent | None = None) -> IntegerMod_abstract: ...
+@overload
 def crt(
-    a: int | Integer | _Sequence[int | Integer],
-    b: int | Integer | _Sequence[int | Integer],
-    m: int | Integer | None = None,
-    n: int | Integer | None = None,
+    a: Int | _Sequence[Int],
+    b: Int | _Sequence[Int],
+    m: Int | None = None,
+    n: Int | None = None,
 ) -> Integer: ...
+@overload
+def crt(
+    a: Element | _Sequence[Element],
+    b: Element | _Sequence[Element],
+    m: Element | None = None,
+    n: Element | None = None,
+) -> Element: ...
 def CRT_list(
-    values: _Sequence[int | Integer], moduli: _Sequence[int | Integer]
+    values: _Sequence[Int | Element], moduli: _Sequence[Int | Element] | None = None
 ) -> Integer: ...
-def xgcd(a: int | Integer, b: int | Integer) -> tuple[Integer, Integer, Integer]: ...
-def inverse_mod(a: int | Integer, m: int | Integer) -> Integer: ...
-def power_mod(a: int | Integer, n: int | Integer, m: int | Integer) -> Integer: ...
-def is_pseudoprime(n: int | Integer) -> bool: ...
-def is_square(
-    n: int | Integer | Element, root: bool = False
-) -> bool | tuple[bool, Integer]: ...
-def prime_divisors(n: int | Integer) -> list[Integer]: ...
-def prime_factors(n: int | Integer) -> list[Integer]: ...
-def divisors(n: int | Integer) -> list[Integer]: ...
+@overload
+def xgcd(a: Int, b: Int | None = None) -> tuple[Integer, Integer, Integer]: ...
+@overload
+def xgcd(a: Element, b: Element | None = None) -> tuple[Element, Element, Element]: ...
+def inverse_mod(a: Int, m: Int) -> Integer: ...
+def power_mod(a: Int, n: Int, m: Int) -> Integer: ...
+def is_pseudoprime(n: Int) -> bool: ...
+@overload
+def is_square(n: Int | Element, root: Literal[False] = False) -> bool: ...
+@overload
+def is_square(n: Int | Element, root: Literal[True]) -> tuple[bool, Integer]: ...
+@overload
+def is_square(n: Int | Element, root: bool) -> bool | tuple[bool, Integer]: ...
+def prime_divisors(n: Int) -> list[Integer]: ...
+def prime_factors(n: Int) -> list[Integer]: ...
+def divisors(n: Int) -> list[Integer]: ...
 
 # ---------------------------------------------------------------------------
 # Global singletons & constants

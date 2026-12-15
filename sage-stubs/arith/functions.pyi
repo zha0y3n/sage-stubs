@@ -1,10 +1,10 @@
 from collections.abc import Iterable
 from typing import overload
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import Element
 
 @overload
-def lcm(a: int | Integer | Iterable[int | Integer], b: int | Integer = ...) -> Integer: ...
+def lcm(a: Int | Iterable[Int], b: Int = ...) -> Integer: ...
 @overload
 def lcm(a: Iterable[object], b: None = None) -> Element: ...
 @overload

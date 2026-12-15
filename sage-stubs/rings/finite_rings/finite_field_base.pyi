@@ -14,7 +14,7 @@ from sage.rings.finite_rings.element_base import FiniteRingElement
 from sage.rings.finite_rings.galois_group import GaloisGroup_GF
 from sage.rings.finite_rings.hom_finite_field import FrobeniusEndomorphism_finite_field
 from sage.rings.finite_rings.maps_finite_field import FiniteFieldVectorSpaceIsomorphism
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.morphism import RingHomomorphism
 from sage.rings.number_field.number_field_element import NumberFieldElement
 from sage.rings.polynomial.polynomial_element import Polynomial
@@ -108,7 +108,7 @@ class FiniteField(Field, Generic[_FiniteElement]):
     def absolute_degree(self) -> int: ...
     def from_integer(
         self,
-        n: int | Integer,
+        n: Int,
         reverse: bool = ...,
     ) -> _FiniteElement: ...
     def gen(self, n: int = ..., /) -> _FiniteElement: ...
@@ -126,8 +126,8 @@ class FiniteField(Field, Generic[_FiniteElement]):
     def polynomial(self, name: str | None = ...) -> Polynomial: ...
     def random_element(
         self,
-        *args: int | Integer,
-        **kwds: int | Integer | bool,
+        *args: Int,
+        **kwds: Int | bool,
     ) -> _FiniteElement: ...
     def some_elements(self) -> list[_FiniteElement]: ...
     def polynomial_ring(
@@ -159,7 +159,7 @@ class FiniteField(Field, Generic[_FiniteElement]):
     ) -> tuple[AlgebraicExtensionFunctor, FiniteField] | None: ...
     def extension(
         self,
-        poly: int | Integer | Polynomial | NumberFieldElement,
+        poly: Int | Polynomial | NumberFieldElement,
         name: str | None = ...,
         names: str | tuple[str, ...] | None = ...,
         latex_name: str | None = ...,
@@ -171,21 +171,21 @@ class FiniteField(Field, Generic[_FiniteElement]):
     @overload
     def subfield(
         self,
-        degree: int | Integer,
+        degree: Int,
         name: str | None = ...,
         map: Literal[False] = ...,
     ) -> FiniteField: ...
     @overload
     def subfield(
         self,
-        degree: int | Integer,
+        degree: Int,
         name: str | None,
         map: Literal[True],
     ) -> tuple[FiniteField, RingHomomorphism, RingHomomorphism]: ...
 
     def subfields(
         self,
-        degree: int | Integer = ...,
+        degree: Int = ...,
         name: str | None = ...,
     ) -> list[tuple[FiniteField, RingHomomorphism]]: ...
     def algebraic_closure(self) -> AlgebraicClosureFiniteField_generic: ...
@@ -194,7 +194,7 @@ class FiniteField(Field, Generic[_FiniteElement]):
     def embeddings(self, K: FiniteField) -> list[RingHomomorphism]: ...
     def frobenius_endomorphism(
         self,
-        n: int | Integer = ...,
+        n: Int = ...,
     ) -> FrobeniusEndomorphism_finite_field: ...
     def galois_group(self) -> GaloisGroup_GF: ...
     def dual_basis(
@@ -211,12 +211,13 @@ class FiniteField(Field, Generic[_FiniteElement]):
     def degree(self) -> Integer: ...
     def prime_subfield(self) -> FiniteField: ...
     def is_perfect(self) -> bool: ...
-    def zeta(self, n: int | Integer = ...) -> _FiniteElement: ...
+    def zeta(self, n: Int = ...) -> _FiniteElement: ...
+    def vector_space(self, *args: object, **kwds: object) -> FreeModule_generic: ...
 
 
 def unpickle_FiniteField_ext(
     _type: type,
-    order: int | Integer,
+    order: Int,
     variable_name: str,
     modulus: Polynomial,
     kwargs: dict[str, FactoryArgument],
@@ -225,7 +226,7 @@ def unpickle_FiniteField_ext(
 
 def unpickle_FiniteField_prm(
     _type: type,
-    order: int | Integer,
+    order: Int,
     variable_name: str,
     kwargs: dict[str, FactoryArgument],
 ) -> FiniteField: ...

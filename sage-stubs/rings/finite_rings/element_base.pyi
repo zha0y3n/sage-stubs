@@ -5,7 +5,7 @@ from cypari2.gen import Gen
 from sage.categories.map import Map
 from sage.matrix.matrix0 import Matrix
 from sage.modules.free_module_element import FreeModuleElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.ring import Field
 from sage.structure.element import Element, RingElement
@@ -15,7 +15,7 @@ from sage.structure.sage_object import SageObject
 class FiniteRingElement(RingElement):
     def _nth_root_common(
         self,
-        n: int | Integer,
+        n: Int,
         all: bool,
         algorithm: str | None,
         cunningham: bool,
@@ -32,9 +32,45 @@ class FiniteRingElement(RingElement):
     def log(
         self,
         base: object = ...,
-        order: int | Integer | None = ...,
+        order: Int | None = ...,
     ) -> Integer: ...
     def polynomial(self, name: str | None = ...) -> Polynomial: ...
+    def minpoly(
+        self,
+        var: str = ...,
+        algorithm: str = ...,
+    ) -> Polynomial: ...
+    def minimal_polynomial(self, var: str = ...) -> Polynomial: ...
+    def charpoly(
+        self,
+        var: str = ...,
+        algorithm: str = ...,
+    ) -> Polynomial: ...
+    def norm(self) -> FiniteRingElement: ...
+    def trace(self) -> FiniteRingElement: ...
+    def multiplicative_order(self) -> Integer: ...
+    def additive_order(self) -> Integer: ...
+    def is_square(self) -> bool: ...
+    def square_root(
+        self,
+        extend: bool = ...,
+        all: bool = ...,
+    ) -> Self | list[Self] | None: ...
+    def sqrt(
+        self,
+        extend: bool = ...,
+        all: bool = ...,
+    ) -> Self | list[Self] | None: ...
+    def nth_root(
+        self,
+        n: Int,
+        extend: bool = ...,
+        all: bool = ...,
+        algorithm: str | None = ...,
+        cunningham: bool = ...,
+    ) -> Self | list[Self] | None: ...
+    def frobenius(self, k: Int = 1) -> Self: ...
+    def to_integer(self, reverse: bool = ...) -> Integer: ...
 
 
 _Coefficient = TypeVar(
@@ -96,14 +132,14 @@ class FinitePolyExtElement(
     ) -> Self | list[Self] | None: ...
     def nth_root(
         self,
-        n: int | Integer,
+        n: Int,
         extend: bool = ...,
         all: bool = ...,
         algorithm: str | None = ...,
         cunningham: bool = ...,
     ) -> Self | list[Self] | None: ...
-    def pth_power(self, k: int | Integer = ...) -> Self: ...
-    def pth_root(self, k: int | Integer = ...) -> Self: ...
+    def pth_power(self, k: Int = ...) -> Self: ...
+    def pth_root(self, k: Int = ...) -> Self: ...
     def conjugate(self) -> Self: ...
     def to_integer(self, reverse: bool = ...) -> Integer: ...
     def to_bytes(self, byteorder: str = ...) -> bytes: ...
@@ -113,4 +149,4 @@ class Cache_base(
     SageObject,
     Generic[_Coefficient],
 ):
-    def fetch_int(self, number: int | Integer) -> FinitePolyExtElement[_Coefficient]: ...
+    def fetch_int(self, number: Int) -> FinitePolyExtElement[_Coefficient]: ...

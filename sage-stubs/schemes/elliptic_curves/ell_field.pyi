@@ -7,7 +7,7 @@ from sage.categories.map import Map
 from sage.groups.additive_abelian.additive_abelian_wrapper import AdditiveAbelianGroupWrapper
 from sage.graphs.digraph import DiGraph
 from sage.graphs.graph import Graph
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.laurent_series_ring_element import LaurentSeries
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.ring import Ring
@@ -37,29 +37,29 @@ class EllipticCurve_field(EllipticCurve_generic, ProjectivePlaneCurve_field):
     def is_sextic_twist(self, other: EllipticCurve_generic) -> RingElement | Integer: ...
     def descend_to(self, K: Ring, f: Map | None = ...) -> Self | list[Self]: ...
     def division_field(
-        self, n: int | Integer, names: str = ..., map: bool = False, **kwds: _DivisionFieldKeyword
+        self, n: Int, names: str = ..., map: bool = False, **kwds: _DivisionFieldKeyword
     ) -> Ring | tuple[Ring, Map]:
         ...
     def torsion_subgroup(
         self,
-        n: int | Integer,
+        n: Int,
         *,
         extend: bool = False,
         algorithm: str | None = None,
     ) -> AdditiveAbelianGroupWrapper:
         ...
     def torsion_gens(
-        self, n: int | Integer, *args: _TorsionKeyword, **kwds: _TorsionKeyword
+        self, n: Int, *args: _TorsionKeyword, **kwds: _TorsionKeyword
     ) -> tuple[EllipticCurvePoint_field, ...]: ...
     def torsion_basis(
-        self, n: int | Integer, *args: _TorsionKeyword, **kwds: _TorsionKeyword
+        self, n: Int, *args: _TorsionKeyword, **kwds: _TorsionKeyword
     ) -> tuple[EllipticCurvePoint_field, EllipticCurvePoint_field]: ...
     def _Hom_(self, other: EllipticCurve_generic, category: Category | None = ...) -> Homset[Self, EllipticCurve_generic]: ...
     def isogeny(
         self,
         kernel: EllipticCurvePoint_field | list[EllipticCurvePoint_field] | tuple[EllipticCurvePoint_field, ...] | Polynomial | list[RingElement] | tuple[RingElement, ...] | None,
         codomain: Self | None = ...,
-        degree: int | Integer | None = ...,
+        degree: Int | None = ...,
         model: str | None = ...,
         check: bool = True,
         algorithm: str | None = None,
@@ -79,23 +79,23 @@ class EllipticCurve_field(EllipticCurve_generic, ProjectivePlaneCurve_field):
     def kernel_polynomial_from_divisor(
         self,
         f: Polynomial,
-        l: int | Integer,
+        l: Int,
         *,
         check: bool = True,
     ) -> Polynomial: ...
     def isogenies_prime_degree(
         self,
-        l: int | Integer | list[int | Integer] | tuple[int | Integer, ...] | None = ...,
-        max_l: int | Integer = 31,
+        l: Int | list[Int] | tuple[Int, ...] | None = ...,
+        max_l: Int = 31,
     ) -> list[EllipticCurveHom]: ...
-    def isogenies_degree(self, n: int | Integer | Factorization, *, _intermediate: bool = False) -> Iterator[EllipticCurveHom]: ...
+    def isogenies_degree(self, n: Int | Factorization, *, _intermediate: bool = False) -> Iterator[EllipticCurveHom]: ...
     def is_isogenous(self, other: EllipticCurve_generic, field: Ring | None = None) -> bool: ...
     def weierstrass_p(self, prec: int = 20, algorithm: str | None = None) -> LaurentSeries: ...
     def hasse_invariant(self) -> RingElement: ...
-    def isogeny_ell_graph(self, l: int | Integer, directed: bool = True, label_by_j: bool = False) -> Graph | DiGraph: ...
+    def isogeny_ell_graph(self, l: Int, directed: bool = True, label_by_j: bool = False) -> Graph | DiGraph: ...
     def endomorphism_ring_is_commutative(self) -> bool: ...
 
 
 def compute_model(E: EllipticCurve_generic, name: str) -> EllipticCurve_generic: ...
 
-def point_of_order(E: EllipticCurve_generic, n: int | Integer) -> EllipticCurvePoint_field: ...
+def point_of_order(E: EllipticCurve_generic, n: Int) -> EllipticCurvePoint_field: ...

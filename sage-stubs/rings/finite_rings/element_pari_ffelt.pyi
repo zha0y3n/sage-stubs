@@ -4,7 +4,7 @@ from cypari2.gen import Gen
 from sage.interfaces.expect import Expect
 from sage.rings.finite_rings.element_base import FinitePolyExtElement
 from sage.rings.finite_rings.finite_field_pari_ffelt import FiniteField_pari_ffelt
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.integer_ring import IntegerRing_class
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.structure.element import Element
@@ -13,7 +13,7 @@ class FiniteFieldElement_pari_ffelt(FinitePolyExtElement):
     def __init__(
         self,
         parent: FiniteField_pari_ffelt,
-        x: FiniteFieldElement_pari_ffelt | int | Integer | Polynomial | None,
+        x: FiniteFieldElement_pari_ffelt | Int | Polynomial | None,
     ) -> None: ...
     def _repr_(self) -> str: ...
     def __hash__(self) -> int: ...

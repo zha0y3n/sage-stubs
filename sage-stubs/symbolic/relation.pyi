@@ -1,7 +1,7 @@
 from collections.abc import Sequence
 from typing import Literal, overload
 
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.sequence import Sequence_generic
 from sage.symbolic.expression import Expression, SymbolicDomain
 
@@ -56,13 +56,13 @@ def solve(
 @overload
 def solve_mod(
     eqns: Equation | Sequence[Equation],
-    modulus: int | Integer,
+    modulus: Int,
     solution_dict: Literal[False] = False,
 ) -> list[tuple[Integer, ...]]: ...
 @overload
 def solve_mod(
     eqns: Equation | Sequence[Equation],
-    modulus: int | Integer,
+    modulus: Int,
     solution_dict: Literal[True],
 ) -> list[dict[Expression, Integer]]: ...
 

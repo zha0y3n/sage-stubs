@@ -5,7 +5,7 @@ from sage.modules.free_module_element import FreeModuleElement
 from sage.rings.finite_rings.element_base import Cache_base, FinitePolyExtElement
 from sage.rings.finite_rings.finite_field_givaro import FiniteField_givaro
 from sage.rings.function_field.place import FunctionFieldPlace
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.integer_ring import IntegerRing_class
 from sage.rings.number_field.number_field_ideal import NumberFieldIdeal
 from sage.rings.polynomial.polynomial_element import Polynomial
@@ -117,8 +117,8 @@ class FiniteField_givaro_iterator(Iterator[FiniteField_givaroElement]):
 
 def unpickle_Cache_givaro(
     parent: Parent,
-    p: int | Integer | FunctionFieldPlace | NumberFieldIdeal,
-    k: int | Integer,
+    p: Int | FunctionFieldPlace | NumberFieldIdeal,
+    k: Int,
     modulus: ElementConstructorInput,
     rep: ElementConstructorInput,
     cache: ElementConstructorInput,

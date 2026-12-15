@@ -1,16 +1,16 @@
 from typing import overload
 
 from sage.categories.category import Category
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.multi_polynomial_ring_base import MPolynomialRing_base
 from sage.rings.polynomial.polynomial_ring import PolynomialRing_generic
 from sage.rings.ring import Ring
 from sage.structure.parent import Parent
 
 @overload
-def PolynomialRing(base_ring: Ring, n: int | Integer, names: str | list[str] | tuple[str, ...], *args: object, **kwds: object) -> MPolynomialRing_base: ...
+def PolynomialRing(base_ring: Ring, n: Int, names: str | list[str] | tuple[str, ...], *args: object, **kwds: object) -> MPolynomialRing_base: ...
 @overload
-def PolynomialRing(base_ring: Ring, names: str, n: int | Integer, *args: object, **kwds: object) -> MPolynomialRing_base: ...
+def PolynomialRing(base_ring: Ring, names: str, n: Int, *args: object, **kwds: object) -> MPolynomialRing_base: ...
 @overload
 def PolynomialRing(base_ring: Ring, names: list[str] | tuple[str, ...], *args: object, **kwds: object) -> MPolynomialRing_base: ...
 @overload

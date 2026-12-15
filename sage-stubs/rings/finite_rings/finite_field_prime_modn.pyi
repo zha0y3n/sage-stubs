@@ -6,14 +6,14 @@ from sage.rings.finite_rings.finite_field_base import FiniteField
 from sage.rings.finite_rings.finite_field_base import FiniteField as FiniteField_generic
 from sage.rings.finite_rings.integer_mod import IntegerMod_abstract
 from sage.rings.finite_rings.integer_mod_ring import IntegerModRing_generic
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.structure.factory import FactoryArgument, FactoryVersion
 from sage.structure.parent import Parent
 
 class FiniteField_prime_modn(FiniteField_generic, FiniteField, IntegerModRing_generic):
     def __init__(
-        self, p: int | Integer, check: bool = True, modulus: Polynomial | None = None
+        self, p: Int, check: bool = True, modulus: Polynomial | None = None
     ) -> None: ...
     def __reduce__(self) -> tuple[FactoryVersion, FactoryArgument, FactoryVersion]: ...
     def _coerce_map_from_(self, S: Parent) -> Morphism | bool | None: ...

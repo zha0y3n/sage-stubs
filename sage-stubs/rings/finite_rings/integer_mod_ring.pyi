@@ -10,7 +10,7 @@ from sage.interfaces.expect import Expect
 from sage.rings.finite_rings.element_base import FiniteRingElement
 from sage.rings.finite_rings.finite_field_base import FiniteField
 from sage.rings.finite_rings.integer_mod import IntegerMod_abstract
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.integer_ring import IntegerRing_class
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.quotient_ring import QuotientRing_generic
@@ -35,21 +35,21 @@ class IntegerModFactory(
     def get_object(
         self,
         version: FactoryVersion,
-        key: int | Integer,
+        key: Int,
         extra_args: dict[str, Category],
     ) -> IntegerModRing_generic | IntegerRing_class: ...
     def create_key_and_extra_args(
         self,
-        order: int | Integer = ...,
+        order: Int = ...,
         is_field: bool = ...,
         category: Category | None = ...,
     ) -> tuple[int | Integer, dict[str, Category]]: ...
     def create_object(
-        self, version: FactoryVersion, key: int | Integer, **kwds: Category
+        self, version: FactoryVersion, key: Int, **kwds: Category
     ) -> IntegerModRing_generic | IntegerRing_class: ...
 
 def _unit_gens_primepowercase(
-    p: int | Integer, r: int | Integer
+    p: Int, r: Int
 ) -> list[tuple[IntegerMod_abstract, Integer]]: ...
 def crt(v: list[IntegerMod_abstract]) -> IntegerMod_abstract: ...
 
@@ -60,7 +60,7 @@ class IntegerModRing_generic(
 ):
     def __init__(
         self,
-        order: int | Integer,
+        order: Int,
         cache: bool | None = ...,
         category: Category | None = ...,
     ) -> None: ...
@@ -95,7 +95,7 @@ class IntegerModRing_generic(
     def cardinality(self) -> Integer: ...
     def _pari_order(self) -> Integer: ...
     def _element_constructor_(
-        self, x: IntegerMod_abstract | int | Integer | None
+        self, x: IntegerMod_abstract | Int | None
     ) -> IntegerMod_abstract: ...
     def __call__(
         self, x: object = ..., *args: object, **kwds: object
@@ -114,12 +114,12 @@ class IntegerModRing_generic(
     # source takes one ``bound``; the stub keeps the arity of
     # Rings.ParentMethods.random_element, which this method overrides.
     def random_element(
-        self, bound: int | Integer | None = ...
+        self, bound: Int | None = ...
     ) -> IntegerMod_abstract: ...
     def _lift_residue_field_root(
         self,
-        p: int | Integer,
-        e: int | Integer,
+        p: Int,
+        e: Int,
         f: Polynomial,
         fprime: Polynomial,
         root: IntegerMod_abstract,
@@ -152,6 +152,6 @@ class IntegerModRing_generic(
     def _magma_init_(self, magma: Expect) -> str: ...
     def degree(self) -> Integer: ...
 
-def IntegerModRing(order: int | Integer = ...) -> IntegerModRing_generic: ...
+def IntegerModRing(order: Int = ...) -> IntegerModRing_generic: ...
 
 Integers = IntegerModRing

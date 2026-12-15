@@ -6,7 +6,7 @@ from sage.rings.finite_rings.element_givaro import (
 )
 from sage.rings.finite_rings.finite_field_base import FiniteField
 from sage.rings.finite_rings.hom_finite_field_givaro import FrobeniusEndomorphism_givaro
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.polynomial_element import Polynomial
 
 class FiniteField_givaro(FiniteField):
@@ -15,7 +15,7 @@ class FiniteField_givaro(FiniteField):
 
     def __init__(
         self,
-        q: int | Integer,
+        q: Int,
         name: str = "a",
         modulus: Polynomial | None = None,
         repr: str = "poly",
@@ -29,7 +29,7 @@ class FiniteField_givaro(FiniteField):
         self, *args: int, **kwds: int | bool
     ) -> FiniteField_givaroElement: ...
     def _element_constructor_(
-        self, e: FiniteField_givaroElement | int | Integer | str | Polynomial | None
+        self, e: FiniteField_givaroElement | Int | str | Polynomial | None
     ) -> FiniteField_givaroElement: ...
     def gen(self, n: int = 0) -> FiniteField_givaroElement: ...
     def prime_subfield(self) -> FiniteField: ...

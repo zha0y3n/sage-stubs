@@ -5,7 +5,7 @@ from typing import Literal, Protocol, Self, overload
 from sage.matrix.matrix0 import Matrix
 from sage.plot.graphics import Graphics
 from sage.rings.infinity import MinusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.power_series_ring_element import PowerSeries
 from sage.structure.element import Element, Expression as Expression_abc, RingElement
@@ -71,6 +71,12 @@ class Expression(Expression_abc):
     def __rtruediv__(self, other: SymbolicInput) -> Expression: ...
     def __pow__(self, exp: SymbolicInput) -> Expression: ...
     def __neg__(self) -> Expression: ...
+    def __eq__(self, other: object) -> Expression: ...  # type: ignore[override]  # pyright: ignore[reportIncompatibleMethodOverride]
+    def __ne__(self, other: object) -> Expression: ...  # type: ignore[override]  # pyright: ignore[reportIncompatibleMethodOverride]
+    def __lt__(self, other: SymbolicInput) -> Expression: ...  # type: ignore[override]  # pyright: ignore[reportIncompatibleMethodOverride]
+    def __le__(self, other: SymbolicInput) -> Expression: ...  # type: ignore[override]  # pyright: ignore[reportIncompatibleMethodOverride]
+    def __gt__(self, other: SymbolicInput) -> Expression: ...  # type: ignore[override]  # pyright: ignore[reportIncompatibleMethodOverride]
+    def __ge__(self, other: SymbolicInput) -> Expression: ...  # type: ignore[override]  # pyright: ignore[reportIncompatibleMethodOverride]
 
     def assume(self) -> None: ...
     def forget(self) -> None: ...
@@ -129,9 +135,9 @@ class Expression(Expression_abc):
         checksign: bool | None = None,
     ) -> Expression: ...
 
-    def derivative(self, *args: SymbolicVariable | int | Integer) -> Expression: ...
-    def diff(self, *args: SymbolicVariable | int | Integer) -> Expression: ...
-    def differentiate(self, *args: SymbolicVariable | int | Integer) -> Expression: ...
+    def derivative(self, *args: SymbolicVariable | Int) -> Expression: ...
+    def diff(self, *args: SymbolicVariable | Int) -> Expression: ...
+    def differentiate(self, *args: SymbolicVariable | Int) -> Expression: ...
     def gradient(
         self,
         variables: Sequence[Expression] | None = None,
@@ -140,7 +146,7 @@ class Expression(Expression_abc):
     def series(
         self,
         symbol: Expression,
-        order: int | Integer | None = None,
+        order: Int | None = None,
         algorithm: Literal["ginac", "maxima"] = "ginac",
     ) -> Expression: ...
     def residue(self, symbol: Expression) -> Expression: ...
@@ -219,7 +225,7 @@ class Expression(Expression_abc):
     def coefficient(
         self,
         s: SymbolicInput,
-        n: int | Integer = 1,
+        n: Int = 1,
     ) -> Expression: ...
     @overload
     def coefficients(
@@ -480,7 +486,7 @@ class Expression(Expression_abc):
         self,
         Y: Expression,
         X: Expression,
-        n: int | Integer = 1,
+        n: Int = 1,
     ) -> Expression: ...
 
 

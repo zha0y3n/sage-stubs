@@ -1,13 +1,13 @@
 from sage.categories.map import Map
 from sage.rings.finite_rings.element_pari_ffelt import FiniteFieldElement_pari_ffelt
 from sage.rings.finite_rings.finite_field_base import FiniteField
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.structure.factory import FactoryArgument, FactoryVersion
 
 class FiniteField_pari_ffelt(FiniteField):
     def __init__(
-        self, p: int | Integer, modulus: Polynomial, name: str | None = None
+        self, p: Int, modulus: Polynomial, name: str | None = None
     ) -> None: ...
     def __reduce__(self) -> tuple[FactoryVersion, FactoryArgument, FactoryVersion]: ...
     def gen(self, n: int = 0) -> FiniteFieldElement_pari_ffelt: ...

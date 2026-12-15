@@ -7,7 +7,7 @@ from sage.rings.finite_rings.finite_field_prime_modn import FiniteField_prime_mo
 from sage.rings.finite_rings.integer_mod import IntegerMod_abstract
 from sage.rings.finite_rings.maps_finite_field import FiniteFieldVectorSpaceIsomorphism
 from sage.rings.ideal import Ideal_generic
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.morphism import RingHomomorphism
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.quotient_ring import QuotientRingIdeal_generic
@@ -95,5 +95,5 @@ class ResidueFiniteField_prime_modn(ResidueField_generic, FiniteField_prime_modn
         PB: list[Element],
     ) -> None: ...
     def _element_constructor_(
-        self, x: Element | int | Integer | str | Polynomial | None
+        self, x: Element | Int | str | Polynomial | None
     ) -> IntegerMod_abstract: ...

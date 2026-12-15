@@ -3,14 +3,14 @@ from sage.rings.finite_rings.finite_field_ntl_gf2e import FiniteField_ntl_gf2e
 from sage.rings.finite_rings.maps_finite_field import FiniteFieldVectorSpaceIsomorphism
 from sage.rings.finite_rings.residue_field import ResidueField_generic
 from sage.rings.ideal import Ideal_generic
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.structure.element import Element
 
 class ResidueFiniteField_ntl_gf2e(ResidueField_generic, FiniteField_ntl_gf2e):
     def __init__(
         self,
-        q: int | Integer,
+        q: Int,
         name: str,
         modulus: Polynomial,
         repr: str,
@@ -23,8 +23,7 @@ class ResidueFiniteField_ntl_gf2e(ResidueField_generic, FiniteField_ntl_gf2e):
         self,
         e: FiniteField_ntl_gf2eElement
         | Element
-        | int
-        | Integer
+        | Int
         | str
         | Polynomial
         | None,

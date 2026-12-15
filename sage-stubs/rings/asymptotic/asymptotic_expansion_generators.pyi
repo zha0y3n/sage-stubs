@@ -1,7 +1,7 @@
 from collections.abc import Callable
 
 from sage.rings.asymptotic.asymptotic_ring import AsymptoticExpansion
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.rational import Rational
 from sage.structure.element import RingElement
 from sage.structure.sage_object import SageObject
@@ -14,26 +14,26 @@ class AsymptoticExpansionGenerators(SageObject):
     @staticmethod
     def Stirling(
         var: str,
-        precision: int | Integer | None = ...,
+        precision: Int | None = ...,
         skip_constant_factor: bool = ...,
     ) -> AsymptoticExpansion: ...
     @staticmethod
     def log_Stirling(
         var: str,
-        precision: int | Integer | None = ...,
+        precision: Int | None = ...,
         skip_constant_summand: bool = ...,
     ) -> AsymptoticExpansion: ...
     @staticmethod
     def HarmonicNumber(
         var: str,
-        precision: int | Integer | None = ...,
+        precision: Int | None = ...,
         skip_constant_summand: bool = ...,
     ) -> AsymptoticExpansion: ...
     @staticmethod
     def Binomial_kn_over_n(
         var: str,
         k: AsymptoticScalar,
-        precision: int | Integer | None = ...,
+        precision: Int | None = ...,
         skip_constant_factor: bool = ...,
     ) -> AsymptoticExpansion: ...
     @staticmethod
@@ -42,8 +42,8 @@ class AsymptoticExpansionGenerators(SageObject):
         zeta: AsymptoticScalar = ...,
         alpha: AsymptoticScalar = ...,
         beta: AsymptoticScalar = ...,
-        delta: int | Integer = ...,
-        precision: int | Integer | None = ...,
+        delta: Int = ...,
+        precision: Int | None = ...,
         normalized: bool = ...,
     ) -> AsymptoticExpansion: ...
     @staticmethod
@@ -51,23 +51,23 @@ class AsymptoticExpansionGenerators(SageObject):
         var: str,
         phi: ImplicitFunction,
         tau: AsymptoticScalar | None = ...,
-        precision: int | Integer | None = ...,
+        precision: Int | None = ...,
     ) -> AsymptoticExpansion: ...
     @staticmethod
     def ImplicitExpansionPeriodicPart(
         var: str,
         phi: ImplicitFunction,
-        period: int | Integer,
+        period: Int,
         tau: AsymptoticScalar | None = ...,
-        precision: int | Integer | None = ...,
+        precision: Int | None = ...,
     ) -> AsymptoticExpansion: ...
     @staticmethod
     def InverseFunctionAnalysis(
         var: str,
         phi: ImplicitFunction,
         tau: AsymptoticScalar | None = ...,
-        period: int | Integer = ...,
-        precision: int | Integer | None = ...,
+        period: Int = ...,
+        precision: Int | None = ...,
     ) -> AsymptoticExpansion: ...
 
 asymptotic_expansions: AsymptoticExpansionGenerators

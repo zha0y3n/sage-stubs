@@ -1,5 +1,5 @@
 from sage.categories.morphism import Morphism
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.padics.eisenstein_extension_generic import EisensteinExtensionGeneric
 from sage.rings.padics.generic_nodes import (
     pAdicCappedAbsoluteRingGeneric,
@@ -37,7 +37,7 @@ class RelativeRamifiedExtensionRingFixedMod(
         self,
         exact_modulus: ElementConstructorInput,
         approx_modulus: ElementConstructorInput,
-        prec: int | Integer,
+        prec: Int,
         print_mode: ElementConstructorInput,
         shift_seed: ElementConstructorInput,
         names: str | tuple[str, ...],
@@ -51,7 +51,7 @@ class RelativeRamifiedExtensionRingCappedAbsolute(
         self,
         exact_modulus: ElementConstructorInput,
         approx_modulus: ElementConstructorInput,
-        prec: int | Integer,
+        prec: Int,
         print_mode: ElementConstructorInput,
         shift_seed: ElementConstructorInput,
         names: str | tuple[str, ...],
@@ -65,7 +65,7 @@ class RelativeRamifiedExtensionRingCappedRelative(
         self,
         exact_modulus: ElementConstructorInput,
         approx_modulus: ElementConstructorInput,
-        prec: int | Integer,
+        prec: Int,
         print_mode: ElementConstructorInput,
         shift_seed: ElementConstructorInput,
         names: str | tuple[str, ...],
@@ -79,7 +79,7 @@ class RelativeRamifiedExtensionFieldCappedRelative(
         self,
         exact_modulus: ElementConstructorInput,
         approx_modulus: ElementConstructorInput,
-        prec: int | Integer,
+        prec: Int,
         print_mode: ElementConstructorInput,
         shift_seed: ElementConstructorInput,
         names: str | tuple[str, ...],
@@ -93,7 +93,7 @@ class RelativeRamifiedExtensionRingFloatingPoint(
         self,
         exact_modulus: ElementConstructorInput,
         approx_modulus: ElementConstructorInput,
-        prec: int | Integer,
+        prec: Int,
         print_mode: ElementConstructorInput,
         shift_seed: ElementConstructorInput,
         names: str | tuple[str, ...],
@@ -107,7 +107,7 @@ class RelativeRamifiedExtensionFieldFloatingPoint(
         self,
         exact_modulus: ElementConstructorInput,
         approx_modulus: ElementConstructorInput,
-        prec: int | Integer,
+        prec: Int,
         print_mode: ElementConstructorInput,
         shift_seed: ElementConstructorInput,
         names: str | tuple[str, ...],

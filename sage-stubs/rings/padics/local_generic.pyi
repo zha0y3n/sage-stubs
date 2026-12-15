@@ -1,6 +1,6 @@
 from sage.categories.category import Category
 from sage.rings.finite_rings.finite_field_base import FiniteField
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.ring import Ring
 from sage.structure.element import Element
@@ -56,7 +56,7 @@ class LocalGeneric(Parent):
     def __init__(
         self,
         base: ElementConstructorInput,
-        prec: int | Integer | None,
+        prec: Int | None,
         names: str | tuple[str, ...] | None,
         element_class: ElementConstructorInput,
         category: Category | None = ...,

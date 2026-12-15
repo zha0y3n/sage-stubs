@@ -3,7 +3,7 @@ from typing import Self
 
 from sage.categories.map import Map
 from sage.rings.infinity import MinusInfinity, PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.multi_polynomial import MPolynomial
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.rational import Rational
@@ -57,7 +57,7 @@ class MacLaneLimitValuation(LimitValuation_generic, InfiniteDiscretePseudoValuat
     def simplify(
         self,
         f: Polynomial | MPolynomial,
-        error: int | Integer | Rational | RealNumber = ...,
+        error: Int | Rational | RealNumber = ...,
         force: bool = ...,
     ) -> Self: ...
     def lower_bound(

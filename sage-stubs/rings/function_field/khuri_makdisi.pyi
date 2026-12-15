@@ -1,6 +1,6 @@
 from sage.rings.function_field.divisor import FunctionFieldDivisor
 from sage.rings.function_field.element import FunctionFieldElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.multi_polynomial import MPolynomial
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.structure.parent import ElementConstructorInput
@@ -31,7 +31,7 @@ class KhuriMakdisi_base(SageObject):
         self, wd1: ElementConstructorInput, wd2: ElementConstructorInput
     ) -> FunctionFieldElement: ...
     def multiple(
-        self, wd: ElementConstructorInput, n: int | Integer
+        self, wd: ElementConstructorInput, n: Int
     ) -> FunctionFieldElement: ...
     def zero_divisor(self) -> FunctionFieldDivisor: ...
 

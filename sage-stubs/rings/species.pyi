@@ -9,7 +9,7 @@ from sage.monoids.indexed_free_monoid import (
     IndexedFreeAbelianMonoid,
     IndexedFreeAbelianMonoidElement,
 )
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.ring import Ring
 from sage.sets.set import Set_object_enumerated
 from sage.structure.element import Element, RingElement
@@ -27,7 +27,7 @@ DomainPartition: TypeAlias = (
 )
 SpeciesStructure: TypeAlias = tuple[SpeciesLabel, ...]
 
-def _SymmetricGroup(n: int | Integer) -> PermutationGroup_generic: ...
+def _SymmetricGroup(n: Int) -> PermutationGroup_generic: ...
 def _label_sets(
     arity: int,
     labels: SpeciesLabels,
@@ -82,16 +82,16 @@ class AtomicSpecies(
         pi: DomainPartition | None = ...,
         check: bool = ...,
     ) -> AtomicSpeciesElement: ...
-    def _rename(self, n: int | Integer) -> None: ...
+    def _rename(self, n: Int) -> None: ...
     def __contains__(self, x: object) -> bool: ...
     def grading_set(self) -> Parent[IntegerVector]: ...
     def subset(
         self,
-        size: int | Integer,
+        size: Int,
     ) -> Set_object_enumerated[AtomicSpeciesElement]: ...
     def graded_component(
         self,
-        mc: Sequence[int | Integer],
+        mc: Sequence[Int],
     ) -> Set_object_enumerated[AtomicSpeciesElement]: ...
     def _an_element_(self) -> AtomicSpeciesElement: ...
 
@@ -120,11 +120,11 @@ class MolecularSpecies(IndexedFreeAbelianMonoid):
     def grading_set(self) -> Parent[IntegerVector]: ...
     def subset(
         self,
-        size: int | Integer,
+        size: Int,
     ) -> Set_object_enumerated[IndexedFreeAbelianMonoidElement]: ...
     def graded_component(
         self,
-        mc: Sequence[int | Integer],
+        mc: Sequence[Int],
     ) -> Set_object_enumerated[IndexedFreeAbelianMonoidElement]: ...
 
 class PolynomialSpeciesElement(CombinatorialFreeModule.Element):
@@ -145,8 +145,8 @@ class PolynomialSpeciesElement(CombinatorialFreeModule.Element):
     def _compose_with_weighted_singletons(
         self,
         names: Sequence[str],
-        multiplicities: Sequence[Sequence[int | Integer]],
-        degrees: Sequence[Sequence[int | Integer]],
+        multiplicities: Sequence[Sequence[Int]],
+        degrees: Sequence[Sequence[Int]],
     ) -> PolynomialSpeciesElement: ...
     def __call__(
         self,
@@ -196,15 +196,15 @@ class PolynomialSpecies(CombinatorialFreeModule):
     def _powersum(
         self,
         s: int,
-        n: int | Integer,
+        n: Int,
     ) -> PolynomialSpeciesElement: ...
     def _exponential(
         self,
-        multiplicities: Sequence[Sequence[int | Integer]],
-        degrees: Sequence[Sequence[int | Integer]],
+        multiplicities: Sequence[Sequence[Int]],
+        degrees: Sequence[Sequence[Int]],
     ) -> PolynomialSpeciesElement: ...
 
 def _atomic_set_like_species(
-    n: int | Integer,
+    n: Int,
     names: str | Sequence[str],
 ) -> list[AtomicSpeciesElement]: ...

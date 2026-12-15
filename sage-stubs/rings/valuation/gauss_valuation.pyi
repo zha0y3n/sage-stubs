@@ -2,7 +2,7 @@ from collections.abc import Sequence
 from typing import Self
 
 from sage.rings.infinity import MinusInfinity, PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.multi_polynomial import MPolynomial
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.rational import Rational
@@ -67,11 +67,11 @@ class GaussValuation_generic(NonFinalInductiveValuation):
     def augmentation_chain(self) -> list[DiscretePseudoValuation]: ...
     def is_trivial(self) -> bool: ...
     def monic_integral_model(self, G: Polynomial | MPolynomial) -> Self: ...
-    def scale(self, scalar: RingElement | int | Integer | Rational) -> Self: ...
+    def scale(self, scalar: RingElement | Int | Rational) -> Self: ...
     def simplify(
         self,
         f: Polynomial | MPolynomial,
-        error: int | Integer | Rational | RealNumber = ...,
+        error: Int | Rational | RealNumber = ...,
         force: bool = ...,
         size_heuristic_bound: ElementConstructorInput = ...,
         effective_degree: ElementConstructorInput = ...,

@@ -1,17 +1,17 @@
 from collections.abc import Iterator
 
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.number_field.number_field import NumberField_generic
 from sage.rings.number_field.number_field_element import NumberFieldElement
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.structure.parent import ElementConstructorInput
 
-def odlyzko_bound_totallyreal(n: int | Integer) -> NumberFieldElement: ...
+def odlyzko_bound_totallyreal(n: Int) -> NumberFieldElement: ...
 def weed_fields(
     S: NumberFieldElement | ElementConstructorInput, lenS: ElementConstructorInput = ...
 ) -> NumberFieldElement: ...
 def enumerate_totallyreal_fields_prim(
-    n: int | Integer,
+    n: Int,
     B: NumberFieldElement | ElementConstructorInput,
     a: NumberFieldElement | ElementConstructorInput = ...,
     verbose: ElementConstructorInput = ...,

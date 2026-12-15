@@ -1,7 +1,7 @@
 from collections.abc import Iterator
 
 from sage.categories.morphism import Morphism
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.morphism import RingHomomorphism, RingMap
 from sage.rings.padics.padic_generic_element import pAdicGenericElement
 from sage.rings.polynomial.multi_polynomial import MPolynomial
@@ -12,8 +12,8 @@ from sage.structure.unique_representation import UniqueRepresentation
 
 def fast_char_p_power(
     x: pAdicGenericElement | ElementConstructorInput,
-    n: int | Integer,
-    p: int | Integer = ...,
+    n: Int,
+    p: Int = ...,
 ) -> pAdicGenericElement: ...
 
 class WittVectorRing(Parent, UniqueRepresentation):
@@ -21,15 +21,15 @@ class WittVectorRing(Parent, UniqueRepresentation):
     def __classcall_private__(
         class_: type[WittVectorRing],
         coefficient_ring: ElementConstructorInput,
-        prec: int | Integer = ...,
-        p: int | Integer = ...,
+        prec: Int = ...,
+        p: Int = ...,
         algorithm: str = ...,
     ) -> WittVectorRing: ...
     def __init__(
         self,
         coefficient_ring: ElementConstructorInput,
-        prec: int | Integer,
-        prime: int | Integer,
+        prec: Int,
+        prime: Int,
         algorithm: str,
     ) -> None: ...
     def __iter__(self) -> Iterator[WittVectorRing]: ...
@@ -42,7 +42,7 @@ class WittVectorRing(Parent, UniqueRepresentation):
     def frobenius_polynomials(
         self, variables: Polynomial | MPolynomial = ...
     ) -> WittVectorRing: ...
-    def gen(self, n: int | Integer = ...) -> WittVectorRing: ...
+    def gen(self, n: Int = ...) -> WittVectorRing: ...
     def gens(self) -> tuple[WittVectorRing, ...]: ...
     def is_exact(self) -> bool: ...
     def is_field(self, proof: bool = ...) -> bool: ...
@@ -76,32 +76,32 @@ class WittVectorRing_finotti(WittVectorRing):
     def __init__(
         self,
         coefficient_ring: ElementConstructorInput,
-        prec: int | Integer,
-        prime: int | Integer,
+        prec: Int,
+        prime: Int,
     ) -> None: ...
 
 class WittVectorRing_phantom(WittVectorRing):
     def __init__(
         self,
         coefficient_ring: ElementConstructorInput,
-        prec: int | Integer,
-        prime: int | Integer,
+        prec: Int,
+        prime: Int,
     ) -> None: ...
 
 class WittVectorRing_pinvertible(WittVectorRing):
     def __init__(
         self,
         coefficient_ring: ElementConstructorInput,
-        prec: int | Integer,
-        prime: int | Integer,
+        prec: Int,
+        prime: Int,
     ) -> None: ...
 
 class WittVectorRing_standard(WittVectorRing):
     def __init__(
         self,
         coefficient_ring: ElementConstructorInput,
-        prec: int | Integer,
-        prime: int | Integer,
+        prec: Int,
+        prime: Int,
     ) -> None: ...
 
 class WittVectorFrobeniusMorphism(RingHomomorphism):

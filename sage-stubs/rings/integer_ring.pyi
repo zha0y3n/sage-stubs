@@ -7,7 +7,7 @@ from sage.modules.free_module import FreeModule_generic
 from sage.rings.finite_rings.integer_mod_ring import IntegerModRing_generic
 from sage.rings.ideal import Ideal_pid
 from sage.rings.infinity import PlusInfinity as Infinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.rational_field import RationalField
 from sage.rings.ring import Ring, _IdealArg, _IdealKwds, _QuotientKwds
@@ -26,8 +26,8 @@ class IntegerRing_class(Ring[Integer], Rings.ParentMethods[Integer]):
     def is_finite(self) -> bool: ...
     def random_element(
         self,
-        x: int | Integer | None = None,
-        y: int | Integer | None = None,
+        x: Int | None = None,
+        y: Int | None = None,
         distribution: str | None = None,
     ) -> Integer: ...
     def prod(self, values: Iterable[ElementConstructorInput]) -> Integer: ...
@@ -36,8 +36,8 @@ class IntegerRing_class(Ring[Integer], Rings.ParentMethods[Integer]):
     def one(self) -> Integer: ...
     def __iter__(self) -> Iterator[Integer]: ...
     def __contains__(self, x: MembershipInput) -> bool: ...
-    def __rmul__(self, other: int | Integer) -> Ideal_pid[Integer]: ...
-    def __pow__(self, n: int | Integer) -> FreeModule_generic[Integer]: ...
+    def __rmul__(self, other: Int) -> Ideal_pid[Integer]: ...
+    def __pow__(self, n: Int) -> FreeModule_generic[Integer]: ...
     def ideal(self, *args: _IdealArg, **kwds: _IdealKwds) -> Ideal_pid[Integer]: ...
     # integer_ring.pyx:915: ``ZZ`` itself for the zero ideal, else ``IntegerModRing(n)``.
     def quotient(
@@ -52,13 +52,13 @@ class IntegerRing_class(Ring[Integer], Rings.ParentMethods[Integer]):
     def krull_dimension(self) -> int: ...
     def completion(
         self,
-        p: int | Integer | Infinity,
+        p: Int | Infinity,
         prec: int,
         extras: dict[str, str] | None = ...,
     ) -> Parent: ...
     def residue_field(
         self,
-        prime: int | Integer,
+        prime: Int,
         check: bool = ...,
         names: str | None = ...,
     ) -> Parent: ...

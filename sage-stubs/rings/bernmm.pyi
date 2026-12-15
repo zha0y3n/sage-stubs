@@ -1,11 +1,11 @@
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.rational import Rational
 
 def bernmm_bern_rat(
-    k: int | Integer,
+    k: Int,
     num_threads: int = ...,
 ) -> Rational: ...
 def bernmm_bern_modp(
-    p: int | Integer,
-    k: int | Integer,
+    p: Int,
+    k: Int,
 ) -> int: ...

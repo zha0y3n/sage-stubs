@@ -5,7 +5,7 @@ from sage.categories.category import Category
 from sage.categories.homset import Homset
 from sage.rings.function_field.drinfeld_modules.drinfeld_module import DrinfeldModule
 from sage.rings.function_field.drinfeld_modules.morphism import DrinfeldModuleMorphism
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.ore_polynomial_element import OrePolynomial
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.polynomial.polynomial_ring import PolynomialRing_generic
@@ -46,22 +46,22 @@ class DrinfeldModuleHomset(
     ) -> DrinfeldModuleMorphism: ...
     def an_element(
         self,
-        degree: int | Integer | None = ...,
+        degree: Int | None = ...,
     ) -> DrinfeldModuleMorphism: ...
     def zero(self) -> DrinfeldModuleMorphism: ...
     def _A_basis(self) -> list[DrinfeldModuleMorphism]: ...
     def _Fq_basis(
         self,
-        degree: int | Integer,
+        degree: Int,
     ) -> list[DrinfeldModuleMorphism]: ...
     def basis(
         self,
-        degree: int | Integer | None = ...,
+        degree: Int | None = ...,
     ) -> list[DrinfeldModuleMorphism]: ...
     def basis_over_frobenius(self) -> list[DrinfeldModuleMorphism]: ...
     def random_element(
         self,
-        degree: int | Integer | None = ...,
+        degree: Int | None = ...,
     ) -> DrinfeldModuleMorphism: ...
     def _latex_(self) -> str: ...
     def _repr_(self) -> str: ...

@@ -1,6 +1,6 @@
 from collections.abc import Callable
 
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.padics.padic_generic_element import pAdicGenericElement
 from sage.rings.padics.pow_computer import PowComputer_class
 from sage.rings.polynomial.multi_polynomial import MPolynomial
@@ -69,7 +69,7 @@ class PowComputer_ZZ_pX_big_Eis(PowComputer_ZZ_pX_big):
     def _high_shifter(self, i: int) -> ntl_ZZ_pX: ...
 
 def PowComputer_ext_maker(
-    prime: int | Integer,
+    prime: Int,
     cache_limit: ElementConstructorInput,
     prec_cap: ElementConstructorInput,
     ram_prec_cap: ElementConstructorInput,

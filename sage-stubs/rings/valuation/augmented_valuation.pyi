@@ -5,7 +5,7 @@ from sage.categories.map import Map
 from sage.categories.morphism import Morphism
 from sage.rings.function_field.function_field import FunctionField
 from sage.rings.infinity import MinusInfinity, PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.multi_polynomial import MPolynomial
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.rational import Rational
@@ -62,7 +62,7 @@ class AugmentedValuation_base(InductiveValuation):
     def is_gauss_valuation(self) -> bool: ...
     def monic_integral_model(self, G: Polynomial | MPolynomial) -> Self: ...
     def is_trivial(self) -> bool: ...
-    def scale(self, scalar: RingElement | int | Integer | Rational) -> Self: ...
+    def scale(self, scalar: RingElement | Int | Rational) -> Self: ...
     def is_negative_pseudo_valuation(self) -> bool: ...
     def change_domain(self, ring: Ring) -> Self: ...
     def _repr_(self) -> str: ...
@@ -131,7 +131,7 @@ class FiniteAugmentedValuation(AugmentedValuation_base, FiniteInductiveValuation
     def simplify(
         self,
         f: Polynomial | MPolynomial,
-        error: int | Integer | Rational | RealNumber = ...,
+        error: Int | Rational | RealNumber = ...,
         force: bool = ...,
         effective_degree: FunctionField = ...,
         size_heuristic_bound: FunctionField = ...,
@@ -183,7 +183,7 @@ class InfiniteAugmentedValuation(FinalAugmentedValuation, InfiniteInductiveValua
     def simplify(
         self,
         f: Polynomial | MPolynomial,
-        error: int | Integer | Rational | RealNumber = ...,
+        error: Int | Rational | RealNumber = ...,
         force: bool = ...,
         effective_degree: ElementConstructorInput = ...,
     ) -> Self: ...

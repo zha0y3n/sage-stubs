@@ -2,14 +2,14 @@ from typing import Self
 
 from sage.rings.function_field.divisor import FunctionFieldDivisor
 from sage.rings.function_field.function_field import FunctionField
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import Element
 from sage.structure.parent import ElementConstructorInput, Parent
 from sage.structure.unique_representation import UniqueRepresentation
 
 class FunctionFieldPlace(Element):
     def __init__(
-        self, parent: FunctionField, prime: int | Integer | FunctionFieldPlace
+        self, parent: FunctionField, prime: Int | FunctionFieldPlace
     ) -> None: ...
     def __hash__(self) -> int: ...
     def __radd__(self, other: FunctionFieldPlace | ElementConstructorInput) -> Self: ...

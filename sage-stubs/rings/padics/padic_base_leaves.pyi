@@ -1,5 +1,5 @@
 from sage.categories.category import Category
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.padics.generic_nodes import (
     pAdicCappedAbsoluteRingGeneric,
     pAdicCappedRelativeFieldGeneric,
@@ -19,8 +19,8 @@ from sage.structure.parent import ElementConstructorInput
 class pAdicRingCappedRelative(pAdicRingBaseGeneric, pAdicCappedRelativeRingGeneric):
     def __init__(
         self,
-        p: int | Integer,
-        prec: int | Integer,
+        p: Int,
+        prec: Int,
         print_mode: Ring,
         names: str | tuple[str, ...],
         category: Category = ...,
@@ -30,8 +30,8 @@ class pAdicRingCappedRelative(pAdicRingBaseGeneric, pAdicCappedRelativeRingGener
 class pAdicRingCappedAbsolute(pAdicRingBaseGeneric, pAdicCappedAbsoluteRingGeneric):
     def __init__(
         self,
-        p: int | Integer,
-        prec: int | Integer,
+        p: Int,
+        prec: Int,
         print_mode: Ring,
         names: str | tuple[str, ...],
         category: Category = ...,
@@ -42,8 +42,8 @@ class pAdicRingCappedAbsolute(pAdicRingBaseGeneric, pAdicCappedAbsoluteRingGener
 class pAdicRingFloatingPoint(pAdicRingBaseGeneric, pAdicFloatingPointRingGeneric):
     def __init__(
         self,
-        p: int | Integer,
-        prec: int | Integer,
+        p: Int,
+        prec: Int,
         print_mode: Ring,
         names: str | tuple[str, ...],
         category: Category = ...,
@@ -53,8 +53,8 @@ class pAdicRingFloatingPoint(pAdicRingBaseGeneric, pAdicFloatingPointRingGeneric
 class pAdicRingFixedMod(pAdicRingBaseGeneric, pAdicFixedModRingGeneric):
     def __init__(
         self,
-        p: int | Integer,
-        prec: int | Integer,
+        p: Int,
+        prec: Int,
         print_mode: Ring,
         names: str | tuple[str, ...],
         category: Category = ...,
@@ -65,8 +65,8 @@ class pAdicRingFixedMod(pAdicRingBaseGeneric, pAdicFixedModRingGeneric):
 class pAdicFieldCappedRelative(pAdicFieldBaseGeneric, pAdicCappedRelativeFieldGeneric):
     def __init__(
         self,
-        p: int | Integer,
-        prec: int | Integer,
+        p: Int,
+        prec: Int,
         print_mode: Ring,
         names: str | tuple[str, ...],
         category: Category = ...,
@@ -78,8 +78,8 @@ class pAdicFieldCappedRelative(pAdicFieldBaseGeneric, pAdicCappedRelativeFieldGe
 class pAdicFieldFloatingPoint(pAdicFieldBaseGeneric, pAdicFloatingPointFieldGeneric):
     def __init__(
         self,
-        p: int | Integer,
-        prec: int | Integer,
+        p: Int,
+        prec: Int,
         print_mode: Ring,
         names: str | tuple[str, ...],
         category: Category = ...,
@@ -89,22 +89,22 @@ class pAdicFieldFloatingPoint(pAdicFieldBaseGeneric, pAdicFloatingPointFieldGene
 class pAdicRingLattice(pAdicLatticeGeneric, pAdicRingBaseGeneric):
     def __init__(
         self,
-        p: int | Integer,
-        prec: int | Integer,
+        p: Int,
+        prec: Int,
         subtype: ElementConstructorInput,
         print_mode: ElementConstructorInput,
         names: str | tuple[str, ...],
         label: ElementConstructorInput = ...,
         category: Category = ...,
     ) -> None: ...
-    def random_element(self, prec: int | Integer = ...) -> pAdicGenericElement: ...
+    def random_element(self, prec: Int = ...) -> pAdicGenericElement: ...
     def _coerce_map_from_(self, R: Ring) -> bool: ...
 
 class pAdicFieldLattice(pAdicLatticeGeneric, pAdicFieldBaseGeneric):
     def __init__(
         self,
-        p: int | Integer,
-        prec: int | Integer,
+        p: Int,
+        prec: Int,
         subtype: ElementConstructorInput,
         print_mode: ElementConstructorInput,
         names: str | tuple[str, ...],
@@ -112,15 +112,15 @@ class pAdicFieldLattice(pAdicLatticeGeneric, pAdicFieldBaseGeneric):
         category: Category = ...,
     ) -> None: ...
     def random_element(
-        self, prec: int | Integer = ..., integral: bool = ...
+        self, prec: Int = ..., integral: bool = ...
     ) -> pAdicGenericElement: ...
     def _coerce_map_from_(self, R: Ring) -> bool: ...
 
 class pAdicRingRelaxed(pAdicRelaxedGeneric, pAdicRingBaseGeneric):
     def __init__(
         self,
-        p: int | Integer,
-        prec: int | Integer,
+        p: Int,
+        prec: Int,
         print_mode: ElementConstructorInput,
         names: str | tuple[str, ...],
         category: Category = ...,
@@ -129,8 +129,8 @@ class pAdicRingRelaxed(pAdicRelaxedGeneric, pAdicRingBaseGeneric):
 class pAdicFieldRelaxed(pAdicRelaxedGeneric, pAdicFieldBaseGeneric):
     def __init__(
         self,
-        p: int | Integer,
-        prec: int | Integer,
+        p: Int,
+        prec: Int,
         print_mode: ElementConstructorInput,
         names: str | tuple[str, ...],
         category: Category = ...,

@@ -2,7 +2,7 @@ from typing import overload
 
 from sage.rings.function_field.drinfeld_modules.drinfeld_module import DrinfeldModule
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.lazy_series import LazyPowerSeries
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.polynomial.polynomial_ring import PolynomialRing_generic
@@ -23,7 +23,7 @@ def carlitz_exponential(
 @overload
 def carlitz_exponential(
     A: PolynomialRing_generic,
-    prec: int | Integer,
+    prec: Int,
     name: str = ...,
 ) -> PowerSeries: ...
 
@@ -36,7 +36,7 @@ def carlitz_logarithm(
 @overload
 def carlitz_logarithm(
     A: PolynomialRing_generic,
-    prec: int | Integer,
+    prec: Int,
     name: str = ...,
 ) -> PowerSeries: ...
 

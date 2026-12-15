@@ -1,6 +1,6 @@
 from collections.abc import Callable
 
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.padics.pow_computer import PowComputer_class
 from sage.rings.polynomial.multi_polynomial import MPolynomial
 from sage.rings.polynomial.polynomial_element import Polynomial
@@ -65,7 +65,7 @@ class PowComputer_flint_eis(PowComputer_flint_1step):
     ) -> None: ...
 
 def PowComputer_flint_maker(
-    prime: int | Integer,
+    prime: Int,
     cache_limit: ElementConstructorInput,
     prec_cap: ElementConstructorInput,
     ram_prec_cap: ElementConstructorInput,

@@ -5,7 +5,7 @@ from sage.categories.category import Category
 from sage.categories.pushout import CompletionFunctor, Functor
 from sage.rings.function_field.place import FunctionFieldPlace
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.integer_ring import IntegerRing_class
 from sage.rings.number_field.number_field_ideal import NumberFieldIdeal
 from sage.rings.padics.local_generic import LocalGeneric
@@ -48,8 +48,8 @@ class CappedRelativeFieldGeneric(CappedRelativeGeneric): ...
 class pAdicLatticeGeneric(pAdicGeneric):
     def __init__(
         self,
-        p: int | Integer | FunctionFieldPlace | NumberFieldIdeal,
-        prec: int | Integer | None,
+        p: Int | FunctionFieldPlace | NumberFieldIdeal,
+        prec: Int | None,
         print_mode: ElementConstructorInput,
         names: str | tuple[str, ...] | None,
         label: ElementConstructorInput | None = ...,
@@ -64,7 +64,7 @@ class pAdicLatticeGeneric(pAdicGeneric):
     def _element_constructor_(
         self,
         x: pAdicGenericElement | ElementConstructorInput,
-        prec: int | Integer | None = ...,
+        prec: Int | None = ...,
     ) -> pAdicGenericElement | ElementConstructorInput: ...
     def convert_multiple(
         self, *elts: ElementConstructorInput
@@ -80,15 +80,15 @@ class pAdicRelaxedGeneric(pAdicGeneric):
     def _element_constructor_(
         self,
         x: pAdicGenericElement | ElementConstructorInput,
-        prec: int | Integer | None = ...,
+        prec: Int | None = ...,
     ) -> pAdicGenericElement: ...
     def an_element(self, unbounded: ElementConstructorInput = ...) -> Self: ...
     def some_elements(self, unbounded: ElementConstructorInput = ...) -> list[Self]: ...
     def unknown(
-        self, start_val: int | Integer = ..., digits: int | Integer | None = ...
+        self, start_val: Int = ..., digits: Int | None = ...
     ) -> pAdicGenericElement: ...
     def random_element(
-        self, integral: bool = ..., prec: int | Integer | None = ...
+        self, integral: bool = ..., prec: Int | None = ...
     ) -> Self: ...
     def teichmuller(
         self, x: pAdicGenericElement | ElementConstructorInput
@@ -108,7 +108,7 @@ class pAdicFieldBaseGeneric(pAdicBaseGeneric, pAdicFieldGeneric):
     def composite(
         self, subfield1: ElementConstructorInput, subfield2: ElementConstructorInput
     ) -> Self: ...
-    def subfields_of_degree(self, n: int | Integer) -> int: ...
+    def subfields_of_degree(self, n: Int) -> int: ...
     def subfield(self, list: ElementConstructorInput) -> Self: ...
     def construction(
         self, forbid_frac_field: Ring = ...

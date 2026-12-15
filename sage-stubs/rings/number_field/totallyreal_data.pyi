@@ -1,26 +1,26 @@
 from sage.rings.function_field.divisor import FunctionFieldDivisor
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.number_field.number_field_element import NumberFieldElement
 from sage.structure.parent import ElementConstructorInput
 from sage.structure.sage_object import SageObject
 
 ZZx: NumberFieldElement
 
-def hermite_constant(n: int | Integer) -> NumberFieldElement: ...
+def hermite_constant(n: Int) -> NumberFieldElement: ...
 def eval_seq_as_poly(
     f: ElementConstructorInput,
-    n: int | Integer,
+    n: Int,
     x: NumberFieldElement | ElementConstructorInput,
 ) -> NumberFieldElement: ...
 def newton(
     f: ElementConstructorInput,
     df: ElementConstructorInput,
-    n: int | Integer,
+    n: Int,
     x0: ElementConstructorInput,
     eps: ElementConstructorInput,
 ) -> NumberFieldElement: ...
 def lagrange_degree_3(
-    n: int | Integer,
+    n: Int,
     an1: ElementConstructorInput,
     an2: ElementConstructorInput,
     an3: ElementConstructorInput,
@@ -33,7 +33,7 @@ def int_has_small_square_divisor(
 ) -> FunctionFieldDivisor: ...
 def eval_seq_as_poly_int(
     f: ElementConstructorInput,
-    n: int | Integer,
+    n: Int,
     x: NumberFieldElement | ElementConstructorInput,
 ) -> NumberFieldElement: ...
 
@@ -42,7 +42,7 @@ phi: NumberFieldElement
 sqrt2: NumberFieldElement
 
 def easy_is_irreducible(
-    a: NumberFieldElement | ElementConstructorInput, n: int | Integer
+    a: NumberFieldElement | ElementConstructorInput, n: Int
 ) -> NumberFieldElement: ...
 def easy_is_irreducible_py(f: ElementConstructorInput) -> NumberFieldElement: ...
 
@@ -51,7 +51,7 @@ eps_global: NumberFieldElement
 class tr_data(SageObject):
     def __init__(
         self,
-        n: int | Integer,
+        n: Int,
         B: NumberFieldElement | ElementConstructorInput,
         a: NumberFieldElement | ElementConstructorInput = ...,
     ) -> None: ...

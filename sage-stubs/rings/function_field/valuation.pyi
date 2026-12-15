@@ -5,7 +5,7 @@ from sage.categories.map import Map
 from sage.rings.function_field.element import FunctionFieldElement
 from sage.rings.function_field.function_field import FunctionField
 from sage.rings.function_field.place import FunctionFieldPlace
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.multi_polynomial import MPolynomial
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.rational import Rational
@@ -22,7 +22,7 @@ from sage.structure.parent import ElementConstructorInput, Parent
 
 class FunctionFieldValuationFactory(UniqueFactory):
     def create_key_and_extra_args(
-        self, domain: Parent, prime: int | Integer | FunctionFieldPlace
+        self, domain: Parent, prime: Int | FunctionFieldPlace
     ) -> FunctionField: ...
     def create_key_and_extra_args_from_place(
         self, domain: Parent, generator: ElementConstructorInput
@@ -72,7 +72,7 @@ class InducedRationalFunctionFieldValuation_base(FunctionFieldValuation_base):
     def simplify(
         self,
         f: Polynomial | MPolynomial,
-        error: int | Integer | Rational | RealNumber = ...,
+        error: Int | Rational | RealNumber = ...,
         force: bool = ...,
     ) -> Self: ...
     def _repr_(self) -> str: ...
@@ -107,7 +107,7 @@ class FunctionFieldFromLimitValuation(
         G: Polynomial | MPolynomial,
         approximants: ElementConstructorInput,
     ) -> None: ...
-    def scale(self, scalar: RingElement | int | Integer | Rational) -> Self: ...
+    def scale(self, scalar: RingElement | Int | Rational) -> Self: ...
 
 class FunctionFieldMappedValuation_base(
     FunctionFieldValuation_base, MappedValuation_base
@@ -119,7 +119,7 @@ class FunctionFieldMappedValuation_base(
         to_base_valuation_domain: ElementConstructorInput,
         from_base_valuation_domain: ElementConstructorInput,
     ) -> None: ...
-    def scale(self, scalar: RingElement | int | Integer | Rational) -> Self: ...
+    def scale(self, scalar: RingElement | Int | Rational) -> Self: ...
     def is_discrete_valuation(self) -> bool: ...
     def _repr_(self) -> str: ...
 

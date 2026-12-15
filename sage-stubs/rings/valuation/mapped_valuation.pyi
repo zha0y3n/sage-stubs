@@ -3,7 +3,7 @@ from typing import Self
 
 from sage.categories.map import Map
 from sage.rings.infinity import MinusInfinity, PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.multi_polynomial import MPolynomial
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.rational import Rational
@@ -24,7 +24,7 @@ class MappedValuation_base(DiscretePseudoValuation):
     def simplify(
         self,
         x: RingElement | ElementConstructorInput,
-        error: int | Integer | Rational | RealNumber = ...,
+        error: Int | Rational | RealNumber = ...,
         force: bool = ...,
     ) -> Self: ...
     def element_with_valuation(
@@ -43,7 +43,7 @@ class FiniteExtensionFromInfiniteValuation(MappedValuation_base, DiscreteValuati
     def simplify(
         self,
         x: RingElement | ElementConstructorInput,
-        error: int | Integer | Rational | RealNumber = ...,
+        error: Int | Rational | RealNumber = ...,
         force: bool = ...,
     ) -> Self: ...
     def lower_bound(

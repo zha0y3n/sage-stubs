@@ -13,13 +13,13 @@ from sage.rings.function_field.jacobian_base import (
     JacobianPoint_base,
     JacobianPoint_finite_field_base,
 )
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.parent import ElementConstructorInput
 from sage.structure.unique_representation import UniqueRepresentation
 
 class JacobianPoint(JacobianPoint_base):
     def __init__(self, parent: FunctionField, w: ElementConstructorInput) -> None: ...
-    def multiple(self, n: int | Integer) -> Self: ...
+    def multiple(self, n: Int) -> Self: ...
     def addflip(
         self, other: FunctionFieldElement | ElementConstructorInput
     ) -> Self: ...

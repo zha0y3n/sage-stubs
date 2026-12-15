@@ -9,7 +9,7 @@ from sage.rings.function_field.order import (
     FunctionFieldOrder,
     FunctionFieldOrderInfinite,
 )
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.multi_polynomial import MPolynomial
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.rational import Rational
@@ -29,7 +29,7 @@ class FunctionFieldOrder_basis(FunctionFieldOrder):
         self,
     ) -> FreeModule_generic | tuple[FreeModule_generic, Morphism, Morphism]: ...
     def coordinate_vector(
-        self, e: int | Integer | Rational
+        self, e: Int | Rational
     ) -> FunctionFieldElement: ...
     def _element_constructor_(
         self, f: Polynomial | MPolynomial | Map | Callable[..., Element]

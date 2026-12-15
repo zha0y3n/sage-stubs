@@ -1,4 +1,4 @@
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.padics.eisenstein_extension_generic import EisensteinExtensionGeneric
 from sage.rings.padics.padic_generic import pAdicGeneric
 from sage.rings.padics.padic_generic_element import pAdicGenericElement
@@ -19,11 +19,11 @@ class UnramifiedExtensionRingCappedRelative(
 ):
     def __init__(
         self,
-        exact_modulus: int | Integer,
+        exact_modulus: Int,
         poly: Polynomial | MPolynomial,
-        prec: int | Integer,
-        print_mode: int | Integer,
-        shift_seed: int | Integer,
+        prec: Int,
+        print_mode: Int,
+        shift_seed: Int,
         names: str | tuple[str, ...],
         implementation: str = ...,
     ) -> None: ...
@@ -35,7 +35,7 @@ class UnramifiedExtensionFieldCappedRelative(
         self,
         exact_modulus: Polynomial | MPolynomial,
         poly: Polynomial | MPolynomial,
-        prec: int | Integer,
+        prec: Int,
         print_mode: Polynomial | MPolynomial,
         shift_seed: Polynomial | MPolynomial,
         names: str | tuple[str, ...],
@@ -48,11 +48,11 @@ class UnramifiedExtensionRingCappedAbsolute(
 ):
     def __init__(
         self,
-        exact_modulus: int | Integer,
+        exact_modulus: Int,
         poly: Polynomial | MPolynomial,
-        prec: int | Integer,
-        print_mode: int | Integer,
-        shift_seed: int | Integer,
+        prec: Int,
+        print_mode: Int,
+        shift_seed: Int,
         names: str | tuple[str, ...],
         implementation: str = ...,
     ) -> None: ...
@@ -62,11 +62,11 @@ class UnramifiedExtensionRingFixedMod(
 ):
     def __init__(
         self,
-        exact_modulus: int | Integer,
+        exact_modulus: Int,
         poly: Polynomial | MPolynomial,
-        prec: int | Integer,
-        print_mode: int | Integer,
-        shift_seed: int | Integer,
+        prec: Int,
+        print_mode: Int,
+        shift_seed: Int,
         names: str | tuple[str, ...],
         implementation: str = ...,
     ) -> None: ...
@@ -76,11 +76,11 @@ class UnramifiedExtensionRingFloatingPoint(
 ):
     def __init__(
         self,
-        exact_modulus: int | Integer,
+        exact_modulus: Int,
         poly: Polynomial | MPolynomial,
-        prec: int | Integer,
-        print_mode: int | Integer,
-        shift_seed: int | Integer,
+        prec: Int,
+        print_mode: Int,
+        shift_seed: Int,
         names: str | tuple[str, ...],
         implementation: str = ...,
     ) -> None: ...
@@ -92,7 +92,7 @@ class UnramifiedExtensionFieldFloatingPoint(
         self,
         exact_modulus: Polynomial | MPolynomial,
         poly: Polynomial | MPolynomial,
-        prec: int | Integer,
+        prec: Int,
         print_mode: Polynomial | MPolynomial,
         shift_seed: Polynomial | MPolynomial,
         names: str | tuple[str, ...],
@@ -105,11 +105,11 @@ class EisensteinExtensionRingCappedRelative(
 ):
     def __init__(
         self,
-        exact_modulus: int | Integer,
+        exact_modulus: Int,
         poly: Polynomial | MPolynomial,
-        prec: int | Integer,
-        print_mode: int | Integer,
-        shift_seed: int | Integer,
+        prec: Int,
+        print_mode: Int,
+        shift_seed: Int,
         names: str | tuple[str, ...],
         implementation: str = ...,
     ) -> None: ...
@@ -121,7 +121,7 @@ class EisensteinExtensionFieldCappedRelative(
         self,
         exact_modulus: Polynomial | MPolynomial,
         poly: Polynomial | MPolynomial,
-        prec: int | Integer,
+        prec: Int,
         print_mode: Polynomial | MPolynomial,
         shift_seed: Polynomial | MPolynomial,
         names: str | tuple[str, ...],
@@ -133,11 +133,11 @@ class EisensteinExtensionRingCappedAbsolute(
 ):
     def __init__(
         self,
-        exact_modulus: int | Integer,
+        exact_modulus: Int,
         poly: Polynomial | MPolynomial,
-        prec: int | Integer,
-        print_mode: int | Integer,
-        shift_seed: int | Integer,
+        prec: Int,
+        print_mode: Int,
+        shift_seed: Int,
         names: str | tuple[str, ...],
         implementation: str,
     ) -> None: ...
@@ -147,11 +147,11 @@ class EisensteinExtensionRingFixedMod(
 ):
     def __init__(
         self,
-        exact_modulus: int | Integer,
+        exact_modulus: Int,
         poly: Polynomial | MPolynomial,
-        prec: int | Integer,
-        print_mode: int | Integer,
-        shift_seed: int | Integer,
+        prec: Int,
+        print_mode: Int,
+        shift_seed: Int,
         names: str | tuple[str, ...],
         implementation: str = ...,
     ) -> None: ...

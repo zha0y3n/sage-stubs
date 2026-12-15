@@ -4,7 +4,7 @@ from typing import Self
 from sage.categories.map import Map
 from sage.categories.morphism import Morphism
 from sage.rings.infinity import MinusInfinity, PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.multi_polynomial import MPolynomial
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.rational import Rational
@@ -60,14 +60,14 @@ class NonFinalInductiveValuation(FiniteInductiveValuation, DiscreteValuation):
     def mac_lane_step(
         self,
         G: Polynomial | MPolynomial,
-        principal_part_bound: int | Integer = ...,
+        principal_part_bound: Int = ...,
         assume_squarefree: bool = ...,
-        assume_equivalence_irreducible: int | Integer = ...,
-        report_degree_bounds_and_caches: int | Integer = ...,
+        assume_equivalence_irreducible: Int = ...,
+        report_degree_bounds_and_caches: Int = ...,
         coefficients: Sequence[RingElement] = ...,
-        valuations: int | Integer = ...,
+        valuations: Int = ...,
         check: bool = ...,
-        allow_equivalent_key: int | Integer = ...,
+        allow_equivalent_key: Int = ...,
     ) -> RingElement: ...
     def is_key(
         self,

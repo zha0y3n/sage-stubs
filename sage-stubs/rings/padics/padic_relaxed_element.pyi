@@ -2,7 +2,7 @@ from collections.abc import Callable, Iterator
 from typing import Self
 
 from sage.rings.infinity import MinusInfinity, PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.padics.padic_generic import pAdicGeneric
 from sage.rings.padics.padic_generic_element import pAdicGenericElement
 from sage.rings.rational import Rational
@@ -19,30 +19,30 @@ class RelaxedElement(pAdicGenericElement):
     def __reduce__(
         self,
     ) -> tuple[Callable[..., Self], tuple[ElementConstructorInput, ...]]: ...
-    def digit(self, i: int | Integer) -> Self: ...
+    def digit(self, i: Int) -> Self: ...
     def expansion(
         self,
-        n: int | Integer | None = ...,
+        n: Int | None = ...,
         lift_mode: ElementConstructorInput = ...,
         start_val: ElementConstructorInput | None = ...,
     ) -> Self: ...
-    def __getitem__(self, n: int | Integer) -> RelaxedElement: ...
+    def __getitem__(self, n: Int) -> RelaxedElement: ...
     def slice(
         self,
-        start: int | Integer | None = ...,
-        stop: int | Integer | None = ...,
-        bound: int | Integer | Rational | RealNumber = ...,
+        start: Int | None = ...,
+        stop: Int | None = ...,
+        bound: Int | Rational | RealNumber = ...,
     ) -> Self: ...
     def _repr_(self) -> str: ...
     def is_equal_at_precision(
         self,
         right: RelaxedElement | ElementConstructorInput,
-        prec: int | Integer | None,
+        prec: Int | None,
     ) -> bool: ...
     def is_equal_to(
         self,
         right: RelaxedElement,
-        prec: int | Integer | None = ...,
+        prec: Int | None = ...,
         secure: ElementConstructorInput | None = ...,
     ) -> bool: ...
     def __eq__(self, other: object) -> bool: ...
@@ -53,17 +53,17 @@ class RelaxedElement(pAdicGenericElement):
     def precision_current(self) -> Self: ...
     def at_precision_absolute(
         self,
-        prec: int | Integer | None = ...,
+        prec: Int | None = ...,
         permissive: ElementConstructorInput | None = ...,
     ) -> Self: ...
-    def add_bigoh(self, absprec: int | Integer | None) -> Self: ...
+    def add_bigoh(self, absprec: Int | None) -> Self: ...
     def at_precision_relative(
         self,
-        prec: int | Integer | None = ...,
+        prec: Int | None = ...,
         halt: ElementConstructorInput = ...,
         permissive: ElementConstructorInput | None = ...,
     ) -> Self: ...
-    def lift_to_precision(self, absprec: int | Integer | None = ...) -> Self: ...
+    def lift_to_precision(self, absprec: Int | None = ...) -> Self: ...
     def valuation(
         self,
         halt: ElementConstructorInput = ...,
@@ -75,11 +75,11 @@ class RelaxedElement(pAdicGenericElement):
     ) -> tuple[Integer | PlusInfinity, Self]: ...
     def residue(
         self,
-        absprec: int | Integer | None = ...,
+        absprec: Int | None = ...,
         field: pAdicGeneric = ...,
         check_prec: ElementConstructorInput = ...,
     ) -> Self: ...
-    def lift(self, absprec: int | Integer | None = ...) -> RelaxedElement: ...
+    def lift(self, absprec: Int | None = ...) -> RelaxedElement: ...
     def __rshift__(self, s: RelaxedElement | ElementConstructorInput) -> Self: ...
     def __lshift__(self, s: RelaxedElement | ElementConstructorInput) -> Self: ...
     def _add_(self, other: RelaxedElement | ElementConstructorInput) -> Self: ...
@@ -126,7 +126,7 @@ class RelaxedElement_value(RelaxedElementWithDigits):
     def __init__(
         self,
         parent: Parent,
-        value: RingElement | int | Integer | Rational,
+        value: RingElement | Int | Rational,
         shift: int = ...,
         precbound: ElementConstructorInput | None = ...,
     ) -> None: ...

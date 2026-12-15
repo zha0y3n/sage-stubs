@@ -6,7 +6,7 @@ from sage.rings.function_field.element import FunctionFieldElement
 from sage.rings.function_field.function_field import FunctionField
 from sage.rings.function_field.order import FunctionFieldOrder
 from sage.rings.function_field.place import FunctionFieldPlace
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.ring import Ring
 from sage.structure.element import AdditiveGroupElement
 from sage.structure.parent import ElementConstructorInput, Parent
@@ -47,7 +47,7 @@ class JacobianGroup_base(Parent):
 
 class JacobianGroup_finite_field_base(JacobianGroup_base):
     def order(self, algorithm: str = ...) -> FunctionFieldOrder: ...
-    def get_points(self, n: int | Integer) -> FunctionFieldElement: ...
+    def get_points(self, n: Int) -> FunctionFieldElement: ...
     def some_elements(self) -> list[FunctionFieldElement]: ...
 
 class Jacobian_base(Parent):

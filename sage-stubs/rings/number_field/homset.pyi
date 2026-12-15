@@ -6,7 +6,7 @@ from sage.categories.map import Map
 from sage.categories.morphism import Morphism
 from sage.rings.homset import RingHomset_generic
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.number_field.number_field import NumberField_generic
 from sage.rings.number_field.number_field_element import NumberFieldElement
 from sage.rings.ring import Ring
@@ -42,7 +42,7 @@ class NumberFieldHomset(RingHomset_generic):
     def _repr_(self) -> str: ...
     def order(self) -> Integer | PlusInfinity: ...
     def list(self) -> list[Self]: ...
-    def __getitem__(self, n: int | Integer) -> Element: ...
+    def __getitem__(self, n: Int) -> Element: ...
 
 class CyclotomicFieldHomset(NumberFieldHomset):
     def _element_constructor_(

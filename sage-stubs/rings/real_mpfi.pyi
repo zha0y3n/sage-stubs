@@ -1,12 +1,12 @@
 from typing import Self, TypeAlias
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.rational import Rational
 from sage.rings.real_mpfr import RealNumber
 
 _RealIntervalInput: TypeAlias = None | int | float | Integer | Rational | RealNumber | str | bytes | tuple[RealNumber | Rational | Integer | int | float | str | bytes, RealNumber | Rational | Integer | int | float | str | bytes] | list[RealNumber | Rational | Integer | int | float | str | bytes]
 
 class RealIntervalField:
-    def to_prec(self, prec: int | Integer) -> RealIntervalField: ...
+    def to_prec(self, prec: Int) -> RealIntervalField: ...
     def __call__(self, x: _RealIntervalInput = None, y: _RealIntervalInput = None, *, base: int = 10) -> RealIntervalFieldElement: ...
 
 class RealIntervalFieldElement:

@@ -1,7 +1,7 @@
 from sage.categories.category import Category
 from sage.plot.graphics import Graphics
 from sage.rings.function_field.place import FunctionFieldPlace
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.integer_ring import IntegerRing_class
 from sage.rings.number_field.number_field_ideal import NumberFieldIdeal
 from sage.rings.padics.padic_generic import pAdicGeneric
@@ -28,8 +28,8 @@ class pAdicBaseGeneric(pAdicGeneric):
     def plot(self, *args: object, **kwds: object) -> Graphics: ...
     def __init__(
         self,
-        p: int | Integer | FunctionFieldPlace | NumberFieldIdeal,
-        prec: int | Integer | None,
+        p: Int | FunctionFieldPlace | NumberFieldIdeal,
+        prec: Int | None,
         print_mode: ElementConstructorInput,
         names: str | tuple[str, ...] | None,
         element_class: ElementConstructorInput,

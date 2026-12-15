@@ -1,7 +1,7 @@
 from typing import Self
 
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.number_field.number_field_ideal import NumberFieldIdeal
 from sage.rings.padics.padic_generic import pAdicGeneric
 from sage.rings.padics.padic_generic_element import pAdicGenericElement
@@ -21,27 +21,27 @@ class PadicValuationFactory(UniqueFactory):
     def create_key_and_extra_args(
         self,
         R: Ring,
-        prime: int | Integer = ...,
+        prime: Int = ...,
         approximants: ElementConstructorInput = ...,
     ) -> pAdicGeneric: ...
     def create_key_for_integers(
-        self, R: Ring, prime: int | Integer
+        self, R: Ring, prime: Int
     ) -> pAdicGeneric: ...
     def create_key_for_local_ring(
-        self, R: Ring, prime: int | Integer
+        self, R: Ring, prime: Int
     ) -> pAdicGeneric: ...
     def create_key_and_extra_args_for_number_field(
-        self, R: Ring, prime: int | Integer, approximants: ElementConstructorInput
+        self, R: Ring, prime: Int, approximants: ElementConstructorInput
     ) -> pAdicGeneric: ...
     def create_key_and_extra_args_for_number_field_from_valuation(
         self,
         R: Ring,
         v: DiscretePseudoValuation,
-        prime: int | Integer,
+        prime: Int,
         approximants: ElementConstructorInput,
     ) -> pAdicGeneric: ...
     def create_key_and_extra_args_for_number_field_from_ideal(
-        self, R: Ring, I: int | Integer, prime: int | Integer
+        self, R: Ring, I: Int, prime: Int
     ) -> pAdicGeneric: ...
     def create_object(
         self,
@@ -53,7 +53,7 @@ class PadicValuationFactory(UniqueFactory):
 pAdicValuation: pAdicGenericElement
 
 class pAdicValuation_base(DiscreteValuation):
-    def __init__(self, parent: pAdicGeneric, p: int | Integer) -> None: ...
+    def __init__(self, parent: pAdicGeneric, p: Int) -> None: ...
     def p(self) -> pAdicGenericElement: ...
     def reduce(
         self, x: pAdicGenericElement | ElementConstructorInput
@@ -99,7 +99,7 @@ class pAdicValuation_padic(pAdicValuation_base):
     def simplify(
         self,
         x: pAdicGenericElement | ElementConstructorInput,
-        error: int | Integer | Rational | RealNumber = ...,
+        error: Int | Rational | RealNumber = ...,
         force: bool = ...,
     ) -> Self: ...
     def _repr_(self) -> str: ...
@@ -113,12 +113,12 @@ class pAdicValuation_int(pAdicValuation_base):
     def simplify(
         self,
         x: pAdicGenericElement | ElementConstructorInput,
-        error: int | Integer | Rational | RealNumber = ...,
+        error: Int | Rational | RealNumber = ...,
         force: bool = ...,
         size_heuristic_bound: ElementConstructorInput = ...,
     ) -> Self: ...
     def inverse(
-        self, x: pAdicGenericElement | ElementConstructorInput, precision: int | Integer
+        self, x: pAdicGenericElement | ElementConstructorInput, precision: Int
     ) -> pAdicGenericElement: ...
     def _repr_(self) -> str: ...
     def _call_(

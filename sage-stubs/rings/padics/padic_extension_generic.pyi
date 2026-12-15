@@ -3,7 +3,7 @@ from sage.categories.map import Map
 from sage.categories.morphism import Morphism
 from sage.categories.pushout import Functor
 from sage.modules.free_module import FreeModule_generic
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.number_field.number_field import NumberField_generic
 from sage.rings.number_field.order import Order
 from sage.rings.padics.local_generic import LocalGeneric
@@ -43,7 +43,7 @@ class pAdicExtensionGeneric(pAdicGeneric):
     def __init__(
         self,
         poly: Polynomial | MPolynomial,
-        prec: int | Integer | None,
+        prec: Int | None,
         print_mode: ElementConstructorInput,
         names: str | tuple[str, ...] | None,
         element_class: ElementConstructorInput,

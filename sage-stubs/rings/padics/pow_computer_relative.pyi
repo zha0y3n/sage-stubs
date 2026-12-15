@@ -1,6 +1,6 @@
 from collections.abc import Callable
 
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.padics.pow_computer import PowComputer_class
 from sage.rings.polynomial.multi_polynomial import MPolynomial
 from sage.rings.polynomial.polynomial_element import (
@@ -49,7 +49,7 @@ class PowComputer_relative_eis(PowComputer_relative):
     def uniformizer_pow(self, r: int) -> Polynomial_generic_dense: ...
 
 def PowComputer_relative_maker(
-    prime: int | Integer,
+    prime: Int,
     cache_limit: ElementConstructorInput,
     prec_cap: ElementConstructorInput,
     ram_prec_cap: ElementConstructorInput,

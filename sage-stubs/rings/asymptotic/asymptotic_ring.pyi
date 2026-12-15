@@ -13,7 +13,7 @@ from sage.rings.asymptotic.term_monoid import (
     GenericTermMonoid,
     TermMonoidFactory,
 )
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.rational import Rational
 from sage.structure.element import CommutativeAlgebraElement, Element, RingElement
 from sage.structure.parent import ElementConstructorInput, Parent
@@ -61,7 +61,7 @@ class AsymptoticExpansion(CommutativeAlgebraElement):
     ) -> AsymptoticExpansion: ...
     def __pow_number__(
         self,
-        exponent: int | Integer | Rational,
+        exponent: Int | Rational,
         precision: Precision = ...,
         check_convergence: bool = ...,
     ) -> AsymptoticExpansion: ...
@@ -130,7 +130,7 @@ class AsymptoticRing(
         coefficient_ring: Parent[RingElement] | None = ...,
         names: str | tuple[str, ...] | None = ...,
         category: Category | None = ...,
-        default_prec: int | Integer | None = ...,
+        default_prec: Int | None = ...,
         term_monoid_factory: TermMonoidFactory | None = ...,
         locals: Mapping[str, LocalValue] | None = ...,
     ) -> AsymptoticRing: ...
@@ -139,7 +139,7 @@ class AsymptoticRing(
         growth_group: GenericGrowthGroup,
         coefficient_ring: Parent[RingElement],
         category: Category,
-        default_prec: int | Integer,
+        default_prec: Int,
         term_monoid_factory: TermMonoidFactory,
         locals: Mapping[str, LocalValue],
     ) -> None: ...
@@ -164,7 +164,7 @@ class AsymptoticRing(
     def _an_element_(self) -> AsymptoticExpansion: ...
     def some_elements(self) -> Iterator[AsymptoticExpansion]: ...
     def gens(self) -> tuple[AsymptoticExpansion, ...]: ...
-    def gen(self, n: int | Integer = ...) -> AsymptoticExpansion: ...
+    def gen(self, n: Int = ...) -> AsymptoticExpansion: ...
     def ngens(self) -> int: ...
     def coefficients_of_generating_function(
         self,
@@ -192,7 +192,7 @@ class AsymptoticRingFunctor(ConstructionFunctor):
     def __init__(
         self,
         growth_group: GenericGrowthGroup,
-        default_prec: int | Integer | None = ...,
+        default_prec: Int | None = ...,
         category: Category | None = ...,
         term_monoid_factory: TermMonoidFactory | None = ...,
         locals: Mapping[str, LocalValue] | None = ...,

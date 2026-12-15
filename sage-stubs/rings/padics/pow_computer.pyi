@@ -1,6 +1,6 @@
 from collections.abc import Callable
 
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.structure.element import Element
 from sage.structure.factory import FactoryArgument
@@ -47,7 +47,7 @@ class PowComputer_base(PowComputer_class):
     ) -> tuple[Callable[..., PowComputer_class], tuple[FactoryArgument, ...]]: ...
 
 def PowComputer(
-    m: int | Integer,
+    m: Int,
     cache_limit: ElementConstructorInput,
     prec_cap: ElementConstructorInput,
     in_field: ElementConstructorInput = ...,

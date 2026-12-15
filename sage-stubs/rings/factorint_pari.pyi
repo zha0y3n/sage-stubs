@@ -1,9 +1,9 @@
 from typing import Literal, overload
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 
 @overload
 def factor_using_pari(
-    n: Integer | int,
+    n: Int,
     int_: Literal[True],
     debug_level: int = 0,
     proof: bool | None = None,
@@ -11,7 +11,7 @@ def factor_using_pari(
 
 @overload
 def factor_using_pari(
-    n: Integer | int,
+    n: Int,
     int_: Literal[False] = False,
     debug_level: int = 0,
     proof: bool | None = None,
@@ -19,7 +19,7 @@ def factor_using_pari(
 
 @overload
 def factor_using_pari(
-    n: Integer | int,
+    n: Int,
     int_: bool = False,
     debug_level: int = 0,
     proof: bool | None = None,

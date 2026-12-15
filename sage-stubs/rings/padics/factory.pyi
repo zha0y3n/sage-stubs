@@ -1,4 +1,4 @@
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.padics.generic_nodes import pAdicFieldGeneric, pAdicRingGeneric
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.ring import Field, Ring
@@ -54,7 +54,7 @@ def _canonicalize_show_prec(
 ) -> tuple[str, bool]: ...
 def get_key_base(
     p: Integer,
-    prec: Integer | int | None,
+    prec: Int | None,
     type: str,
     print_mode: str | None,
     names: str | tuple[str, ...] | None,
@@ -70,7 +70,7 @@ def get_key_base(
 ) -> FactoryCacheKey: ...
 def Qp(
     p: Integer,
-    prec: Integer | int | None = None,
+    prec: Int | None = None,
     type: str = "capped-rel",
     print_mode: str | None = None,
     names: str | tuple[str, ...] | None = None,
@@ -85,7 +85,7 @@ def Qp(
 ) -> Field: ...
 def Zp(
     p: Integer,
-    prec: Integer | int | None = None,
+    prec: Int | None = None,
     type: str = "capped-rel",
     print_mode: str | None = None,
     names: str | tuple[str, ...] | None = None,
@@ -100,31 +100,31 @@ def Zp(
 ) -> Ring: ...
 def QpCR(
     p: Integer,
-    prec: Integer | int | None = None,
+    prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Field: ...
 def QpFP(
     p: Integer,
-    prec: Integer | int | None = None,
+    prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Field: ...
 def QpLC(
     p: Integer,
-    prec: Integer | int | None = None,
+    prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Field: ...
 def QpLF(
     p: Integer,
-    prec: Integer | int | None = None,
+    prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Field: ...
 def QpER(
     p: Integer,
-    prec: Integer | int | None = None,
+    prec: Int | None = None,
     halt: int | None = None,
     secure: bool = False,
     *args: FactoryArgument,
@@ -132,7 +132,7 @@ def QpER(
 ) -> Field: ...
 def Qq(
     q: _QInput,
-    prec: Integer | int | None = None,
+    prec: Int | None = None,
     type: str = "capped-rel",
     modulus: Polynomial | None = None,
     names: str | tuple[str, ...] | None = None,
@@ -150,19 +150,19 @@ def Qq(
 ) -> Field: ...
 def QqCR(
     q: _QInput,
-    prec: Integer | int | None = None,
+    prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Field: ...
 def QqFP(
     q: _QInput,
-    prec: Integer | int | None = None,
+    prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Field: ...
 def Zq(
     q: _QInput,
-    prec: Integer | int | None = None,
+    prec: Int | None = None,
     type: str = "capped-rel",
     modulus: Polynomial | None = None,
     names: str | tuple[str, ...] | None = None,
@@ -180,67 +180,67 @@ def Zq(
 ) -> Ring: ...
 def ZpCR(
     p: Integer,
-    prec: Integer | int | None = None,
+    prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Ring: ...
 def ZpCA(
     p: Integer,
-    prec: Integer | int | None = None,
+    prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Ring: ...
 def ZpFM(
     p: Integer,
-    prec: Integer | int | None = None,
+    prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Ring: ...
 def ZpFP(
     p: Integer,
-    prec: Integer | int | None = None,
+    prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Ring: ...
 def ZqCR(
     q: _QInput,
-    prec: Integer | int | None = None,
+    prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Ring: ...
 def ZqCA(
     q: _QInput,
-    prec: Integer | int | None = None,
+    prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Ring: ...
 def ZqFM(
     q: _QInput,
-    prec: Integer | int | None = None,
+    prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Ring: ...
 def ZqFP(
     q: _QInput,
-    prec: Integer | int | None = None,
+    prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Ring: ...
 def ZpLC(
     p: Integer,
-    prec: Integer | int | None = None,
+    prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Ring: ...
 def ZpLF(
     p: Integer,
-    prec: Integer | int | None = None,
+    prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Ring: ...
 def ZpER(
     p: Integer,
-    prec: Integer | int | None = None,
+    prec: Int | None = None,
     halt: int | None = None,
     secure: bool = False,
     *args: FactoryArgument,

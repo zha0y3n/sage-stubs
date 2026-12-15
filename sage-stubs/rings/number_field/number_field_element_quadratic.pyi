@@ -6,7 +6,7 @@ from sage.categories.morphism import Morphism
 from sage.rings.function_field.function_field import FunctionField
 from sage.rings.function_field.ideal import FunctionFieldIdeal
 from sage.rings.function_field.order import FunctionFieldOrder
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.number_field.number_field import NumberField_generic
 from sage.rings.number_field.number_field_element import (
     NumberFieldElement,
@@ -104,7 +104,7 @@ class NumberFieldElement_quadratic(NumberFieldElement_absolute):
     def galois_conjugate(self) -> Self: ...
 
 class NumberFieldElement_quadratic_sqrt(NumberFieldElement_quadratic):
-    def __getitem__(self, n: int | Integer) -> NumberFieldElement: ...
+    def __getitem__(self, n: Int) -> NumberFieldElement: ...
     def denominator(self) -> Integer: ...
     def _coefficients(self) -> tuple[RingElement, ...]: ...
 

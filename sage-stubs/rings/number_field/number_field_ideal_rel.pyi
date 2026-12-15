@@ -8,7 +8,7 @@ from sage.modules.free_module import FreeModule_generic
 from sage.rings.function_field.ideal import FunctionFieldIdeal
 from sage.rings.function_field.place import FunctionFieldPlace
 from sage.rings.infinity import MinusInfinity, PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.number_field.number_field_element import NumberFieldElement
 from sage.rings.number_field.number_field_ideal import (
     NumberFieldFractionalIdeal,
@@ -56,5 +56,5 @@ class NumberFieldFractionalIdeal_rel(NumberFieldFractionalIdeal):
     ) -> Self: ...
     def smallest_integer(self) -> Self: ...
     def valuation(
-        self, p: int | Integer | FunctionFieldPlace | NumberFieldIdeal
+        self, p: Int | FunctionFieldPlace | NumberFieldIdeal
     ) -> Integer | Rational | PlusInfinity | MinusInfinity: ...

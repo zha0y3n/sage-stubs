@@ -2,14 +2,14 @@ from collections.abc import Iterator
 from typing import Self
 
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import CommutativeRingElement, Element
 from sage.structure.parent import ElementConstructorInput
 
 class LocalGenericElement(CommutativeRingElement):
     def __iter__(self) -> Iterator[LocalGenericElement]: ...
     def _latex_(self) -> str: ...
-    def add_bigoh(self, absprec: int | Integer | None) -> Self: ...
+    def add_bigoh(self, absprec: Int | None) -> Self: ...
     def euclidean_degree(self) -> Integer: ...
     def inverse_of_unit(self) -> Self: ...
     def is_integral(self) -> bool: ...
@@ -21,9 +21,9 @@ class LocalGenericElement(CommutativeRingElement):
     ) -> tuple[Self, Self]: ...
     def slice(
         self,
-        i: int | Integer,
-        j: int | Integer,
-        k: int | Integer = ...,
+        i: Int,
+        j: Int,
+        k: Int = ...,
         lift_mode: ElementConstructorInput = ...,
     ) -> Self: ...
     def sqrt(

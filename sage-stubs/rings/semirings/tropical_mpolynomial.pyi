@@ -3,7 +3,7 @@ from collections.abc import Mapping
 from sage.geometry.polyhedral_complex import PolyhedralComplex
 from sage.geometry.polyhedron.base import Polyhedron_base
 from sage.plot.plot3d.base import Graphics3d
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.multi_polynomial import MPolynomial
 from sage.rings.polynomial.multi_polynomial_element import MPolynomial_polydict
 from sage.rings.polynomial.term_order import TermOrder
@@ -47,7 +47,7 @@ class TropicalMPolynomialSemiring(
     def __init__(
         self,
         base_semiring: TropicalSemiring[ModuleElement],
-        n: int | Integer,
+        n: Int,
         names: str | tuple[str, ...],
         order: TermOrder,
     ) -> None: ...
@@ -58,13 +58,13 @@ class TropicalMPolynomialSemiring(
     def zero(self) -> TropicalMPolynomial: ...
     def random_element(
         self,
-        degree: int | Integer = ...,
-        terms: int | Integer | None = ...,
+        degree: Int = ...,
+        terms: Int | None = ...,
         choose_degree: bool = ...,
         *args: ElementConstructorInput,
         **kwargs: ElementConstructorInput,
     ) -> TropicalMPolynomial: ...
-    def gen(self, n: int | Integer = ...) -> TropicalMPolynomial: ...
+    def gen(self, n: Int = ...) -> TropicalMPolynomial: ...
     def gens(self) -> tuple[TropicalMPolynomial, ...]: ...
     def ngens(self) -> Integer: ...
     def _element_constructor_(self, x: _TropicalMPolynomialInput) -> TropicalMPolynomial: ...

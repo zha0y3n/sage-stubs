@@ -7,7 +7,7 @@ from sage.misc.weak_dict import _K, _V
 from sage.rings.function_field.element import FunctionFieldElement
 from sage.rings.function_field.function_field import FunctionField
 from sage.rings.function_field.place import FunctionFieldPlace
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.morphism import RingHomomorphism
 from sage.rings.polynomial.multi_polynomial import MPolynomial
 from sage.rings.polynomial.polynomial_element import Polynomial
@@ -87,7 +87,7 @@ class FunctionFieldCompletion(Map):
         field: FunctionField,
         place: FunctionFieldPlace,
         name: str = ...,
-        prec: int | Integer = ...,
+        prec: Int = ...,
         gen_name: str = ...,
     ) -> None: ...
     def default_precision(self) -> int | Integer: ...

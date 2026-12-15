@@ -3,7 +3,7 @@ from typing import Self
 from sage.categories.morphism import SetMorphism
 from sage.rings.function_field.function_field import FunctionField
 from sage.rings.function_field.place import FunctionFieldPlace
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.ring import Ring
 from sage.structure.element import Element, ModuleElement
 from sage.structure.parent import ElementConstructorInput, Parent
@@ -11,7 +11,7 @@ from sage.structure.unique_representation import UniqueRepresentation
 
 def divisor(field: FunctionField, data: FunctionField) -> FunctionFieldDivisor: ...
 def prime_divisor(
-    field: FunctionField, place: FunctionFieldPlace, m: int | Integer = ...
+    field: FunctionField, place: FunctionFieldPlace, m: Int = ...
 ) -> FunctionFieldDivisor: ...
 
 class FunctionFieldDivisor(ModuleElement):
@@ -49,9 +49,9 @@ class DivisorGroup(UniqueRepresentation, Parent):
     def function_field(self) -> Self: ...
     def effective_divisors(
         self,
-        of_degree: int | Integer = ...,
-        max_degree: int | Integer = ...,
-        avoid: int | Integer = ...,
+        of_degree: Int = ...,
+        max_degree: Int = ...,
+        avoid: Int = ...,
     ) -> Self: ...
     def _repr_(self) -> str: ...
     def _element_constructor_(

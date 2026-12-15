@@ -2,7 +2,7 @@ from collections.abc import Callable
 from types import TracebackType
 from typing import Self
 
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.padics.padic_generic_element import pAdicGenericElement
 from sage.rings.rational import Rational
 from sage.rings.ring import Ring
@@ -77,7 +77,7 @@ class pAdicPrinter_class(SageObject):
     ) -> None: ...
     def base_p_list(
         self,
-        value: RingElement | int | Integer | Rational,
+        value: RingElement | Int | Rational,
         pos: ElementConstructorInput,
     ) -> pAdicGenericElement: ...
     def repr_gen(
@@ -93,7 +93,7 @@ class pAdicPrinter_class(SageObject):
     def _alphabet(self) -> pAdicGenericElement: ...
     def _base_p_list(
         self,
-        value: RingElement | int | Integer | Rational,
+        value: RingElement | Int | Rational,
         pos: ElementConstructorInput,
     ) -> pAdicGenericElement: ...
     def _max_ram_terms(self) -> pAdicGenericElement: ...

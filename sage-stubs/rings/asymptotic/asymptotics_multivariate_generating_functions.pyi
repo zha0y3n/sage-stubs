@@ -7,7 +7,7 @@ from sage.geometry.polyhedron.base import Polyhedron_base
 from sage.modules.free_module_element import FreeModuleElement
 from sage.rings.asymptotic.asymptotic_ring import AsymptoticExpansion
 from sage.rings.ideal import Ideal_generic
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import Element, RingElement
 from sage.structure.parent import ElementConstructorInput, Parent
 from sage.structure.unique_representation import UniqueRepresentation
@@ -27,7 +27,7 @@ class FractionWithFactoredDenominator(RingElement):
         self,
         parent: FractionWithFactoredDenominatorRing,
         numerator: ElementConstructorInput,
-        denominator_factored: Sequence[tuple[ElementConstructorInput, int | Integer]],
+        denominator_factored: Sequence[tuple[ElementConstructorInput, Int]],
         reduce: bool = ...,
     ) -> None: ...
     def parent(self) -> FractionWithFactoredDenominatorRing: ...
@@ -59,29 +59,29 @@ class FractionWithFactoredDenominator(RingElement):
         self,
         p: Mapping[RingElement, RingElement] | Sequence[RingElement],
         alpha: Sequence[RingElement],
-        N: int | Integer,
+        N: Int,
         asy_var: str | None = ...,
-        numerical: int | Integer = ...,
+        numerical: Int = ...,
         verbose: bool = ...,
     ) -> AsymptoticTriple: ...
     def asymptotics_smooth(
         self,
         p: Mapping[RingElement, RingElement] | Sequence[RingElement],
         alpha: Sequence[RingElement],
-        N: int | Integer,
+        N: Int,
         asy_var: str,
-        coordinate: int | Integer | None = ...,
-        numerical: int | Integer = ...,
+        coordinate: Int | None = ...,
+        numerical: Int = ...,
         verbose: bool = ...,
     ) -> AsymptoticTriple: ...
     def asymptotics_multiple(
         self,
         p: Mapping[RingElement, RingElement] | Sequence[RingElement],
         alpha: Sequence[RingElement],
-        N: int | Integer,
+        N: Int,
         asy_var: str,
-        coordinate: int | Integer | None = ...,
-        numerical: int | Integer = ...,
+        coordinate: Int | None = ...,
+        numerical: Int = ...,
         verbose: bool = ...,
     ) -> AsymptoticTriple: ...
     def grads(
@@ -95,7 +95,7 @@ class FractionWithFactoredDenominator(RingElement):
     def critical_cone(
         self,
         p: Mapping[RingElement, RingElement] | Sequence[RingElement],
-        coordinate: int | Integer | None = ...,
+        coordinate: Int | None = ...,
     ) -> CriticalCone: ...
     def is_convenient_multiple_point(
         self,
@@ -106,15 +106,15 @@ class FractionWithFactoredDenominator(RingElement):
     def maclaurin_coefficients(
         self,
         multi_indices: Sequence[MultiIndex],
-        numerical: int | Integer = ...,
+        numerical: Int = ...,
     ) -> dict[MultiIndex, RingElement]: ...
     def relative_error(
         self,
         approx: AsymptoticExpansion | RingElement,
         alpha: Sequence[RingElement],
-        interval: Sequence[int | Integer],
-        exp_scale: RingElement | int | Integer = ...,
-        digits: int | Integer = ...,
+        interval: Sequence[Int],
+        exp_scale: RingElement | Int = ...,
+        digits: Int = ...,
     ) -> list[tuple[int | Integer, RingElement, RingElement]]: ...
     def _repr_(self) -> str: ...
 
@@ -142,7 +142,7 @@ class FractionWithFactoredDenominatorRing(
         self,
         numerator: ElementConstructorInput,
         denominator_factored: Sequence[
-            tuple[ElementConstructorInput, int | Integer]
+            tuple[ElementConstructorInput, Int]
         ] = ...,
         reduce: bool = ...,
     ) -> FractionWithFactoredDenominator: ...
@@ -165,8 +165,8 @@ def diff_prod(
     u: RingElement,
     g: RingElement,
     X: Sequence[RingElement],
-    interval: int | Integer,
-    end: int | Integer,
+    interval: Int,
+    end: Int,
     uderivs: DifferentialTable,
     atc: Mapping[RingElement, RingElement] | None,
 ) -> DifferentialTable: ...
@@ -244,11 +244,11 @@ def subs_all[D: Hashable, K: Hashable, V: ElementConstructorInput](
 def diff_all(
     f: RingElement,
     V: Sequence[RingElement],
-    n: int | Integer,
+    n: Int,
     ending: Sequence[MultiIndex] = ...,
     sub: Mapping[RingElement, RingElement] | None = ...,
     sub_final: Mapping[RingElement, RingElement] | None = ...,
-    zero_order: int | Integer = ...,
+    zero_order: Int = ...,
     rekey: Mapping[MultiIndex, MultiIndex] | None = ...,
 ) -> DifferentialTable: ...
 def diff_op(
@@ -256,9 +256,9 @@ def diff_op(
     B: RingElement,
     AB_derivs: DifferentialTable,
     V: Sequence[RingElement],
-    M: int | Integer,
-    r: int | Integer,
-    N: int | Integer,
+    M: Int,
+    r: Int,
+    N: Int,
 ) -> DifferentialTable: ...
 def diff_seq[T](V: Sequence[T], s: Sequence[MultiIndex]) -> tuple[T, ...]: ...
 def diff_op_simple(
@@ -268,11 +268,11 @@ def diff_op_simple(
     x: RingElement,
     v: RingElement,
     a: RingElement,
-    N: int | Integer,
+    N: Int,
 ) -> DifferentialTable: ...
 def direction(
     v: Sequence[RingElement],
-    coordinate: int | Integer | None = ...,
+    coordinate: Int | None = ...,
 ) -> tuple[RingElement, ...]: ...
 def coerce_point(
     R: Parent[RingElement],

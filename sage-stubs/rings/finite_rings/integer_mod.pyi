@@ -5,6 +5,7 @@ from cypari2.gen import Gen
 from sage.categories.map import Map
 from sage.interfaces.expect import Expect
 from sage.modules.free_module_element import FreeModuleElement
+from sage.misc.sage_input import SageInputBuilder
 from sage.rings.finite_rings.element_base import FiniteRingElement
 from sage.rings.finite_rings.integer_mod_ring import IntegerModRing_generic
 from sage.rings.infinity import PlusInfinity
@@ -14,9 +15,6 @@ from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.rational import Rational
 from sage.structure.element import Element
 from sage.structure.parent import Parent
-
-class SageInputBuilder: ...
-
 
 class NativeIntStruct:
     def __init__(self, m: int | Integer) -> None: ...

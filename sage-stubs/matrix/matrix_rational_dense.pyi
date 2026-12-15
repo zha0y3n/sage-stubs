@@ -58,7 +58,7 @@ class Matrix_rational_dense(Matrix_dense[Rational]):
     ) -> FreeModuleElement[Rational]: ...
     def column(
         self,
-        j: int | Integer,
+        i: int | Integer,
         from_list: bool = ...,
     ) -> FreeModuleElement[Rational]: ...
     def transpose(self) -> Self: ...
@@ -90,6 +90,7 @@ class Matrix_rational_dense(Matrix_dense[Rational]):
         self,
         var: str = ...,
         algorithm: str | None = ...,
+        proof: bool | None = ...,
     ) -> Polynomial: ...
     def minpoly(
         self,

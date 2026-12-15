@@ -31,7 +31,7 @@ ignore = ["PYI029"]
 
 [tool.mypy]
 python_version = "3.12"
-mypy_path = ["sage-stubs", "cypari2-stubs"]
+mypy_path = ["."]
 files = ["sage-stubs"]
 strict = true
 incremental = false

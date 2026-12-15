@@ -414,7 +414,7 @@ class Matrix(
     right_eigenmatrix = eigenmatrix_right
     def eigenvalue_multiplicity(
         self,
-        eigenvalue: RingElement,
+        s: RingElement,
     ) -> Integer: ...
 
     # Echelon and canonical forms

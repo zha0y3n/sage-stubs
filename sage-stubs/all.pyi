@@ -4,16 +4,19 @@ from copy import deepcopy as deepcopy
 from time import sleep as sleep
 from typing import Literal, TypeVar, overload
 
+from cypari2.pari_instance import Pari
 from sage.algebras.free_algebra import FreeAlgebra as FreeAlgebra
 from sage.algebras.quatalg.quaternion_algebra import QuaternionAlgebra_abstract
 from sage.groups.abelian_gps.abelian_group import AbelianGroup_class
 from sage.groups.additive_abelian.additive_abelian_group import AdditiveAbelianGroup_class
 from sage.rings.fraction_field import FractionField_generic
+from sage.rings.function_field.constructor import FunctionField as FunctionField
 from sage.rings.ideal import Ideal_generic
 from sage.rings.number_field.number_field import CyclotomicField as CyclotomicField
 from sage.rings.polynomial.polynomial_quotient_ring import PolynomialQuotientRing_generic
 from sage.rings.power_series_ring import PowerSeriesRing_generic
 from sage.rings.quotient_ring import QuotientRing_generic
+from sage.schemes.curves.constructor import Curve as Curve
 from sage.schemes.affine.affine_space import AffineSpace_generic
 from sage.schemes.projective.projective_space import ProjectiveSpace_abstract
 from sage.arith.functions import lcm as lcm
@@ -42,6 +45,7 @@ from sage.arith.misc import (
     previous_prime as previous_prime,
     prime_range as prime_range,
     primes as primes,
+    primes_first_n as primes_first_n,
     primitive_root as primitive_root,
     random_prime as random_prime,
     rational_reconstruction as rational_reconstruction,
@@ -51,6 +55,12 @@ from sage.arith.misc import (
     trial_division as trial_division,
     two_squares as two_squares,
 )
+from sage.arith.srange import (
+    srange as srange,
+    xsrange as xsrange,
+)
+from sage.calculus.calculus import laplace as laplace
+from sage.calculus.desolvers import desolve as desolve
 from sage.calculus.functional import (
     derivative as derivative,
     diff as diff,
@@ -73,8 +83,15 @@ from sage.combinat.all import (
 from sage.combinat.combinat import fibonacci as fibonacci
 from sage.combinat.combination import Combinations as Combinations
 from sage.combinat.free_module import CombinatorialFreeModule
-from sage.combinat.partition import Partition as Partition
-from sage.combinat.permutation import Permutation as Permutation
+from sage.combinat.partition import (
+    Partition as Partition,
+    Partitions as Partitions,
+)
+from sage.combinat.permutation import (
+    Permutation as Permutation,
+    Permutations as Permutations,
+)
+from sage.combinat.subset import uniq as uniq
 from sage.combinat.tuple import Tuples as Tuples
 from sage.functions.generalized import sgn as sgn, sign as sign
 from sage.functions.hyperbolic import (
@@ -103,7 +120,9 @@ from sage.functions.trig import (
 )
 from sage.geometry.polyhedron.constructor import Polyhedron as Polyhedron
 from sage.graphs.digraph import DiGraph as DiGraph
+from sage.graphs.digraph_generators import digraphs as digraphs
 from sage.graphs.graph import Graph as Graph
+from sage.graphs.graph_generators import graphs as graphs
 from sage.groups.free_group import FreeGroup as FreeGroup
 from sage.groups.generic import (
     discrete_log as discrete_log,
@@ -117,6 +136,7 @@ from sage.groups.matrix_gps.orthogonal import SO as SO
 from sage.groups.matrix_gps.symplectic import Sp as Sp
 from sage.interfaces.ecm import ecm as ecm
 from sage.interfaces.gap import gap as gap
+from sage.interfaces.gp import gp as gp
 from sage.interfaces.maxima import maxima as maxima
 from sage.interfaces.singular import singular as singular
 from sage.libs.gap.libgap import libgap as libgap
@@ -146,10 +166,12 @@ from sage.matrix.constructor import (
     zero_matrix as zero_matrix,
 )
 from sage.matrix.matrix_space import MatrixSpace as MatrixSpace
+from sage.misc.banner import version as version
 from sage.misc.cachefunc import (
     cached_function as cached_function,
     cached_method as cached_method,
 )
+from sage.misc.flatten import flatten as flatten
 from sage.misc.functional import (
     N as N,
     charpoly as charpoly,
@@ -188,6 +210,7 @@ from sage.misc.prandom import (
 )
 from sage.misc.randstate import set_random_seed as set_random_seed
 from sage.misc.unknown import Unknown as Unknown
+from sage.numerical.mip import MixedIntegerLinearProgram as MixedIntegerLinearProgram
 from sage.numerical.optimize import find_root as find_root
 from sage.parallel.decorate import parallel as parallel
 from sage.plot.contour_plot import implicit_plot as implicit_plot
@@ -230,7 +253,12 @@ from sage.rings.all import (
     RationalField as RationalField,
     ideal as ideal,
 )
-from sage.rings.complex_double import CDF as CDF
+from sage.rings.complex_arb import CBF as CBF
+from sage.rings.complex_double import (
+    CDF as CDF,
+    ComplexDoubleField as ComplexDoubleField,
+)
+from sage.rings.complex_interval_field import ComplexIntervalField_class
 from sage.rings.complex_mpfr import ComplexField_class, ComplexNumber as ComplexNumber
 from sage.rings.continued_fraction import (
     continued_fraction as continued_fraction,
@@ -265,8 +293,14 @@ from sage.rings.polynomial.polynomial_ring import (
 from sage.rings.polynomial.polynomial_ring_constructor import (
     BooleanPolynomialRing_constructor as _BooleanPolynomialRing,
 )
-from sage.rings.real_arb import RealBallField as RealBallField
-from sage.rings.real_double import RDF as RDF
+from sage.rings.real_arb import (
+    RBF as RBF,
+    RealBallField as RealBallField,
+)
+from sage.rings.real_double import (
+    RDF as RDF,
+    RealDoubleField as RealDoubleField,
+)
 from sage.rings.real_lazy import CLF as CLF, RLF as RLF
 from sage.rings.real_mpfi import RealIntervalField as RealIntervalField
 from sage.rings.real_mpfr import RealField_class, RealNumber as RealNumber
@@ -681,6 +715,10 @@ true: bool
 false: bool
 CC: ComplexField_class
 RR: RealField_class
+RIF: RealIntervalField
+CIF: ComplexIntervalField_class
+pari: Pari
+codes: object
 oo: PlusInfinity
 i: Element
 copying: Callable[[], None]

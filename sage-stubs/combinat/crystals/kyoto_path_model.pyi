@@ -1,5 +1,5 @@
-from collections.abc import Iterable, Protocol
-from typing import Self, TypeVar
+from collections.abc import Iterable
+from typing import Protocol, Self, TypeVar
 
 from sage.combinat.crystals.direct_sum import (
     CrystalElementProtocol,
@@ -12,7 +12,7 @@ from sage.combinat.crystals.tensor_product_element import (
 )
 from sage.combinat.root_system.cartan_type import CartanType_abstract
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Int, Integer
+from sage.rings.integer import Int
 from sage.structure.element import Element
 from sage.structure.parent import Parent
 

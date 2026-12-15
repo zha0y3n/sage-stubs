@@ -1,16 +1,15 @@
-from collections.abc import Callable, Iterable, MutableMapping, Sequence
+from collections.abc import Iterable, MutableMapping, Sequence
 from typing import Self
 
 from sage.categories.category import Category
 from sage.categories.homset import Homset
 from sage.categories.map import Map
-from sage.rings.integer import Int, Integer
+from sage.rings.integer import Int
 from sage.structure.element import Element
 from sage.structure.parent import Parent
 from sage.structure.sage_object import SageObject
 
 type NameSpec = str | Sequence[str] | None
-type _CategoryAttribute = Callable[..., object] | SageObject
 
 def check_default_category(
     default_category: Category, category: Category | None
@@ -64,5 +63,4 @@ class CategoryObject(SageObject):
     def __getstate__(self) -> dict[str, object]: ...
     def __setstate__(self, d: dict[str, object]) -> None: ...
     def __hash__(self) -> int: ...
-    def __getattr__(self, name: str) -> _CategoryAttribute: ...
     def __dir__(self) -> list[str]: ...

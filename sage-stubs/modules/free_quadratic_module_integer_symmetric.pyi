@@ -1,35 +1,21 @@
-from collections.abc import Iterator, Sequence
-from typing import Self, TypeVar
-from sage.matrix.matrix0 import Matrix
-from sage.modules.free_module import FreeModule_generic
-from sage.modules.free_module_element import FreeModuleElement
-from sage.modules.free_module_homspace import FreeModuleHomspace
-from sage.rings.integer import Int, Integer
-from sage.rings.polynomial.polynomial_element import Polynomial
-from sage.rings.rational import Rational
-from sage.rings.real_double import RealDoubleElement
-from sage.rings.complex_double import ComplexDoubleElement
-from sage.rings.finite_rings.integer_mod import IntegerMod_abstract
-from sage.rings.ring import Ring
-from sage.structure.element import RingElement
-from sage.structure.parent import ElementConstructorInput
-from sage.structure.sage_object import SageObject
-from sage.symbolic.expression import Expression
-
-_Scalar = TypeVar("_Scalar", bound=RingElement, default=RingElement)
+from collections.abc import Iterable
 
 from sage.groups.matrix_gps.isometries import GroupOfIsometries
 from sage.matrix.matrix2 import Matrix
+from sage.modules.free_module import FreeModule_generic
+from sage.modules.free_module_element import FreeModuleElement
 from sage.modules.free_quadratic_module import (
     FreeQuadraticModule_generic,
     FreeQuadraticModule_submodule_with_basis_pid,
 )
 from sage.modules.torsion_quadratic_module import TorsionQuadraticModule
 from sage.quadratic_forms.quadratic_form import QuadraticForm
+from sage.rings.integer import Int, Integer
+from sage.structure.element import Element
+from sage.structure.parent import ElementConstructorInput
 
 type _BasisVector = FreeModuleElement | Iterable[Element | int | Integer]
 type _BasisData = Matrix | Iterable[_BasisVector]
-type _CartanData = str | list[str | int | Integer] | tuple[str | int | Integer, ...]
 type _Scalar = Element | int | Integer
 type _GlueData = Iterable[Element | int | Integer | tuple[int | Integer, int | Integer]]
 

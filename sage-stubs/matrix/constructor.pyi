@@ -5,12 +5,15 @@ import sage.matrix.special
 from cypari2.gen import Gen
 from sage.matrix.matrix import Matrix as MatrixClass
 from sage.matrix.matrix_integer_dense import Matrix_integer_dense
+from sage.matrix.matrix_rational_dense import Matrix_rational_dense
 from sage.matrix.matrix_space import MatrixIndexKeys, MatrixSpace
 from sage.modules.free_module_element import FreeModuleElement
 from sage.modules.vector_integer_dense import Vector_integer_dense
 from sage.modules.with_basis.morphism import ModuleMorphism
 from sage.rings.integer import Integer
 from sage.rings.integer_ring import IntegerRing_class
+from sage.rings.rational import Rational
+from sage.rings.rational_field import RationalField
 from sage.structure.element import RingElement
 from sage.structure.global_options import GlobalOptions
 from sage.structure.parent import ElementConstructorInput, Parent
@@ -89,6 +92,19 @@ class _MatrixConstructor(Protocol):
         column_keys: None = ...,
         immutable: bool = ...,
     ) -> Matrix_integer_dense: ...
+    @overload
+    def __call__(
+        self,
+        base_ring: RationalField,
+        nrows: int | Integer | MatrixEntries[Rational] | ElementConstructorInput = ...,
+        ncols: int | Integer | MatrixEntries[Rational] | ElementConstructorInput = ...,
+        entries: MatrixEntries[Rational] | ElementConstructorInput = ...,
+        *,
+        sparse: Literal[False] = ...,
+        row_keys: None = ...,
+        column_keys: None = ...,
+        immutable: bool = ...,
+    ) -> Matrix_rational_dense: ...
     @overload
     def __call__(
         self,

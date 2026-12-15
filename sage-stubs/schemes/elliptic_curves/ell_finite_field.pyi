@@ -38,6 +38,21 @@ class EllipticCurve_finite_field(EllipticCurve_field, ProjectivePlaneCurve_finit
     ) -> Ring | tuple[Ring, Map]: ...
 
     def multiplication_by_p_isogeny(self) -> EllipticCurveHom: ...
+    def quadratic_twist(self, D: object = ...) -> EllipticCurve_finite_field: ...
+    def isogeny(
+        self,
+        kernel: object,
+        codomain: object = ...,
+        degree: int | Integer | None = ...,
+        model: str | None = ...,
+        check: bool = ...,
+        algorithm: str | None = ...,
+    ) -> EllipticCurveHom: ...
+    def isogenies_prime_degree(
+        self,
+        l: int | Integer | list[int | Integer] | None = ...,
+        maximal_cones: bool = ...,
+    ) -> list[EllipticCurveHom]: ...
 
     def frobenius_polynomial(self) -> Polynomial: ...
 

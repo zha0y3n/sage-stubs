@@ -1,4 +1,5 @@
 from collections.abc import Callable, Sequence
+from typing import overload
 
 from sage.symbolic.expression import Expression, SymbolicDomain
 from sage.symbolic.function import FunctionCallable, SymbolicFunction
@@ -17,6 +18,28 @@ type SymbolicFunctionKeyword = (
 )
 
 
+@overload
+def var(
+    name: str | Expression,
+    /,
+    **kwds: VariableKeyword,
+) -> Expression: ...
+@overload
+def var(
+    name1: str | Expression,
+    name2: str | Expression,
+    /,
+    *names: VariableName | Expression,
+    **kwds: VariableKeyword,
+) -> tuple[Expression, ...]: ...
+@overload
+def var(
+    names: list[str] | tuple[str, ...],
+    /,
+    *more: VariableName | Expression,
+    **kwds: VariableKeyword,
+) -> tuple[Expression, ...]: ...
+@overload
 def var(
     *args: VariableName | Expression,
     **kwds: VariableKeyword,

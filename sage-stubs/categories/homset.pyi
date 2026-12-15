@@ -7,7 +7,9 @@ from sage.categories.morphism import IdentityMorphism, Morphism, SetMorphism
 from sage.categories.sets_cat import Sets
 from sage.rings.ring import Ring
 from sage.structure.element import Element
-from sage.structure.parent import Parent, Set_generic
+from sage.structure.parent import ElementConstructorInput, Parent, Set_generic
+
+type HomsetCallInput = ElementConstructorInput | Map | Morphism | object
 
 _DomainElement = TypeVar("_DomainElement", default=Element)
 _CodomainElement = TypeVar("_CodomainElement", default=Element)

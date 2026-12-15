@@ -1,5 +1,5 @@
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from typing import Generic, Literal, Protocol, TypeVar, overload
+from typing import Generic, Literal, Protocol, Self, TypeVar, overload
 
 from sage.categories.morphism import Morphism
 from sage.combinat.free_module import CombinatorialFreeModule
@@ -244,6 +244,13 @@ class Matrix(
         *args: _MatrixOption,
         **kwds: _MatrixOption,
     ) -> FreeModule_generic[_Scalar]: ...
+    def kernel(
+        self,
+        *args: _MatrixOption,
+        **kwds: _MatrixOption,
+    ) -> FreeModule_generic[_Scalar]: ...
+    def nullity(self) -> int: ...
+    def __len__(self) -> int: ...
     kernel = left_kernel
     def kernel_on(
         self,
@@ -846,7 +853,7 @@ class Matrix(
         basis_algorithm: str | None = ...,
     ) -> Matrix[Polynomial]: ...
     @property
-    def T(self) -> Matrix[_Scalar]: ...
+    def T(self) -> Self: ...
     @property
     def C(self) -> Matrix[RingElement]: ...
     @property

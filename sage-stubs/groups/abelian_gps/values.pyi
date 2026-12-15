@@ -3,5 +3,7 @@ from collections.abc import Iterator
 
 from sage.structure.element import RingElement
 
+class AbelianGroupWithValuesElement(RingElement): ...
+
 class AbelianGroupWithValues_class:
     def __iter__(self) -> Iterator[RingElement]: ...

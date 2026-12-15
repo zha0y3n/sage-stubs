@@ -16,8 +16,12 @@ from sage.rings.power_series_ring import PowerSeriesRing_generic
 from sage.rings.quotient_ring import QuotientRing_generic
 from sage.schemes.affine.affine_space import AffineSpace_generic
 from sage.schemes.projective.projective_space import ProjectiveSpace_abstract
+from sage.arith.functions import lcm as lcm
 from sage.arith.misc import (
+    bernoulli as bernoulli,
     binomial as binomial,
+    carmichael_lambda as carmichael_lambda,
+    CRT as CRT,
     euler_phi as euler_phi,
     factor as factor,
     factorial as factorial,
@@ -25,49 +29,62 @@ from sage.arith.misc import (
     fundamental_discriminant as fundamental_discriminant,
     gcd as gcd,
     is_prime as is_prime,
+    is_prime_power as is_prime_power,
+    is_squarefree as is_squarefree,
     jacobi_symbol as jacobi_symbol,
+    kronecker as kronecker,
     kronecker_symbol as kronecker_symbol,
-    lcm as lcm,
     legendre_symbol as legendre_symbol,
     moebius as moebius,
     next_prime as next_prime,
     nth_prime as nth_prime,
     number_of_divisors as number_of_divisors,
     previous_prime as previous_prime,
-    prime_pi as prime_pi,
     prime_range as prime_range,
+    primes as primes,
     primitive_root as primitive_root,
     random_prime as random_prime,
+    rational_reconstruction as rational_reconstruction,
     sigma as sigma,
     subfactorial as subfactorial,
     three_squares as three_squares,
+    trial_division as trial_division,
     two_squares as two_squares,
 )
 from sage.calculus.functional import (
     derivative as derivative,
     diff as diff,
+    expand as expand,
     integral as integral,
     integrate as integrate,
     limit as limit,
+    simplify as simplify,
     taylor as taylor,
 )
-from sage.categories.category_with_axiom import uncamelcase as uncamelcase
+from sage.calculus.var import function as function
 from sage.categories.map import Map
 from sage.categories.morphism import Morphism
+from sage.coding.linear_code import LinearCode as LinearCode
 from sage.combinat.all import (
-    CombinatorialElement as CombinatorialElement,
     CombinatorialObject as CombinatorialObject,
-    FinitePoset as FinitePoset,
     Poset as Poset,
     Subsets as Subsets,
 )
+from sage.combinat.combinat import fibonacci as fibonacci
+from sage.combinat.combination import Combinations as Combinations
 from sage.combinat.free_module import CombinatorialFreeModule
 from sage.combinat.partition import Partition as Partition
 from sage.combinat.permutation import Permutation as Permutation
+from sage.combinat.tuple import Tuples as Tuples
+from sage.functions.generalized import sgn as sgn, sign as sign
+from sage.functions.hyperbolic import (
+    cosh as cosh,
+    sinh as sinh,
+    tanh as tanh,
+)
 from sage.functions.log import exp as exp
 from sage.functions.log import ln as ln
 from sage.functions.other import (
-    abs as abs,
     ceil as ceil,
     conjugate as conjugate,
     floor as floor,
@@ -75,21 +92,34 @@ from sage.functions.other import (
     real_part as real_part,
     sqrt as sqrt,
 )
+from sage.functions.prime_pi import prime_pi as prime_pi
 from sage.functions.trig import (
+    acos as acos,
+    asin as asin,
+    atan as atan,
     cos as cos,
     sin as sin,
     tan as tan,
 )
+from sage.geometry.polyhedron.constructor import Polyhedron as Polyhedron
 from sage.graphs.digraph import DiGraph as DiGraph
 from sage.graphs.graph import Graph as Graph
+from sage.groups.free_group import FreeGroup as FreeGroup
 from sage.groups.generic import (
-    bsgs as bsgs,
     discrete_log as discrete_log,
     discrete_log_lambda as discrete_log_lambda,
     discrete_log_rho as discrete_log_rho,
-    order_from_bounds as order_from_bounds,
     order_from_multiple as order_from_multiple,
 )
+from sage.groups.matrix_gps.finitely_generated import MatrixGroup as MatrixGroup
+from sage.groups.matrix_gps.linear import GL as GL, SL as SL
+from sage.groups.matrix_gps.orthogonal import SO as SO
+from sage.groups.matrix_gps.symplectic import Sp as Sp
+from sage.interfaces.ecm import ecm as ecm
+from sage.interfaces.gap import gap as gap
+from sage.interfaces.maxima import maxima as maxima
+from sage.interfaces.singular import singular as singular
+from sage.libs.gap.libgap import libgap as libgap
 from sage.groups.perm_gps.permgroup import (
     PermutationGroup_generic,
     PermutationGroupGeneratorInput,
@@ -101,6 +131,7 @@ from sage.groups.perm_gps.permgroup_named import (
     SymmetricGroup as SymmetricGroup,
 )
 from sage.matrix.constructor import (
+    Matrix as Matrix,
     block_diagonal_matrix as block_diagonal_matrix,
     block_matrix as block_matrix,
     column_matrix as column_matrix,
@@ -141,16 +172,36 @@ from sage.misc.lazy_attribute import (
     lazy_attribute as lazy_attribute,
     lazy_class_attribute as lazy_class_attribute,
 )
+from sage.misc.latex import latex as latex
+from sage.misc.misc_c import prod as prod
+from sage.misc.persist import (
+    dumps as dumps,
+    load as load,
+    loads as loads,
+    save as save,
+)
 from sage.misc.prandom import (
     choice as choice,
     randint as randint,
     randrange as randrange,
     shuffle as shuffle,
 )
-from sage.misc.unknown import (
-    Unknown as Unknown,
-    UnknownClass as UnknownClass,
+from sage.misc.randstate import set_random_seed as set_random_seed
+from sage.misc.unknown import Unknown as Unknown
+from sage.numerical.optimize import find_root as find_root
+from sage.parallel.decorate import parallel as parallel
+from sage.plot.contour_plot import implicit_plot as implicit_plot
+from sage.plot.line import line as line
+from sage.plot.plot import (
+    graphics_array as graphics_array,
+    list_plot as list_plot,
+    parametric_plot as parametric_plot,
+    plot as plot,
 )
+from sage.plot.plot3d.plot3d import plot3d as plot3d
+from sage.plot.point import point as point
+from sage.plot.text import text as text
+from sage.repl.rich_output.pretty_print import show as show
 from sage.modules.free_module import (
     FreeModule_ambient,
     FreeModule_ambient_field,
@@ -173,7 +224,7 @@ from sage.rings.all import (
     AlgebraicReal as AlgebraicReal,
     AlgebraicRealField as AlgebraicRealField,
     Integer as Integer,
-    IntegerRing_class as IntegerRing_class,
+    IntegerRing_class,
     NonNegativeIntegerSemiring as NonNegativeIntegerSemiring,
     QQbar as QQbar,
     Rational as Rational,
@@ -183,7 +234,6 @@ from sage.rings.complex_double import CDF as CDF
 from sage.rings.complex_mpfr import ComplexField_class, ComplexNumber as ComplexNumber
 from sage.rings.continued_fraction import (
     continued_fraction as continued_fraction,
-    convergents as convergents,
 )
 from sage.rings.finite_rings.finite_field_base import FiniteField as _FiniteFieldType
 from sage.rings.finite_rings.finite_field_constructor import FactoryArgument
@@ -195,8 +245,7 @@ from sage.rings.finite_rings.integer_mod_ring import IntegerModRing_generic
 from sage.rings.imaginary_unit import I as I
 from sage.rings.infinity import (
     Infinity as Infinity,
-    MinusInfinity as MinusInfinity,
-    PlusInfinity as PlusInfinity,
+    PlusInfinity,
     infinity as infinity,
 )
 from sage.rings.integer_ring import crt_basis as crt_basis
@@ -213,7 +262,13 @@ from sage.rings.polynomial.polynomial_ring import (
     polygen as polygen,
     polygens as polygens,
 )
+from sage.rings.polynomial.polynomial_ring_constructor import (
+    BooleanPolynomialRing as BooleanPolynomialRing,
+)
+from sage.rings.real_arb import RealBallField as RealBallField
 from sage.rings.real_double import RDF as RDF
+from sage.rings.real_lazy import CLF as CLF, RLF as RLF
+from sage.rings.real_mpfi import RealIntervalField as RealIntervalField
 from sage.rings.real_mpfr import RealField_class, RealNumber as RealNumber
 from sage.rings.ring import Field, Ring
 from sage.schemes.elliptic_curves.constructor import (
@@ -224,26 +279,23 @@ from sage.schemes.elliptic_curves.ell_finite_field import EllipticCurve_finite_f
 from sage.sets.all import (
     DisjointSet as DisjointSet,
     Family as Family,
-    LazyFamily as LazyFamily,
     Set as Set,
 )
 from sage.sets.primes import Primes as Primes
-from sage.structure.coerce_dict import (
-    MonoDict as MonoDict,
-    TripleDict as TripleDict,
-)
-from sage.structure.dynamic_class import dynamic_class as dynamic_class
 from sage.structure.element import (
-    Element as Element,
+    Element,
     FieldElement,
     RingElement,
 )
 from sage.structure.element_wrapper import ElementWrapper as ElementWrapper
 from sage.structure.parent import ElementConstructorInput, Parent as Parent
 from sage.structure.sage_object import SageObject
+from sage.structure.sequence import Sequence as Sequence
 from sage.structure.unique_representation import (
     UniqueRepresentation as UniqueRepresentation,
 )
+from sage.symbolic.assumptions import assume as assume, forget as forget
+from sage.symbolic.relation import solve_mod as solve_mod
 from sage.symbolic.constants import (
     e as e,
     golden_ratio as golden_ratio,

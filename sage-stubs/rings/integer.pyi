@@ -1,6 +1,6 @@
 from typing import TypeVar, overload
 
-from sage.libs.gmp.types import __mpz_struct, mpz_ptr, mpz_t
+from sage.libs.gmp.types import __mpz_struct, mpz_t
 from sage.modules.free_module_element import FreeModuleElement
 from sage.rings.rational import Rational
 from sage.structure.element import Element, EuclideanDomainElement
@@ -215,8 +215,6 @@ class Integer(EuclideanDomainElement):
     def is_norm(self, L: object, element: bool = ..., proof: bool = ...) -> bool | tuple[bool, object]: ...
 
 def make_integer(s: str) -> Integer: ...
-def mpz_set_str_python(z: mpz_ptr, s: str, base: int) -> int: ...
-def smallInteger(value: int) -> Integer: ...
 def _Integer_from_mpz(e: mpz_t) -> Integer: ...
 
 _small_primes_table: list[bool]

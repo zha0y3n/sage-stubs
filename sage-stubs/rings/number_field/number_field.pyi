@@ -5,16 +5,13 @@ from cypari2.gen import Gen
 from sage.categories.category import Category
 from sage.categories.map import Map
 from sage.categories.morphism import Morphism
-from sage.data_structures.blas_dict import sum
 from sage.matrix.matrix2 import Matrix
 from sage.misc.fast_methods import WithEqualityById
-from sage.misc.functional import base_ring
 from sage.rings.abc import UniversalCyclotomicField
 from sage.rings.complex_mpfr import ComplexNumber
 from sage.rings.function_field.function_field import FunctionField
 from sage.rings.infinity import PlusInfinity
 from sage.rings.integer import Int, Integer
-from sage.rings.integer_ring import ZZ
 from sage.rings.morphism import RingHomomorphism
 from sage.rings.number_field.number_field_element_quadratic import (
     Q_to_quadratic_field_element,
@@ -24,7 +21,6 @@ from sage.rings.number_field.number_field_morphisms import (
     CyclotomicFieldEmbedding,
     EmbeddedNumberFieldMorphism,
     NumberFieldEmbedding,
-    root_from_approx,
 )
 from sage.rings.number_field.number_field_rel import NumberField_relative
 from sage.rings.polynomial.multi_polynomial import MPolynomial
@@ -32,13 +28,10 @@ from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.rational import Rational
 from sage.rings.rational_field import RationalField
 from sage.rings.ring import Ring
-from sage.structure.category_object import normalize_names
-from sage.structure.element import Element, RingElement, parent
+from sage.structure.element import Element, RingElement
 from sage.structure.factory import UniqueFactory
 from sage.structure.parent import ElementConstructorInput, Parent
-from sage.structure.proof.proof import get_flag
 from sage.structure.sage_object import SageCoercionAtom
-from sage.symbolic.expression_conversions import polynomial
 
 from ..abc import (
     Field,
@@ -318,7 +311,7 @@ class NumberField_generic(WithEqualityById, NumberFieldBase):
     ) -> None: ...
     def _element_constructor_(
         self, x: NumberFieldElement | ElementConstructorInput, check: bool = ...
-    ) -> NumberFieldElement | sum: ...
+    ) -> NumberFieldElement: ...
     def _repr_(self) -> str: ...
     def _latex_(self) -> str: ...
     def __pari__(self) -> Gen: ...
@@ -508,7 +501,7 @@ class NumberField_quadratic(
 def is_NumberFieldHomsetCodomain(
     codomain: Parent, category: Category | None = ...
 ) -> bool: ...
-def proof_flag(t: NumberField_generic) -> get_flag: ...
+def proof_flag(t: NumberField_generic) -> bool: ...
 def NumberField(
     polynomial: Polynomial | MPolynomial,
     name: str | None = ...,
@@ -537,14 +530,14 @@ class NumberFieldFactory(UniqueFactory):
         structure: ElementConstructorInput,
     ) -> tuple[
         tuple[
-            base_ring,
-            polynomial,
-            normalize_names,
-            tuple[parent, root_from_approx],
-            NumberField_generic,
+            Ring,
+            Polynomial,
+            tuple[str, ...],
+            tuple[Parent, Element] | None,
+            str | None,
             tuple[ElementConstructorInput, ...],
             ElementConstructorInput,
-            NumberFieldElement,
+            NumberFieldStructure | None,
         ],
         dict[str, bool],
     ]: ...
@@ -571,7 +564,7 @@ class CyclotomicFieldFactory(UniqueFactory):
         n: Int = ...,
         names: str | tuple[str, ...] | None = ...,
         embedding: Map | Morphism | None = ...,
-    ) -> tuple[ZZ, str | ZZ, tuple[parent, root_from_approx]]: ...
+    ) -> tuple[Integer, str | None, tuple[Parent, Element] | None]: ...
     def create_object(
         self,
         version: int | tuple[int, ...],

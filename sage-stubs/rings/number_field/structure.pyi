@@ -1,4 +1,4 @@
-from sage.categories.homset import hom
+from sage.categories.morphism import Morphism
 from sage.rings.number_field.number_field import NumberField_generic
 from sage.rings.number_field.number_field_element import NumberFieldElement
 from sage.structure.parent import ElementConstructorInput
@@ -30,7 +30,7 @@ class RelativeFromAbsolute(NumberFieldStructure):
     ) -> None: ...
     def create_structure(
         self, field: NumberField_generic
-    ) -> tuple[NumberFieldElement, hom]: ...
+    ) -> tuple[NumberFieldElement, Morphism]: ...
 
 class RelativeFromRelative(NumberFieldStructure):
     def create_structure(

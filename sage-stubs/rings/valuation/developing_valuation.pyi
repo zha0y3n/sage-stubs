@@ -1,6 +1,5 @@
 from collections.abc import Callable
 
-from sage.calculus.predefined import v
 from sage.categories.map import Map
 from sage.categories.morphism import Morphism
 from sage.rings.infinity import MinusInfinity, PlusInfinity
@@ -29,4 +28,4 @@ class DevelopingValuation(DiscretePseudoValuation):
     ) -> list[Integer | Rational | PlusInfinity | MinusInfinity]: ...
     def _call_(
         self, f: Polynomial | MPolynomial | Map | Callable[..., Element]
-    ) -> v | PlusInfinity: ...
+    ) -> Integer | Rational | PlusInfinity: ...

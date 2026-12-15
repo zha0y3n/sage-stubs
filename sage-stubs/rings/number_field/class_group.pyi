@@ -1,14 +1,12 @@
 from collections.abc import Sequence
 from typing import Self
 
-from sage.combinat.regular_sequence import value
-from sage.graphs.pq_trees import P
 from sage.groups.abelian_gps.values import (
     AbelianGroupWithValues_class,
     AbelianGroupWithValuesElement,
 )
 from sage.rings.function_field.ideal import FunctionFieldIdeal
-from sage.rings.integer import Int, Integer
+from sage.rings.integer import Int
 from sage.rings.number_field.number_field_element import NumberFieldElement
 from sage.rings.ring import Ring
 from sage.structure.parent import ElementConstructorInput, Parent
@@ -46,8 +44,8 @@ class FractionalIdealClass(AbelianGroupWithValuesElement):
     def is_principal(self) -> bool: ...
     def reduce(self) -> Self: ...
     def ideal(self) -> NumberFieldIdeal | FunctionFieldIdeal: ...
-    def representative_prime(self, norm_bound: Int = ...) -> value | P: ...
-    def gens(self) -> tuple: ...
+    def representative_prime(self, norm_bound: Int = ...) -> NumberFieldIdeal: ...
+    def gens(self) -> tuple[NumberFieldElement, ...]: ...
 
 class SFractionalIdealClass(FractionalIdealClass):
     def _repr_(self) -> str: ...

@@ -13,7 +13,6 @@ from sage.rings.ring import Ring
 from sage.rings.valuation.mapped_valuation import FiniteExtensionFromLimitValuation
 from sage.rings.valuation.valuation import DiscretePseudoValuation, DiscreteValuation
 from sage.rings.valuation.value_group import DiscreteValueSemigroup
-from sage.schemes.elliptic_curves.sha_tate import valuation
 from sage.structure.factory import UniqueFactory
 from sage.structure.parent import ElementConstructorInput
 
@@ -123,7 +122,7 @@ class pAdicValuation_int(pAdicValuation_base):
     def _repr_(self) -> str: ...
     def _call_(
         self, x: pAdicGenericElement | ElementConstructorInput
-    ) -> valuation | PlusInfinity: ...
+    ) -> Integer | PlusInfinity: ...
 
 class pAdicFromLimitValuation(FiniteExtensionFromLimitValuation, pAdicValuation_base):
     def __init__(

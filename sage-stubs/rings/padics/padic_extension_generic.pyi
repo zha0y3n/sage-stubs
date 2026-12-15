@@ -1,9 +1,8 @@
-from sage.calculus.predefined import L, S
 from sage.categories.map import Map
 from sage.categories.morphism import Morphism
 from sage.categories.pushout import Functor
 from sage.modules.free_module import FreeModule_generic
-from sage.rings.integer import Int, Integer
+from sage.rings.integer import Int
 from sage.rings.number_field.number_field import NumberField_generic
 from sage.rings.number_field.order import Order
 from sage.rings.padics.local_generic import LocalGeneric
@@ -74,7 +73,9 @@ class MapOneStepToFreeModule(pAdicModuleIsomorphism):
     ) -> pAdicGenericElement: ...
 
 class MapFreeModuleToTwoStep(pAdicModuleIsomorphism):
-    def _call_(self, x: pAdicGenericElement | ElementConstructorInput) -> L: ...
+    def _call_(
+        self, x: pAdicGenericElement | ElementConstructorInput
+    ) -> pAdicGenericElement: ...
 
 class MapTwoStepToFreeModule(pAdicModuleIsomorphism):
     def _call_(
@@ -82,4 +83,6 @@ class MapTwoStepToFreeModule(pAdicModuleIsomorphism):
     ) -> pAdicGenericElement: ...
 
 class DefPolyConversion(Morphism):
-    def _call_(self, x: pAdicGenericElement | ElementConstructorInput) -> S: ...
+    def _call_(
+        self, x: pAdicGenericElement | ElementConstructorInput
+    ) -> pAdicGenericElement: ...

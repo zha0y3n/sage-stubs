@@ -51,7 +51,7 @@ class EllipticCurve_finite_field(EllipticCurve_field, ProjectivePlaneCurve_finit
     def isogenies_prime_degree(
         self,
         l: int | Integer | list[int | Integer] | None = ...,
-        maximal_cones: bool = ...,
+        max_l: int = ...,
     ) -> list[EllipticCurveHom]: ...
 
     def frobenius_polynomial(self) -> Polynomial: ...

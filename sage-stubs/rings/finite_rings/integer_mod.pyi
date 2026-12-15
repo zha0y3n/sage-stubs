@@ -168,6 +168,7 @@ class IntegerMod_int64(IntegerMod_abstract):
 
 
 def Mod(
-    x: Element | int | Integer,
+    n: Element | int | Integer,
     m: int | Integer,
+    parent: Parent | None = ...,
 ) -> IntegerMod_abstract: ...

@@ -114,7 +114,7 @@ class IntegerModRing_generic(
     # source takes one ``bound``; the stub keeps the arity of
     # Rings.ParentMethods.random_element, which this method overrides.
     def random_element(
-        self, a: int | Integer = ..., b: int | Integer = ..., /
+        self, bound: int | Integer | None = ...
     ) -> IntegerMod_abstract: ...
     def _lift_residue_field_root(
         self,

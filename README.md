@@ -13,7 +13,7 @@ Forked from [dzackgarza/sage-stubs](https://github.com/dzackgarza/sage-stubs) an
   - Element construction & generics: `RR(1.5) -> RealNumber`, `CC(1, 2) -> ComplexNumber`, `NumberField(...)(1) -> NumberFieldElement`, `PowerSeriesRing(...)(1) -> PowerSeries_poly`, `PolynomialQuotientRing(...)(1) -> PolynomialQuotientRingElement`
   - Arithmetic type preservation: `Self`-preserving operators (`+`, `-`, `*`, `/`, `~`, `**`) across `RingElement`, `ModuleElement`, `MonoidElement`, and `MultiplicativeGroupElement`, plus generic `Element` overloads on `Integer` and `Rational` (e.g., `ZZ(5) * P`, `ZZ(5) * x`)
   - Polynomials & lattices: `Polynomial.small_roots()`, `MPolynomial` methods (`factor`, `monomials`, `variables`, `total_degree`, `lc`, `lm`, `lt`, `reduce`, `resultant`), `PolynomialRing` univariate/multivariate overloads, `matrix(ZZ/QQ, ...).T.LLL()`, `Matrix.kernel()` / `nullity()`
-  - Symbolic & elliptic curves: single/multi-variable `var()` overloads, finite-field elliptic curve points, pairings, `discrete_log`, `quadratic_twist`, `isogeny`
+  - Symbolic & elliptic curves: single/multi-variable `var()` overloads, finite-field elliptic curve points, pairings, `P.log(Q)`, `quadratic_twist`, `isogeny`
 
 ## Installation
 

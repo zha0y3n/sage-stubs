@@ -54,15 +54,7 @@ class EllipticCurvePoint_field(Element):
 class EllipticCurvePoint_finite_field(EllipticCurvePoint_field):
     def log(
         self,
-        Q: EllipticCurvePoint_finite_field,
-        order: int | Integer | None = ...,
-        operation: str = ...,
-    ) -> Integer: ...
-    def discrete_log(
-        self,
-        Q: EllipticCurvePoint_finite_field,
-        order: int | Integer | None = ...,
-        operation: str = ...,
+        base: EllipticCurvePoint_finite_field,
     ) -> Integer: ...
     def order(self, algorithm: str | None = ...) -> Integer: ...
 

@@ -1,4 +1,4 @@
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence as _Sequence
 from copy import copy as copy
 from copy import deepcopy as deepcopy
 from time import sleep as sleep
@@ -61,7 +61,7 @@ from sage.calculus.functional import (
     simplify as simplify,
     taylor as taylor,
 )
-from sage.calculus.var import function as function
+from sage.calculus.var import function as function, var as var
 from sage.categories.map import Map
 from sage.categories.morphism import Morphism
 from sage.coding.linear_code import LinearCode as LinearCode
@@ -263,7 +263,7 @@ from sage.rings.polynomial.polynomial_ring import (
     polygens as polygens,
 )
 from sage.rings.polynomial.polynomial_ring_constructor import (
-    BooleanPolynomialRing_constructor as BooleanPolynomialRing,
+    BooleanPolynomialRing_constructor as _BooleanPolynomialRing,
 )
 from sage.rings.real_arb import RealBallField as RealBallField
 from sage.rings.real_double import RDF as RDF
@@ -304,7 +304,6 @@ from sage.symbolic.constants import (
 from sage.symbolic.relation import solve as solve
 from sage.symbolic.ring import (
     SR as SR,
-    var as var,
 )
 from sage.tensor.modules.finite_rank_free_module import FiniteRankFreeModule
 
@@ -650,15 +649,17 @@ AdditiveAbelianGroup: _Factory_AdditiveAbelianGroup
 # High-frequency arithmetic/modular helper functions (yellow in VS Code)
 # ---------------------------------------------------------------------------
 
+BooleanPolynomialRing = _BooleanPolynomialRing
+
 def mod(x: Element | int | Integer, m: int | Integer) -> IntegerMod_abstract: ...
 def crt(
-    a: int | Integer | Sequence[int | Integer],
-    b: int | Integer | Sequence[int | Integer],
+    a: int | Integer | _Sequence[int | Integer],
+    b: int | Integer | _Sequence[int | Integer],
     m: int | Integer | None = None,
     n: int | Integer | None = None,
 ) -> Integer: ...
 def CRT_list(
-    values: Sequence[int | Integer], moduli: Sequence[int | Integer]
+    values: _Sequence[int | Integer], moduli: _Sequence[int | Integer]
 ) -> Integer: ...
 def xgcd(a: int | Integer, b: int | Integer) -> tuple[Integer, Integer, Integer]: ...
 def inverse_mod(a: int | Integer, m: int | Integer) -> Integer: ...

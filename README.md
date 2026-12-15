@@ -43,8 +43,7 @@ Because this package follows the PEP 561 `<package>-stubs` naming convention, Py
 .
 ├── sage-stubs/         # PEP 561 type stubs for sage.*
 ├── cypari2-stubs/      # PEP 561 type stubs for cypari2.*
-├── typing-tests/       # End-to-end UX & dispatch typing contracts
-├── typing_tests/       # Category, ring, free-module, and GAP kernel tests
+├── typing_tests/       # End-to-end UX, dispatch, category, ring, module, and GAP typing tests
 ├── pyproject.toml      # Packaging, ruff, and mypy configuration
 └── pyrightconfig.json  # Strict pyright / basedpyright configuration
 ```

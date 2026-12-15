@@ -12,7 +12,7 @@ from sage.combinat.rooted_tree import LabelledRootedTree, RootedTree
 from sage.modules.with_basis.indexed_element import IndexedFreeModuleElement
 from sage.modules.with_basis.morphism import ModuleMorphism
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.ring import Ring
 from sage.sets.family import AbstractFamily
 from sage.structure.element import RingElement
@@ -68,7 +68,7 @@ class FreePreLieAlgebra(
     def _repr_(self) -> str: ...
     def gen(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> FreePreLieElement[_Scalar]: ...
     def algebra_generators(self) -> AbstractFamily: ...
     def change_ring(
@@ -104,15 +104,15 @@ class FreePreLieAlgebra(
         self,
         x: FreePreLieElement[_Scalar],
         y: FreePreLieElement[_Scalar],
-        n: int | Integer,
-        N: int | Integer,
+        n: Int,
+        N: Int,
     ) -> FreePreLieElement[_Scalar]: ...
     def group_product(
         self,
         x: FreePreLieElement[_Scalar],
         y: FreePreLieElement[_Scalar],
-        n: int | Integer,
-        N: int | Integer = ...,
+        n: Int,
+        N: Int = ...,
     ) -> FreePreLieElement[_Scalar]: ...
     def _element_constructor_(
         self,

@@ -5,7 +5,7 @@ from sage.categories.morphism import Morphism
 from sage.combinat.root_system.cartan_type import CartanType_abstract
 from sage.combinat.root_system.weyl_group import WeylGroupElement
 from sage.combinat.tableau import Tableau
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import Element
 from sage.structure.element_wrapper import ElementWrapper
 from sage.structure.parent import Parent
@@ -30,11 +30,11 @@ class AffineFactorizationCrystal(
     class Element(ElementWrapper):
         value: Factorization
         def parent(self) -> AffineFactorizationCrystal: ...
-        def e(self, i: int | Integer) -> Self | None: ...
-        def f(self, i: int | Integer) -> Self | None: ...
+        def e(self, i: Int) -> Self | None: ...
+        def f(self, i: Int) -> Self | None: ...
         def bracketing(
             self,
-            i: int | Integer,
+            i: Int,
         ) -> list[list[int]]: ...
         def to_tableau(self) -> Tableau: ...
 
@@ -45,15 +45,15 @@ class AffineFactorizationCrystal(
     def __classcall_private__(
         cls: type[AffineFactorizationCrystal],
         w: FactorizationSource,
-        n: int | Integer,
-        x: int | Integer | None = ...,
-        k: int | Integer | None = ...,
+        n: Int,
+        x: Int | None = ...,
+        k: Int | None = ...,
     ) -> AffineFactorizationCrystal: ...
     def __init__(
         self,
         w: WeylGroupElement,
-        n: int | Integer,
-        x: int | Integer | None = ...,
+        n: Int,
+        x: Int | None = ...,
     ) -> None: ...
     def _repr_(self) -> str: ...
     def _element_constructor_(
@@ -71,7 +71,7 @@ class AffineFactorizationCrystal(
 
 def affine_factorizations(
     w: WeylGroupElement,
-    l: int | Integer,
+    l: Int,
     weight: FactorizationWeight | None = ...,
 ) -> list[list[WeylGroupElement]]: ...
 

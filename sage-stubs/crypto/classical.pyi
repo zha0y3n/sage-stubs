@@ -12,7 +12,7 @@ from sage.monoids.string_monoid import AlphabeticStringMonoid, StringMonoid_clas
 from sage.monoids.string_monoid_element import StringMonoidElement
 from sage.rings.finite_rings.integer_mod import IntegerMod_abstract
 from sage.rings.finite_rings.integer_mod_ring import IntegerModRing_generic
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.parent import ElementConstructorInput
 
 
@@ -45,8 +45,8 @@ class AffineCryptosystem(
     def __init__(self, A: AlphabeticStringMonoid) -> None: ...
     def __call__(
         self,
-        a: int | Integer,
-        b: int | Integer,
+        a: Int,
+        b: Int,
     ) -> AffineCipher: ...
     def _repr_(self) -> str: ...
     def key_space(
@@ -82,21 +82,21 @@ class AffineCryptosystem(
     ) -> AffineCandidates | AffineRanking: ...
     def deciphering(
         self,
-        a: int | Integer,
-        b: int | Integer,
+        a: Int,
+        b: Int,
         C: StringMonoidElement,
     ) -> StringMonoidElement: ...
     def enciphering(
         self,
-        a: int | Integer,
-        b: int | Integer,
+        a: Int,
+        b: Int,
         P: StringMonoidElement,
     ) -> StringMonoidElement: ...
     def encoding(self, S: str) -> StringMonoidElement: ...
     def inverse_key(
         self,
-        a: int | Integer,
-        b: int | Integer,
+        a: Int,
+        b: Int,
     ) -> AffineKey: ...
     def random_key(self) -> tuple[Integer, Integer]: ...
 
@@ -107,7 +107,7 @@ class HillCryptosystem(
     def __init__(
         self,
         S: StringMonoid_class,
-        m: int | Integer,
+        m: Int,
     ) -> None: ...
     def __call__(self, A: HillKeyInput) -> HillCipher: ...
     def _repr_(self) -> str: ...
@@ -215,7 +215,7 @@ class TranspositionCryptosystem(
     def __init__(
         self,
         S: StringMonoid_class,
-        n: int | Integer,
+        n: Int,
     ) -> None: ...
     def __call__(
         self,
@@ -251,7 +251,7 @@ class VigenereCryptosystem(
     def __init__(
         self,
         S: StringMonoid_class,
-        n: int | Integer,
+        n: Int,
     ) -> None: ...
     def __call__(self, K: StringMonoidElement) -> VigenereCipher: ...
     def _repr_(self) -> str: ...

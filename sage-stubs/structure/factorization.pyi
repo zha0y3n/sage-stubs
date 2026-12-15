@@ -2,7 +2,7 @@ from collections.abc import Callable, Iterable, Iterator
 from typing import Self
 
 from cypari2.gen import Gen
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import Element
 from sage.structure.parent import Parent
 from sage.structure.sage_object import SageObject
@@ -10,7 +10,7 @@ from sage.structure.sage_object import SageObject
 class Factorization(SageObject):
     def __init__(
         self,
-        x: Iterable[tuple[object, int | Integer]],
+        x: Iterable[tuple[object, Int]],
         unit: Element | int | None = ...,
         cr: bool = ...,
         sort: bool = ...,
@@ -44,7 +44,7 @@ class Factorization(SageObject):
     def __neg__(self) -> Factorization: ...
     def __rmul__(self, left: Element | int) -> Factorization: ...
     def __mul__(self, other: Factorization | Element | int) -> Factorization: ...
-    def __pow__(self, n: int | Integer) -> Factorization: ...
+    def __pow__(self, n: Int) -> Factorization: ...
     def __invert__(self) -> Factorization: ...
     def __truediv__(self, other: Factorization | Element | int) -> Factorization: ...
     def __call__(self, *args: object, **kwds: object) -> Factorization | Element: ...

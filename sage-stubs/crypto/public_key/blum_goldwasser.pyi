@@ -2,7 +2,7 @@ from collections.abc import Sequence
 
 from sage.crypto.cryptosystem import PublicKeyCryptosystem
 from sage.monoids.string_monoid_element import StringMonoidElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 
 
 type Bit = int | Integer
@@ -35,21 +35,21 @@ class BlumGoldwasser(PublicKeyCryptosystem):
         self,
         P: BlumGoldwasserPlaintext,
         K: BlumGoldwasserPublicKey,
-        seed: int | Integer | None = ...,
+        seed: Int | None = ...,
     ) -> BlumGoldwasserCiphertext: ...
     def private_key(
         self,
-        p: int | Integer,
-        q: int | Integer,
+        p: Int,
+        q: Int,
     ) -> BlumGoldwasserPrivateKey: ...
     def public_key(
         self,
-        p: int | Integer,
-        q: int | Integer,
+        p: Int,
+        q: Int,
     ) -> BlumGoldwasserPublicKey: ...
     def random_key(
         self,
-        lbound: int | Integer,
-        ubound: int | Integer,
-        ntries: int | Integer = ...,
+        lbound: Int,
+        ubound: Int,
+        ntries: Int = ...,
     ) -> tuple[Integer, tuple[Integer, Integer, Integer, Integer]]: ...

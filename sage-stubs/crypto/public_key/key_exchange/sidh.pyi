@@ -2,7 +2,7 @@ from typing import Self
 
 from sage.crypto.public_key.key_exchange.key_exchange_base import KeyExchangeBase
 from sage.rings.finite_rings.element_base import FinitePolyExtElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.schemes.elliptic_curves.ell_finite_field import (
     EllipticCurve_finite_field,
 )
@@ -50,7 +50,7 @@ class SIDH(
     @classmethod
     def parameter_set_from_prime(
         cls,
-        prime: int | Integer,
+        prime: Int,
     ) -> Self: ...
     @classmethod
     def named_parameter_set(cls, name: str) -> Self: ...

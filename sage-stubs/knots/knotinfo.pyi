@@ -6,7 +6,7 @@ from sage.databases.knotinfo_db import KnotInfoColumns
 from sage.groups.braid import Braid
 from sage.knots.link import Link
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.laurent_polynomial import LaurentPolynomial
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.ring import Ring
@@ -274,7 +274,7 @@ class KnotInfoBase(Enum):
 class KnotInfoSeries(UniqueRepresentation, SageObject):
     def __init__(
         self,
-        crossing_number: int | Integer,
+        crossing_number: Int,
         is_knot: bool,
         is_alternating: bool,
         name_unoriented: str | None = ...,
@@ -282,31 +282,31 @@ class KnotInfoSeries(UniqueRepresentation, SageObject):
     def list(
         self,
         oriented: bool = ...,
-        comp: int | Integer | None = ...,
-        det: int | Integer | None = ...,
+        comp: Int | None = ...,
+        det: Int | None = ...,
         homfly: LaurentPolynomial | None = ...,
     ) -> list[KnotInfoBase | KnotInfoSeries]: ...
     def lower_list(
         self,
         oriented: bool = ...,
-        comp: int | Integer | None = ...,
-        det: int | Integer | None = ...,
+        comp: Int | None = ...,
+        det: Int | None = ...,
         homfly: LaurentPolynomial | None = ...,
     ) -> list[KnotInfoBase | KnotInfoSeries]: ...
     def __repr__(self) -> str: ...
     def __getitem__(
         self,
-        item: int | Integer,
+        item: Int,
     ) -> KnotInfoBase | KnotInfoSeries: ...
     def __call__(
         self,
-        item: int | Integer | str,
+        item: Int | str,
     ) -> KnotInfoBase | KnotInfoSeries: ...
     def _name(self) -> str: ...
     def is_recoverable(
         self,
         unique: bool = ...,
-        max_samples: int | Integer | PlusInfinity = ...,
+        max_samples: Int | PlusInfinity = ...,
     ) -> bool: ...
     def inject(self, verbose: bool = ...) -> None: ...
 

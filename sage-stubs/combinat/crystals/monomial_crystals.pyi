@@ -4,7 +4,7 @@ from typing import Literal, Self
 from sage.combinat.root_system.cartan_type import CartanType_abstract
 from sage.matrix.matrix import Matrix
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import Element
 from sage.structure.parent import Parent
 from sage.structure.unique_representation import UniqueRepresentation
@@ -59,7 +59,7 @@ class InfinityCrystalOfNakajimaMonomials(
     @staticmethod
     def _normalize_c(
         c: Matrix[Integer]
-        | Iterable[Iterable[int | Integer]]
+        | Iterable[Iterable[Int]]
         | None,
         n: int,
     ) -> Matrix[Integer]: ...
@@ -68,7 +68,7 @@ class InfinityCrystalOfNakajimaMonomials(
         cls: type[InfinityCrystalOfNakajimaMonomials],
         ct: CartanTypeInput,
         c: Matrix[Integer]
-        | Iterable[Iterable[int | Integer]]
+        | Iterable[Iterable[Int]]
         | None = ...,
     ) -> InfinityCrystalOfNakajimaMonomials: ...
     def __init__(
@@ -111,7 +111,7 @@ class CrystalOfNakajimaMonomials(
         cartan_type: CartanTypeInput | Element,
         La: Element | None = ...,
         c: Matrix[Integer]
-        | Iterable[Iterable[int | Integer]]
+        | Iterable[Iterable[Int]]
         | None = ...,
     ) -> CrystalOfNakajimaMonomials: ...
     def __init__(

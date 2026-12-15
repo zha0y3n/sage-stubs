@@ -6,7 +6,7 @@ from sage.matrix.matrix import Matrix
 from sage.modules.free_module import FreeModule_generic_pid
 from sage.modules.free_module_morphism import FreeModuleMorphism
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 
 
 type FanMorphismInput = (
@@ -56,14 +56,14 @@ class FanMorphism(FreeModuleMorphism[Integer, Integer]):
     @overload
     def codomain_fan(
         self,
-        dim: int | Integer,
+        dim: Int,
         codim: None = ...,
     ) -> FanConeTuple: ...
     @overload
     def codomain_fan(
         self,
         dim: None = ...,
-        codim: int | Integer = ...,
+        codim: Int = ...,
     ) -> FanConeTuple: ...
     @overload
     def domain_fan(
@@ -74,14 +74,14 @@ class FanMorphism(FreeModuleMorphism[Integer, Integer]):
     @overload
     def domain_fan(
         self,
-        dim: int | Integer,
+        dim: Int,
         codim: None = ...,
     ) -> FanConeTuple: ...
     @overload
     def domain_fan(
         self,
         dim: None = ...,
-        codim: int | Integer = ...,
+        codim: Int = ...,
     ) -> FanConeTuple: ...
     def image_cone(
         self,

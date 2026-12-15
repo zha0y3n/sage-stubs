@@ -1,6 +1,6 @@
 from typing import Literal
 
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.rational import Rational
 from sage.rings.real_mpfr import RealNumber
 from sage.structure.sage_object import SageObject
@@ -27,7 +27,7 @@ class DiscreteGaussianDistributionIntegerSampler(SageObject):
         self,
         sigma: RealInput,
         c: RealInput = ...,
-        tau: int | Integer = ...,
+        tau: Int = ...,
         algorithm: DiscreteGaussianAlgorithm | None = ...,
         precision: DiscreteGaussianPrecision = ...,
     ) -> None: ...

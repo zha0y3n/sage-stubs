@@ -3,7 +3,7 @@ from typing import Self
 
 from sage.combinat.tableau import SemistandardTableau
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import RingElement
 from sage.structure.list_clone import ClonableArray
 from sage.structure.parent import Parent
@@ -42,7 +42,7 @@ class GelfandTsetlinPattern(
     ) -> RingElement: ...
     def bender_knuth_involution(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> GelfandTsetlinPattern: ...
 
 class GelfandTsetlinPatterns(
@@ -55,15 +55,15 @@ class GelfandTsetlinPatterns(
     @staticmethod
     def __classcall_private__(
         cls: type[GelfandTsetlinPatterns],
-        n: int | Integer | None = ...,
-        k: int | Integer | None = ...,
+        n: Int | None = ...,
+        k: Int | None = ...,
         strict: bool = ...,
-        top_row: Sequence[int | Integer] | None = ...,
+        top_row: Sequence[Int] | None = ...,
     ) -> GelfandTsetlinPatterns | GelfandTsetlinPatternsTopRow: ...
     def __init__(
         self,
-        n: int | Integer | None,
-        k: int | Integer | None,
+        n: Int | None,
+        k: Int | None,
         strict: bool,
     ) -> None: ...
     def _repr_(self) -> str: ...
@@ -79,7 +79,7 @@ class GelfandTsetlinPatterns(
 class GelfandTsetlinPatternsTopRow(GelfandTsetlinPatterns):
     def __init__(
         self,
-        top_row: Sequence[int | Integer],
+        top_row: Sequence[Int],
         strict: bool,
     ) -> None: ...
     def _repr_(self) -> str: ...

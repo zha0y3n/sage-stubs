@@ -18,7 +18,7 @@ from sage.modules.free_module import (
 )
 from sage.modules.free_module_element import FreeModuleElement
 from sage.modules.quotient_module import FreeModule_ambient_field_quotient
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.integer_ring import IntegerRing_class
 from sage.rings.rational import Rational
 from sage.rings.rational_field import RationalField
@@ -51,7 +51,7 @@ type ToricLatticeKey = tuple[int, str, str, str, str]
 class ToricLatticeFactory(UniqueFactory):
     def __call__(
         self,
-        rank: int | Integer,
+        rank: Int,
         name: str | None = ...,
         dual_name: str | None = ...,
         latex_name: str | None = ...,
@@ -59,7 +59,7 @@ class ToricLatticeFactory(UniqueFactory):
     ) -> ToricLattice_ambient: ...
     def create_key(
         self,
-        rank: int | Integer,
+        rank: Int,
         name: str | None = ...,
         dual_name: str | None = ...,
         latex_name: str | None = ...,
@@ -87,9 +87,9 @@ class ToricLattice_generic(FreeModule_generic_pid[Integer]):
     @overload
     def __call__(
         self,
-        x: int | Integer,
-        y: int | Integer,
-        *coordinates: int | Integer,
+        x: Int,
+        y: Int,
+        *coordinates: Int,
         **kwds: object,
     ) -> ToricLatticeElement: ...
     def _coerce_map_from_(
@@ -169,7 +169,7 @@ class ToricLattice_generic(FreeModule_generic_pid[Integer]):
     def zero_submodule(self) -> ToricLattice_sublattice: ...
     def ambient_module(self) -> ToricLattice_ambient: ...
     def dual(self) -> ToricLattice_generic | ToricLattice_quotient: ...
-    def gen(self, i: int | Integer = ...) -> ToricLatticeElement: ...
+    def gen(self, i: Int = ...) -> ToricLatticeElement: ...
     def gens(self) -> tuple[ToricLatticeElement, ...]: ...
     def basis(self) -> Sequence[ToricLatticeElement]: ...
 
@@ -182,7 +182,7 @@ class ToricLattice_ambient(
 
     def __init__(
         self,
-        rank: int | Integer,
+        rank: Int,
         name: str,
         dual_name: str,
         latex_name: str,
@@ -221,7 +221,7 @@ class ToricLattice_sublattice_with_basis(
     def dual(self) -> ToricLattice_quotient: ...
     def saturation(self) -> ToricLattice_sublattice: ...
     def plot(self, **options: object) -> ToricPlot: ...
-    def gen(self, i: int | Integer = ...) -> ToricLatticeElement: ...
+    def gen(self, i: Int = ...) -> ToricLatticeElement: ...
     def gens(self) -> tuple[ToricLatticeElement, ...]: ...
     def basis(self) -> Sequence[ToricLatticeElement]: ...
 
@@ -264,7 +264,7 @@ class ToricLattice_quotient(FGP_Module_class[Integer]):
     def gens(self) -> tuple[ToricLattice_quotient_element, ...]: ...
     def gen(
         self,
-        i: int | Integer = ...,
+        i: Int = ...,
     ) -> ToricLattice_quotient_element: ...
     def _element_constructor_(
         self,

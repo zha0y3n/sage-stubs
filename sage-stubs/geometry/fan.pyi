@@ -15,7 +15,7 @@ from sage.matrix.matrix0 import Matrix
 from sage.modules.free_module import FreeModule_generic_pid
 from sage.modules.free_module_element import FreeModuleElement
 from sage.rings.ideal import Ideal_generic
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.ring import Ring
 from sage.schemes.toric.variety import ToricVariety_field
 from sage.structure.element import RingElement
@@ -139,7 +139,7 @@ class RationalPolyhedralFan(
 ):
     def __init__(
         self,
-        cones: Iterable[Sequence[int | Integer]],
+        cones: Iterable[Sequence[Int]],
         rays: Iterable[_Ray],
         lattice: _Lattice,
         is_complete: bool | None = ...,
@@ -159,14 +159,14 @@ class RationalPolyhedralFan(
     @overload
     def __call__(
         self,
-        dim: int | Integer,
+        dim: Int,
         codim: None = ...,
     ) -> FanConeTuple[_Ray, _Lattice]: ...
     @overload
     def __call__(
         self,
         dim: None = ...,
-        codim: int | Integer = ...,
+        codim: Int = ...,
     ) -> FanConeTuple[_Ray, _Lattice]: ...
     @overload
     def __call__(
@@ -195,7 +195,7 @@ class RationalPolyhedralFan(
     @overload
     def _ray_to_cones(self, i: None = ...) -> tuple[tuple[int, ...], ...]: ...
     @overload
-    def _ray_to_cones(self, i: int | Integer) -> tuple[int, ...]: ...
+    def _ray_to_cones(self, i: Int) -> tuple[int, ...]: ...
     def _subdivide_stellar(
         self,
         new_rays: Iterable[_Ray] | PointCollection,
@@ -211,14 +211,14 @@ class RationalPolyhedralFan(
     @overload
     def cones(
         self,
-        dim: int | Integer,
+        dim: Int,
         codim: None = ...,
     ) -> FanConeTuple[_Ray, _Lattice]: ...
     @overload
     def cones(
         self,
         dim: None = ...,
-        codim: int | Integer = ...,
+        codim: Int = ...,
     ) -> FanConeTuple[_Ray, _Lattice]: ...
     @overload
     def cones(
@@ -235,7 +235,7 @@ class RationalPolyhedralFan(
     def is_polytopal(self) -> bool: ...
     def generating_cone(
         self,
-        n: int | Integer,
+        n: Int,
     ) -> Cone_of_fan[_Ray, _Lattice]: ...
     def generating_cones(self) -> FanConeTuple[_Ray, _Lattice]: ...
     def n_generating_cones(self) -> int: ...
@@ -252,7 +252,7 @@ class RationalPolyhedralFan(
     def is_simplicial(self) -> bool: ...
     def is_smooth(
         self,
-        codim: int | Integer | None = ...,
+        codim: Int | None = ...,
     ) -> bool: ...
     def make_simplicial(
         self,

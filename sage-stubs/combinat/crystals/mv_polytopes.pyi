@@ -8,7 +8,7 @@ from sage.combinat.crystals.pbw_datum import CartanIndex
 from sage.combinat.root_system.cartan_type import CartanType_abstract
 from sage.geometry.polyhedron.base import Polyhedron_base
 from sage.plot.graphics import Graphics
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import Element
 from sage.structure.parent import Parent
 
@@ -39,7 +39,7 @@ class MVPolytopes(PBWCrystal):
     def _repr_(self) -> str: ...
     def _element_constructor_(
         self,
-        lusztig_datum: Iterable[int | Integer],
+        lusztig_datum: Iterable[Int],
         long_word: Iterable[CartanIndex] | None = ...,
     ) -> MVPolytope: ...
     def highest_weight_vector(self) -> MVPolytope: ...

@@ -5,7 +5,7 @@ from sage.rings.finite_rings.finite_field_prime_modn import (
     FiniteField_prime_modn,
 )
 from sage.rings.finite_rings.integer_mod import IntegerMod_abstract
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 
 
 class FiniteFieldDiffieHellman(
@@ -17,19 +17,19 @@ class FiniteFieldDiffieHellman(
 ):
     def __init__(
         self,
-        p: int | Integer,
-        generator: int | Integer | IntegerMod_abstract,
+        p: Int,
+        generator: Int | IntegerMod_abstract,
         proof: bool | None = ...,
     ) -> None: ...
     def secret_key(self) -> IntegerMod_abstract: ...
     def public_key(
         self,
-        secret_key: int | Integer | IntegerMod_abstract,
+        secret_key: Int | IntegerMod_abstract,
     ) -> IntegerMod_abstract: ...
     def compute_shared_secret(
         self,
-        secret_key: int | Integer | IntegerMod_abstract,
-        public_key: int | Integer | IntegerMod_abstract,
+        secret_key: Int | IntegerMod_abstract,
+        public_key: Int | IntegerMod_abstract,
     ) -> IntegerMod_abstract: ...
     def parameters(
         self,

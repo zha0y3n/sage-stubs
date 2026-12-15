@@ -5,7 +5,7 @@ from sage.matrix.matrix_integer_dense import Matrix_integer_dense
 from sage.modules.free_module_integer import (
     FreeModule_submodule_with_basis_integer,
 )
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.polynomial_element import Polynomial
 
 
@@ -20,10 +20,10 @@ type CryptographicLatticeType = Literal[
 @overload
 def gen_lattice(
     type: CryptographicLatticeType = ...,
-    n: int | Integer = ...,
-    m: int | Integer = ...,
-    q: int | Integer = ...,
-    seed: int | Integer | None = ...,
+    n: Int = ...,
+    m: Int = ...,
+    q: Int = ...,
+    seed: Int | None = ...,
     quotient: Polynomial | None = ...,
     dual: bool = ...,
     ntl: Literal[False] = ...,
@@ -34,10 +34,10 @@ def gen_lattice(
 @overload
 def gen_lattice(
     type: CryptographicLatticeType = ...,
-    n: int | Integer = ...,
-    m: int | Integer = ...,
-    q: int | Integer = ...,
-    seed: int | Integer | None = ...,
+    n: Int = ...,
+    m: Int = ...,
+    q: Int = ...,
+    seed: Int | None = ...,
     quotient: Polynomial | None = ...,
     dual: bool = ...,
     ntl: Literal[True] = ...,
@@ -48,10 +48,10 @@ def gen_lattice(
 @overload
 def gen_lattice(
     type: CryptographicLatticeType = ...,
-    n: int | Integer = ...,
-    m: int | Integer = ...,
-    q: int | Integer = ...,
-    seed: int | Integer | None = ...,
+    n: Int = ...,
+    m: Int = ...,
+    q: Int = ...,
+    seed: Int | None = ...,
     quotient: Polynomial | None = ...,
     dual: bool = ...,
     ntl: Literal[False] = ...,
@@ -62,10 +62,10 @@ def gen_lattice(
 @overload
 def gen_lattice(
     type: CryptographicLatticeType = ...,
-    n: int | Integer = ...,
-    m: int | Integer = ...,
-    q: int | Integer = ...,
-    seed: int | Integer | None = ...,
+    n: Int = ...,
+    m: Int = ...,
+    q: Int = ...,
+    seed: Int | None = ...,
     quotient: Polynomial | None = ...,
     dual: bool = ...,
     ntl: bool = ...,

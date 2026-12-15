@@ -11,7 +11,7 @@ from sage.monoids.indexed_free_monoid import (
     IndexedMonoidInput,
     MonomialFactor,
 )
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.laurent_polynomial import LaurentPolynomial
 from sage.sets.family import AbstractFamily
 
@@ -43,13 +43,13 @@ class FreeKnotInfoMonoid(IndexedFreeAbelianMonoid[str]):
     @staticmethod
     def __classcall_private__(
         cls: type[FreeKnotInfoMonoid],
-        max_crossing_number: int | Integer = ...,
+        max_crossing_number: Int = ...,
         prefix: str | None = ...,
         **kwds: object,
     ) -> FreeKnotInfoMonoid: ...
     def __init__(
         self,
-        max_crossing_number: int | Integer,
+        max_crossing_number: Int,
         category: Category | None = ...,
         prefix: str | None = ...,
         **kwds: object,
@@ -61,7 +61,7 @@ class FreeKnotInfoMonoid(IndexedFreeAbelianMonoid[str]):
     ) -> str: ...
     def _set_index_dictionary(
         self,
-        max_crossing_number: int | Integer = ...,
+        max_crossing_number: Int = ...,
     ) -> None: ...
     def _repr_(self) -> str: ...
     def _element_constructor_(
@@ -78,7 +78,7 @@ class FreeKnotInfoMonoid(IndexedFreeAbelianMonoid[str]):
     ) -> FreeKnotInfoMonoidElement | None: ...
     def _search_composition(
         self,
-        max_cr: int | Integer,
+        max_cr: Int,
         knot: Knot,
         hpoly: LaurentPolynomial,
     ) -> tuple[FreeKnotInfoMonoidElement, ...]: ...
@@ -102,6 +102,6 @@ class FreeKnotInfoMonoid(IndexedFreeAbelianMonoid[str]):
 
     def inject_variables(
         self,
-        select: KnotInfoBase | KnotInfoSeries | int | Integer | None = ...,
+        select: KnotInfoBase | KnotInfoSeries | Int | None = ...,
         verbose: bool = ...,
     ) -> None: ...

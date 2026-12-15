@@ -5,7 +5,7 @@ from sage.combinat.free_module import CombinatorialFreeModule
 from sage.combinat.root_system.cartan_type import CartanType_abstract
 from sage.graphs.digraph import DiGraph
 from sage.plot.graphics import Graphics
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import Element
 from sage.structure.parent import Parent
 from sage.structure.unique_representation import UniqueRepresentation
@@ -54,7 +54,7 @@ class KleberTree(
     def __classcall_private__(
         cls: type[KleberTree],
         cartan_type: CartanTypeInput,
-        B: Iterable[Sequence[int | Integer]],
+        B: Iterable[Sequence[Int]],
         classical: CartanTypeInput | None = ...,
     ) -> KleberTree: ...
     def __init__(
@@ -89,7 +89,7 @@ class VirtualKleberTree(KleberTree):
     def __classcall_private__(
         cls: type[VirtualKleberTree],
         cartan_type: CartanTypeInput,
-        B: Iterable[Sequence[int | Integer]],
+        B: Iterable[Sequence[Int]],
     ) -> VirtualKleberTree | KleberTreeTypeA2Even: ...
     def __init__(
         self,
@@ -113,7 +113,7 @@ class KleberTreeTypeA2Even(VirtualKleberTree):
     def __classcall_private__(
         cls: type[KleberTreeTypeA2Even],
         cartan_type: CartanTypeInput,
-        B: Iterable[Sequence[int | Integer]],
+        B: Iterable[Sequence[Int]],
     ) -> KleberTreeTypeA2Even: ...
     def __init__(
         self,

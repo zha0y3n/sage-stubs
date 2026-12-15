@@ -4,7 +4,7 @@ from typing import Self
 from sage.categories.category import Category
 from sage.categories.homset import Homset
 from sage.categories.map import Map
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import Element
 from sage.structure.parent import Parent
 from sage.structure.sage_object import SageObject
@@ -15,7 +15,7 @@ type _CategoryAttribute = Callable[..., object] | SageObject
 def check_default_category(
     default_category: Category, category: Category | None
 ) -> Category: ...
-def normalize_names(ngens: int | Integer, names: NameSpec) -> tuple[str, ...]: ...
+def normalize_names(ngens: Int, names: NameSpec) -> tuple[str, ...]: ...
 def certify_names(names: NameSpec) -> bool: ...
 
 class CategoryObject(SageObject):

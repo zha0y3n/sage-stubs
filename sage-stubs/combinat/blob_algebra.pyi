@@ -7,7 +7,7 @@ from sage.combinat.diagram_algebras import (
 )
 from sage.combinat.free_module import CombinatorialFreeModule
 from sage.modules.with_basis.indexed_element import IndexedFreeModuleElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.ring import Ring
 from sage.structure.element import Element, RingElement
 from sage.structure.parent import Parent
@@ -53,7 +53,7 @@ class BlobDiagrams(
     Element: type[BlobDiagram]
     element_class: type[BlobDiagram]
 
-    def __init__(self, n: int | Integer) -> None: ...
+    def __init__(self, n: Int) -> None: ...
     def _repr_(self) -> str: ...
     def cardinality(self) -> Integer: ...
     def order(self) -> Integer: ...
@@ -76,7 +76,7 @@ class BlobAlgebra(
     @staticmethod
     def __classcall_private__(
         cls: type[BlobAlgebra[_Scalar]],
-        k: int | Integer,
+        k: Int,
         q1: _Scalar,
         q2: _Scalar,
         q3: _Scalar,
@@ -85,7 +85,7 @@ class BlobAlgebra(
     ) -> BlobAlgebra[_Scalar]: ...
     def __init__(
         self,
-        k: int | Integer,
+        k: Int,
         q1: _Scalar,
         q2: _Scalar,
         q3: _Scalar,

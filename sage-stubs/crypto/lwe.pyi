@@ -5,7 +5,7 @@ from sage.modules.free_module import FreeModule_ambient
 from sage.modules.free_module_element import FreeModuleElement
 from sage.rings.finite_rings.integer_mod import IntegerMod_abstract
 from sage.rings.finite_rings.integer_mod_ring import IntegerModRing_generic
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.polynomial.polynomial_quotient_ring import (
     PolynomialQuotientRing_generic,
@@ -59,8 +59,8 @@ class UniformSampler(SageObject):
 
     def __init__(
         self,
-        lower_bound: int | Integer,
-        upper_bound: int | Integer,
+        lower_bound: Int,
+        upper_bound: Int,
     ) -> None: ...
     def __call__(self) -> int: ...
     def _repr_(self) -> str: ...
@@ -76,9 +76,9 @@ class UniformPolynomialSampler(SageObject):
     def __init__(
         self,
         P: PolynomialRing_generic,
-        n: int | Integer,
-        lower_bound: int | Integer,
-        upper_bound: int | Integer,
+        n: Int,
+        lower_bound: Int,
+        upper_bound: Int,
     ) -> None: ...
     def __call__(self) -> Polynomial: ...
     def _repr_(self) -> str: ...
@@ -94,11 +94,11 @@ class LWE(SageObject):
 
     def __init__(
         self,
-        n: int | Integer,
-        q: int | Integer,
+        n: Int,
+        q: Int,
         D: IntegerNoiseSampler,
         secret_dist: SecretDistribution = ...,
-        m: int | Integer | None = ...,
+        m: Int | None = ...,
     ) -> None: ...
     def _repr_(self) -> str: ...
     def __call__(self) -> LWESample: ...
@@ -107,27 +107,27 @@ class LWE(SageObject):
 class Regev(LWE):
     def __init__(
         self,
-        n: int | Integer,
+        n: Int,
         secret_dist: SecretDistribution = ...,
-        m: int | Integer | None = ...,
+        m: Int | None = ...,
     ) -> None: ...
 
 
 class LindnerPeikert(LWE):
     def __init__(
         self,
-        n: int | Integer,
+        n: Int,
         delta: float = ...,
-        m: int | Integer | None = ...,
+        m: Int | None = ...,
     ) -> None: ...
 
 
 class UniformNoiseLWE(LWE):
     def __init__(
         self,
-        n: int | Integer,
+        n: Int,
         instance: Literal["key", "encrypt"] = ...,
-        m: int | Integer | None = ...,
+        m: Int | None = ...,
     ) -> None: ...
 
 
@@ -144,12 +144,12 @@ class RingLWE(SageObject):
 
     def __init__(
         self,
-        N: int | Integer,
-        q: int | Integer,
+        N: Int,
+        q: Int,
         D: PolynomialNoiseSampler,
         poly: Polynomial | None = ...,
         secret_dist: Literal["uniform", "noise"] = ...,
-        m: int | Integer | None = ...,
+        m: Int | None = ...,
     ) -> None: ...
     def _repr_(self) -> str: ...
     def __call__(self) -> RingLWESample: ...
@@ -158,9 +158,9 @@ class RingLWE(SageObject):
 class RingLindnerPeikert(RingLWE):
     def __init__(
         self,
-        N: int | Integer,
+        N: Int,
         delta: float = ...,
-        m: int | Integer | None = ...,
+        m: Int | None = ...,
     ) -> None: ...
 
 
@@ -180,64 +180,64 @@ type LWEOracleInput = str | LWEOracleClass | LWEOracle
 
 @overload
 def samples(
-    m: int | Integer,
-    n: int | Integer,
+    m: Int,
+    n: Int,
     lwe: LWE | type[LWE],
-    seed: int | Integer | None = ...,
+    seed: Int | None = ...,
     balanced: Literal[False] = ...,
     **kwds: object,
 ) -> list[LWESample]: ...
 @overload
 def samples(
-    m: int | Integer,
-    n: int | Integer,
+    m: Int,
+    n: Int,
     lwe: RingLWE | type[RingLWE],
-    seed: int | Integer | None = ...,
+    seed: Int | None = ...,
     balanced: Literal[False] = ...,
     **kwds: object,
 ) -> list[RingLWESample]: ...
 @overload
 def samples(
-    m: int | Integer,
-    n: int | Integer,
+    m: Int,
+    n: Int,
     lwe: RingLWEConverter,
-    seed: int | Integer | None = ...,
+    seed: Int | None = ...,
     balanced: Literal[False] = ...,
     **kwds: object,
 ) -> list[LWESample]: ...
 @overload
 def samples(
-    m: int | Integer,
-    n: int | Integer,
+    m: Int,
+    n: Int,
     lwe: LWE | type[LWE],
-    seed: int | Integer | None,
+    seed: Int | None,
     balanced: Literal[True],
     **kwds: object,
 ) -> list[BalancedLWESample]: ...
 @overload
 def samples(
-    m: int | Integer,
-    n: int | Integer,
+    m: Int,
+    n: Int,
     lwe: RingLWE | type[RingLWE],
-    seed: int | Integer | None,
+    seed: Int | None,
     balanced: Literal[True],
     **kwds: object,
 ) -> list[BalancedRingLWESample]: ...
 @overload
 def samples(
-    m: int | Integer,
-    n: int | Integer,
+    m: Int,
+    n: Int,
     lwe: RingLWEConverter,
-    seed: int | Integer | None,
+    seed: Int | None,
     balanced: Literal[True],
     **kwds: object,
 ) -> list[BalancedLWESample]: ...
 @overload
 def samples(
-    m: int | Integer,
-    n: int | Integer,
+    m: Int,
+    n: Int,
     lwe: LWEOracleInput,
-    seed: int | Integer | None = ...,
+    seed: Int | None = ...,
     balanced: bool = ...,
     **kwds: object,
 ) -> list[ModularLWESample | BalancedSample]: ...
@@ -246,10 +246,10 @@ def samples(
 @overload
 def balance_sample(
     s: LWESample,
-    q: int | Integer | None = ...,
+    q: Int | None = ...,
 ) -> BalancedLWESample: ...
 @overload
 def balance_sample(
     s: RingLWESample,
-    q: int | Integer | None = ...,
+    q: Int | None = ...,
 ) -> BalancedRingLWESample: ...

@@ -6,7 +6,7 @@ from sage.combinat.crystals.direct_sum import (
 )
 from sage.combinat.root_system.cartan_type import CartanType_abstract
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import Element
 from sage.structure.parent import Parent
 from sage.structure.unique_representation import UniqueRepresentation
@@ -34,7 +34,7 @@ class AffinizationOfCrystal(
             self,
             parent: AffinizationOfCrystal[_CrystalElement],
             b: _CrystalElement,
-            m: int | Integer,
+            m: Int,
         ) -> None: ...
         def parent(self) -> AffinizationOfCrystal[_CrystalElement]: ...
         def _repr_(self) -> str: ...
@@ -59,7 +59,7 @@ class AffinizationOfCrystal(
     def _element_constructor_(
         self,
         b: _CrystalElement,
-        m: int | Integer = ...,
+        m: Int = ...,
     ) -> Element[_CrystalElement]: ...
     def __contains__(self, x: object) -> bool: ...
     def cardinality(self) -> PlusInfinity: ...

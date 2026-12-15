@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Generic, TypeVar
 
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.sets.set import Set_generic
 from sage.structure.element import Element
 from sage.structure.parent import Parent
@@ -24,8 +24,8 @@ class Cryptosystem(
         plaintext_space: Parent[_Plaintext],
         ciphertext_space: Parent[_Ciphertext],
         key_space: KeySpace,
-        block_length: int | Integer = ...,
-        period: int | Integer | None = ...,
+        block_length: Int = ...,
+        period: Int | None = ...,
     ) -> None: ...
     def __eq__(self, right: object) -> bool: ...
     def plaintext_space(self) -> Parent[_Plaintext]: ...

@@ -7,7 +7,7 @@ from sage.homology.chain_homotopy import ChainContraction
 from sage.homology.chains import Chains, Cochains
 from sage.matrix.matrix import Matrix
 from sage.modules.with_basis.indexed_element import IndexedFreeModuleElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.sets.family import AbstractFamily
 from sage.structure.element import FieldElement
 from sage.structure.parent import Parent
@@ -50,7 +50,7 @@ class HomologyVectorSpaceWithBasis(
     def base_ring(self) -> Parent[_FieldScalar]: ...
     def basis(
         self,
-        d: int | Integer | None = ...,
+        d: Int | None = ...,
     ) -> AbstractFamily: ...
     def degree_on_basis(
         self,
@@ -127,7 +127,7 @@ class CohomologyRing_mod2(
         def parent(self) -> CohomologyRing_mod2[_FieldScalar]: ...
         def Sq(
             self,
-            i: int | Integer,
+            i: Int,
         ) -> CohomologyRing_mod2.Element: ...
         def _acted_upon_(
             self,
@@ -144,16 +144,16 @@ class CohomologyRing_mod2(
     ) -> None: ...
     def steenrod_module_map(
         self,
-        deg_domain: int | Integer,
-        deg_codomain: int | Integer,
+        deg_domain: Int,
+        deg_codomain: Int,
         side: Literal["left", "right"] = ...,
     ) -> Matrix[_FieldScalar]: ...
 
 
 def sum_indices(
-    k: int | Integer,
-    i_k_plus_one: int | Integer,
-    S_k_plus_one: int | Integer,
+    k: Int,
+    i_k_plus_one: Int,
+    S_k_plus_one: Int,
 ) -> list[list[int]]: ...
 
 

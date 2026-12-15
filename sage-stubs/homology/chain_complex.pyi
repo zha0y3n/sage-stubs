@@ -5,7 +5,7 @@ from sage.categories.category import Category
 from sage.matrix.matrix import Matrix
 from sage.modules.free_module import FreeModule_generic
 from sage.modules.free_module_element import FreeModuleElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import ModuleElement, RingElement
 from sage.structure.parent import ElementConstructorInput, Parent
 
@@ -54,7 +54,7 @@ type HomologyGenerator[
 
 def _latex_module(
     R: Parent[_Scalar],
-    m: int | Integer,
+    m: Int,
 ) -> str: ...
 
 
@@ -62,8 +62,8 @@ def ChainComplex(
     data: ChainComplexData[_Degree, _Scalar] = ...,
     base_ring: Parent[_Scalar] | None = ...,
     grading_group: Parent[_Degree] | None = ...,
-    degree_of_differential: _Degree | int | Integer = ...,
-    degree: _Degree | int | Integer = ...,
+    degree_of_differential: _Degree | Int = ...,
+    degree: _Degree | Int = ...,
     check: bool = ...,
 ) -> ChainComplex_class[_Degree, _Scalar]: ...
 
@@ -239,8 +239,8 @@ class ChainComplex_class(
 
     def torsion_list(
         self,
-        max_prime: int | Integer,
-        min_prime: int | Integer = ...,
+        max_prime: Int,
+        min_prime: Int = ...,
     ) -> list[tuple[Integer, list[_Degree]]]: ...
     def _Hom_(
         self,
@@ -250,7 +250,7 @@ class ChainComplex_class(
     def _flip_(self) -> ChainComplex_class[_Degree, _Scalar]: ...
     def shift(
         self,
-        n: int | Integer = ...,
+        n: Int = ...,
     ) -> ChainComplex_class[_Degree, _Scalar]: ...
     def _repr_(self) -> str: ...
     def _latex_(self) -> str: ...

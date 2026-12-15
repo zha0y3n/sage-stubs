@@ -3,7 +3,7 @@ from numbers import Real
 from typing import NamedTuple, TypeVar
 
 from sage.combinat.finite_state_machine import Automaton, Transducer
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import Element, RingElement
 from sage.structure.parent import Parent
 from sage.symbolic.expression import Expression
@@ -121,12 +121,12 @@ class TransducerGenerators:
         recursions: Iterable[
             Expression
             | RecursionRule
-            | tuple[RingElement | int | Integer, Sequence[RecursiveOutput]]
+            | tuple[RingElement | Int, Sequence[RecursiveOutput]]
         ],
-        base: RingElement | int | Integer,
+        base: RingElement | Int,
         function: Callable[..., Expression] | None = ...,
         var: Expression | None = ...,
-        input_alphabet: Iterable[RingElement | int | Integer] | None = ...,
+        input_alphabet: Iterable[RingElement | Int] | None = ...,
         word_function: Callable[..., Expression] | None = ...,
         is_zero: Callable[[Sequence[RecursiveOutput]], bool] | None = ...,
         output_rings: Sequence[Parent] = ...,

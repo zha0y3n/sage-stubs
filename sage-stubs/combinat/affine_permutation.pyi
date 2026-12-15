@@ -11,7 +11,7 @@ from sage.combinat.root_system.weyl_group import (
 )
 from sage.groups.perm_gps.permgroup import PermutationGroup_generic
 from sage.matrix.matrix import Matrix
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.sets.family import AbstractFamily
 from sage.structure.list_clone import ClonableArray
 from sage.structure.parent import Parent
@@ -43,7 +43,7 @@ class AffinePermutation(ClonableArray[Integer]):
     def __init__(
         self,
         parent: AffinePermutationGroupGeneric,
-        lst: Iterable[int | Integer],
+        lst: Iterable[Int],
         check: bool = ...,
     ) -> None: ...
     def parent(self) -> AffinePermutationGroupGeneric: ...
@@ -56,29 +56,29 @@ class AffinePermutation(ClonableArray[Integer]):
     def check(self) -> None: ...
     def value(
         self,
-        i: int | Integer,
+        i: Int,
         base_window: bool = ...,
     ) -> Integer: ...
-    def position(self, i: int | Integer) -> Integer | Literal[False]: ...
+    def position(self, i: Int) -> Integer | Literal[False]: ...
     def apply_simple_reflection(
         self,
-        i: int | Integer,
+        i: Int,
         side: ReflectionSide = ...,
     ) -> Self: ...
     def apply_simple_reflection_right(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> Self: ...
     def apply_simple_reflection_left(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> Self: ...
-    def __call__(self, i: int | Integer) -> Integer: ...
-    def has_right_descent(self, i: int | Integer) -> bool: ...
-    def has_left_descent(self, i: int | Integer) -> bool: ...
+    def __call__(self, i: Int) -> Integer: ...
+    def has_right_descent(self, i: Int) -> bool: ...
+    def has_left_descent(self, i: Int) -> bool: ...
     def has_descent(
         self,
-        i: int | Integer,
+        i: Int,
         side: ReflectionSide = ...,
     ) -> bool: ...
     def descents(
@@ -88,7 +88,7 @@ class AffinePermutation(ClonableArray[Integer]):
     def length(self) -> int: ...
     def is_i_grassmannian(
         self,
-        i: int | Integer = ...,
+        i: Int = ...,
         side: ReflectionSide = ...,
     ) -> bool: ...
     def index_set(self) -> tuple[int, ...]: ...
@@ -102,7 +102,7 @@ class AffinePermutation(ClonableArray[Integer]):
     def to_weyl_group_element(self) -> WeylGroupElement: ...
     def grassmannian_quotient(
         self,
-        i: int | Integer = ...,
+        i: Int = ...,
         side: ReflectionSide = ...,
     ) -> tuple[Self, Self]: ...
 
@@ -110,11 +110,11 @@ class AffinePermutationTypeA(AffinePermutation):
     def parent(self) -> AffinePermutationGroupTypeA: ...
     def apply_simple_reflection_right(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> AffinePermutationTypeA: ...
     def apply_simple_reflection_left(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> AffinePermutationTypeA: ...
     def to_type_a(self) -> AffinePermutationTypeA: ...
     def flip_automorphism(self) -> AffinePermutationTypeA: ...
@@ -154,22 +154,22 @@ class AffinePermutationTypeA(AffinePermutation):
     ) -> AffinePermutationTypeA: ...
     def tableau_of_word(
         self,
-        w: Iterable[int | Integer],
+        w: Iterable[Int],
         typ: CyclicType = ...,
         side: ReflectionSide = ...,
-        alpha: Iterable[int | Integer] | None = ...,
+        alpha: Iterable[Int] | None = ...,
     ) -> list[list[int]]: ...
 
 class AffinePermutationTypeC(AffinePermutation):
     def parent(self) -> AffinePermutationGroupTypeC: ...
-    def value(self, i: int | Integer) -> Integer: ...
+    def value(self, i: Int) -> Integer: ...
     def apply_simple_reflection_right(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> AffinePermutationTypeC: ...
     def apply_simple_reflection_left(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> AffinePermutationTypeC: ...
     def to_type_a(self) -> AffinePermutationTypeA: ...
 
@@ -177,33 +177,33 @@ class AffinePermutationTypeB(AffinePermutationTypeC):
     def parent(self) -> AffinePermutationGroupTypeB: ...
     def apply_simple_reflection_right(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> AffinePermutationTypeB: ...
     def apply_simple_reflection_left(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> AffinePermutationTypeB: ...
 
 class AffinePermutationTypeD(AffinePermutationTypeC):
     def parent(self) -> AffinePermutationGroupTypeD: ...
     def apply_simple_reflection_right(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> AffinePermutationTypeD: ...
     def apply_simple_reflection_left(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> AffinePermutationTypeD: ...
 
 class AffinePermutationTypeG(AffinePermutation):
     def parent(self) -> AffinePermutationGroupTypeG: ...
     def apply_simple_reflection_right(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> AffinePermutationTypeG: ...
     def apply_simple_reflection_left(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> AffinePermutationTypeG: ...
     def to_type_a(self) -> AffinePermutationTypeA: ...
 
@@ -229,7 +229,7 @@ class AffinePermutationGroupGeneric(
     def _repr_(self) -> str: ...
     def _element_constructor_(
         self,
-        window: Iterable[int | Integer],
+        window: Iterable[Int],
     ) -> AffinePermutation: ...
     def weyl_group(self) -> WeylGroupType: ...
     def classical(
@@ -244,15 +244,15 @@ class AffinePermutationGroupGeneric(
     def simple_reflections(self) -> AbstractFamily: ...
     def from_reduced_word(
         self,
-        word: Iterable[int | Integer],
+        word: Iterable[Int],
     ) -> AffinePermutation: ...
     def random_element(
         self,
-        n: int | Integer | None = ...,
+        n: Int | None = ...,
     ) -> AffinePermutation: ...
     def from_word(
         self,
-        w: Iterable[int | Integer],
+        w: Iterable[Int],
     ) -> AffinePermutation: ...
     def _an_element_(self) -> AffinePermutation: ...
 
@@ -261,20 +261,20 @@ class AffinePermutationGroupTypeA(AffinePermutationGroupGeneric):
     element_class: type[AffinePermutationTypeA]
     def _element_constructor_(
         self,
-        window: Iterable[int | Integer],
+        window: Iterable[Int],
     ) -> AffinePermutationTypeA: ...
     def one(self) -> AffinePermutationTypeA: ...
     def from_reduced_word(
         self,
-        word: Iterable[int | Integer],
+        word: Iterable[Int],
     ) -> AffinePermutationTypeA: ...
     def from_word(
         self,
-        w: Iterable[int | Integer],
+        w: Iterable[Int],
     ) -> AffinePermutationTypeA: ...
     def from_lehmer_code(
         self,
-        C: Iterable[int | Integer],
+        C: Iterable[Int],
         typ: CyclicType = ...,
         side: ReflectionSide = ...,
     ) -> AffinePermutationTypeA: ...
@@ -284,16 +284,16 @@ class AffinePermutationGroupTypeC(AffinePermutationGroupGeneric):
     element_class: type[AffinePermutationTypeC]
     def _element_constructor_(
         self,
-        window: Iterable[int | Integer],
+        window: Iterable[Int],
     ) -> AffinePermutationTypeC: ...
     def one(self) -> AffinePermutationTypeC: ...
     def from_reduced_word(
         self,
-        word: Iterable[int | Integer],
+        word: Iterable[Int],
     ) -> AffinePermutationTypeC: ...
     def from_word(
         self,
-        w: Iterable[int | Integer],
+        w: Iterable[Int],
     ) -> AffinePermutationTypeC: ...
 
 class AffinePermutationGroupTypeB(AffinePermutationGroupTypeC):
@@ -301,16 +301,16 @@ class AffinePermutationGroupTypeB(AffinePermutationGroupTypeC):
     element_class: type[AffinePermutationTypeB]
     def _element_constructor_(
         self,
-        window: Iterable[int | Integer],
+        window: Iterable[Int],
     ) -> AffinePermutationTypeB: ...
     def one(self) -> AffinePermutationTypeB: ...
     def from_reduced_word(
         self,
-        word: Iterable[int | Integer],
+        word: Iterable[Int],
     ) -> AffinePermutationTypeB: ...
     def from_word(
         self,
-        w: Iterable[int | Integer],
+        w: Iterable[Int],
     ) -> AffinePermutationTypeB: ...
 
 class AffinePermutationGroupTypeD(AffinePermutationGroupTypeC):
@@ -318,16 +318,16 @@ class AffinePermutationGroupTypeD(AffinePermutationGroupTypeC):
     element_class: type[AffinePermutationTypeD]
     def _element_constructor_(
         self,
-        window: Iterable[int | Integer],
+        window: Iterable[Int],
     ) -> AffinePermutationTypeD: ...
     def one(self) -> AffinePermutationTypeD: ...
     def from_reduced_word(
         self,
-        word: Iterable[int | Integer],
+        word: Iterable[Int],
     ) -> AffinePermutationTypeD: ...
     def from_word(
         self,
-        w: Iterable[int | Integer],
+        w: Iterable[Int],
     ) -> AffinePermutationTypeD: ...
 
 class AffinePermutationGroupTypeG(AffinePermutationGroupGeneric):
@@ -335,14 +335,14 @@ class AffinePermutationGroupTypeG(AffinePermutationGroupGeneric):
     element_class: type[AffinePermutationTypeG]
     def _element_constructor_(
         self,
-        window: Iterable[int | Integer],
+        window: Iterable[Int],
     ) -> AffinePermutationTypeG: ...
     def one(self) -> AffinePermutationTypeG: ...
     def from_reduced_word(
         self,
-        word: Iterable[int | Integer],
+        word: Iterable[Int],
     ) -> AffinePermutationTypeG: ...
     def from_word(
         self,
-        w: Iterable[int | Integer],
+        w: Iterable[Int],
     ) -> AffinePermutationTypeG: ...

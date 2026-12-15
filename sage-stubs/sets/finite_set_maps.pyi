@@ -2,7 +2,7 @@ from collections.abc import Iterator
 from typing import Self
 
 from sage.categories.category import Category
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.parent import Parent
 from sage.structure.unique_representation import UniqueRepresentation
 
@@ -18,8 +18,8 @@ from .integer_range import IntegerRange
 class FiniteSetMaps(UniqueRepresentation, Parent):
     def __classcall_private__(
         cls,
-        domain: Parent | list[object] | tuple[object, ...] | Integer | int,
-        codomain: Parent | list[object] | tuple[object, ...] | Integer | int | None = ...,
+        domain: Parent | list[object] | tuple[object, ...] | Int,
+        codomain: Parent | list[object] | tuple[object, ...] | Int | None = ...,
         action: str = ...,
         category: Category | None = ...,
     ) -> FiniteSetMaps_MN | FiniteSetMaps_Set | FiniteSetEndoMaps_N | FiniteSetEndoMaps_Set: ...
@@ -28,8 +28,8 @@ class FiniteSetMaps(UniqueRepresentation, Parent):
 class FiniteSetMaps_MN(FiniteSetMaps):
     def __init__(
         self,
-        m: Integer | int,
-        n: Integer | int,
+        m: Int,
+        n: Int,
         category: Category | None = ...,
     ) -> None: ...
     def domain(self) -> IntegerRange: ...
@@ -53,7 +53,7 @@ class FiniteSetMaps_Set(FiniteSetMaps_MN):
 class FiniteSetEndoMaps_N(FiniteSetMaps_MN):
     def __init__(
         self,
-        n: Integer | int,
+        n: Int,
         action: str = ...,
         category: Category | None = ...,
     ) -> None: ...

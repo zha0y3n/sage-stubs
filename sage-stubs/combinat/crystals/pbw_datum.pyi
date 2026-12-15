@@ -5,7 +5,7 @@ from sage.combinat.root_system.cartan_type import CartanType_abstract
 from sage.combinat.root_system.root_lattice_realizations import RootLatticeRealizations
 from sage.combinat.root_system.root_system import RootSystem
 from sage.combinat.root_system.weyl_group import WeylGroup_gens
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 
 type CartanIndex = Hashable
 type CartanTypeInput = CartanType_abstract | Sequence[object] | str
@@ -29,7 +29,7 @@ class PBWDatum:
         self,
         parent: PBWData,
         long_word: Iterable[CartanIndex],
-        lusztig_datum: Iterable[int | Integer],
+        lusztig_datum: Iterable[Int],
     ) -> None: ...
     def __repr__(self) -> str: ...
     def __eq__(self, other_PBWDatum: object) -> bool: ...
@@ -65,11 +65,11 @@ class PBWData:
 
 def compute_new_lusztig_datum(
     enhanced_braid_chain: EnhancedBraidChain,
-    initial_lusztig_datum: Iterable[int | Integer],
+    initial_lusztig_datum: Iterable[Int],
 ) -> LusztigDatum: ...
 def tropical_plucker_relation(
     a: CartanSubmatrixData,
-    lusztig_datum: Iterable[int | Integer],
+    lusztig_datum: Iterable[Int],
 ) -> LusztigDatum: ...
 def enhance_braid_move_chain(
     braid_move_chain: Sequence[Sequence[CartanIndex]],

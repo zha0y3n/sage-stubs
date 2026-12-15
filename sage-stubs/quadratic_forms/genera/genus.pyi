@@ -6,7 +6,7 @@ from sage.matrix.matrix_integer_dense import Matrix_integer_dense
 from sage.matrix.matrix_rational_dense import Matrix_rational_dense
 from sage.modules.torsion_quadratic_module import TorsionQuadraticModule
 from sage.quadratic_forms.genera.spinor_genus import SpinorOperator, SpinorOperators
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import RingElement
 
 _Scalar = TypeVar("_Scalar", bound=RingElement, default=RingElement)
@@ -14,9 +14,9 @@ _Scalar = TypeVar("_Scalar", bound=RingElement, default=RingElement)
 # genus.py:41: every non-empty global genus with the given signature pair and
 # determinant.
 def genera(
-    sig_pair: tuple[int | Integer, int | Integer],
-    determinant: int | Integer,
-    max_scale: int | Integer | None = None,
+    sig_pair: tuple[Int, Int],
+    determinant: Int,
+    max_scale: Int | None = None,
     even: bool = False,
 ) -> list[GenusSymbol_global_ring]: ...
 
@@ -44,7 +44,7 @@ class GenusSymbol_global_ring:
     def dimension(self) -> int: ...
     def is_even(self) -> bool: ...
     def local_symbols(self) -> list[Genus_Symbol_p_adic_ring]: ...
-    def local_symbol(self, p: int | Integer) -> Genus_Symbol_p_adic_ring: ...
+    def local_symbol(self, p: Int) -> Genus_Symbol_p_adic_ring: ...
     def discriminant_form(self) -> TorsionQuadraticModule: ...
     # genus.py:2768: the genus of the direct sum of representatives.
     def direct_sum(self, other: GenusSymbol_global_ring) -> GenusSymbol_global_ring: ...

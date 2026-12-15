@@ -10,7 +10,7 @@ from sage.combinat.crystals.pbw_datum import (
     PBWDatum,
 )
 from sage.combinat.root_system.cartan_type import CartanType_abstract
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import Element
 from sage.structure.parent import Parent
 from sage.structure.unique_representation import UniqueRepresentation
@@ -21,7 +21,7 @@ class PBWCrystalElement(Element):
     def __init__(
         self,
         parent: PBWCrystal,
-        lusztig_datum: Iterable[int | Integer],
+        lusztig_datum: Iterable[Int],
         long_word: Iterable[CartanIndex] | None = ...,
     ) -> None: ...
     def parent(self) -> PBWCrystal: ...
@@ -65,7 +65,7 @@ class PBWCrystal(
     def _repr_(self) -> str: ...
     def _element_constructor_(
         self,
-        lusztig_datum: Iterable[int | Integer],
+        lusztig_datum: Iterable[Int],
         long_word: Iterable[CartanIndex] | None = ...,
     ) -> PBWCrystalElement: ...
     def default_long_word(self) -> list[CartanIndex]: ...

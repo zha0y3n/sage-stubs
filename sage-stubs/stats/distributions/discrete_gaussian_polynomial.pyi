@@ -1,4 +1,4 @@
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.polynomial.polynomial_ring import PolynomialRing_generic
 from sage.stats.distributions.discrete_gaussian_integer import (
@@ -16,7 +16,7 @@ class DiscreteGaussianDistributionPolynomialSampler(SageObject):
     def __init__(
         self,
         P: PolynomialRing_generic,
-        n: int | Integer,
+        n: Int,
         sigma: RealInput | DiscreteGaussianDistributionIntegerSampler,
     ) -> None: ...
     def __call__(self) -> Polynomial: ...

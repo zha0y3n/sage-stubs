@@ -22,7 +22,7 @@ from sage.modules.free_module import (
     FreeModule_generic_pid,
 )
 from sage.modules.free_module_element import FreeModuleElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.integer_ring import IntegerRing_class
 from sage.rings.rational import Rational
 from sage.rings.rational_field import RationalField
@@ -116,20 +116,20 @@ def classify_cone_2d(
 @overload
 def random_cone(
     lattice: ToricLattice_generic | None = ...,
-    min_ambient_dim: int | Integer = ...,
-    max_ambient_dim: int | Integer = ...,
-    min_rays: int | Integer = ...,
-    max_rays: int | Integer = ...,
+    min_ambient_dim: Int = ...,
+    max_ambient_dim: Int = ...,
+    min_rays: Int = ...,
+    max_rays: Int = ...,
     strictly_convex: bool | None = ...,
     solid: bool | None = ...,
 ) -> ToricCone: ...
 @overload
 def random_cone(
     lattice: FreeModule_generic_pid[Integer],
-    min_ambient_dim: int | Integer = ...,
-    max_ambient_dim: int | Integer = ...,
-    min_rays: int | Integer = ...,
-    max_rays: int | Integer = ...,
+    min_ambient_dim: Int = ...,
+    max_ambient_dim: Int = ...,
+    min_rays: Int = ...,
+    max_rays: Int = ...,
     strictly_convex: bool | None = ...,
     solid: bool | None = ...,
 ) -> RationalCone: ...
@@ -183,7 +183,7 @@ class IntegralRayCollection(
     def n_rays(self) -> int: ...
     nrays = n_rays
     def plot(self, **options: object) -> ToricPlot: ...
-    def ray(self, n: int | Integer) -> _Ray: ...
+    def ray(self, n: Int) -> _Ray: ...
     @overload
     def rays(self) -> PointCollection[_Ray, _Lattice, Integer]: ...
     @overload
@@ -272,14 +272,14 @@ class ConvexRationalPolyhedralCone(
     @overload
     def faces(
         self,
-        dim: int | Integer,
+        dim: Int,
         codim: None = ...,
     ) -> ConeFaceTuple: ...
     @overload
     def faces(
         self,
         dim: None = ...,
-        codim: int | Integer = ...,
+        codim: Int = ...,
     ) -> ConeFaceTuple: ...
     @overload
     def faces(

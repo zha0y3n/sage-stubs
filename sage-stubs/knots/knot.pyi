@@ -3,7 +3,7 @@ from typing import Literal, overload
 
 from sage.knots.link import Link, LinkData
 from sage.misc.fast_methods import Singleton
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.laurent_polynomial import LaurentPolynomial
 from sage.structure.element import Element
 from sage.structure.parent import Parent
@@ -25,14 +25,14 @@ class Knot(Link, Element):
     @overload
     def colored_jones_polynomial(
         self,
-        N: int | Integer,
+        N: Int,
         variab: str | None = ...,
         try_inverse: bool = ...,
     ) -> LaurentPolynomial: ...
     @overload
     def colored_jones_polynomial(
         self,
-        N: int | Integer,
+        N: Int,
         variab: Element,
         try_inverse: bool = ...,
     ) -> Element: ...
@@ -49,14 +49,14 @@ class Knots(Singleton, Parent[Knot]):
     def an_element(self) -> Knot: ...
     def from_gauss_code(
         self,
-        gauss: Sequence[int | Integer],
+        gauss: Sequence[Int],
     ) -> Knot: ...
     def from_dowker_code(
         self,
-        code: Sequence[int | Integer],
+        code: Sequence[Int],
     ) -> Knot: ...
     def from_table(
         self,
-        n: int | Integer,
-        k: int | Integer,
+        n: Int,
+        k: Int,
     ) -> Knot: ...

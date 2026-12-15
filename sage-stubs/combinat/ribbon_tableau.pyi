@@ -6,7 +6,7 @@ from sage.combinat.skew_tableau import SkewTableau
 from sage.combinat.skew_partition import SkewPartition
 from sage.combinat.partition import Partition
 from sage.combinat.words.word import Word_class
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.symbolic.expression import Expression
 from sage.combinat.combinat import CombinatorialElement
@@ -45,7 +45,7 @@ class RibbonTableaux(UniqueRepresentation, Parent):
 class RibbonTableaux_shape_weight_length(RibbonTableaux):
 
 
-    def __init__(self, shape: SkewPartition, weight: tuple[int | Integer, ...], length: int) -> None: ...
+    def __init__(self, shape: SkewPartition, weight: tuple[Int, ...], length: int) -> None: ...
     def __iter__(self) -> Iterator[RibbonTableau]: ...
     def _repr_(self) -> str: ...
     def __contains__(self, x: object) -> bool: ...

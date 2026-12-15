@@ -8,7 +8,7 @@ from sage.homology.free_resolution import (
     ResolutionModule,
 )
 from sage.modules.free_module_element import FreeModuleElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.laurent_polynomial import LaurentPolynomial
 from sage.structure.element import Element, RingElement
 
@@ -36,19 +36,19 @@ class GradedFiniteFreeResolution(
         name: str = ...,
         **kwds: Element | int | str | bool | None,
     ) -> None: ...
-    def _repr_module(self, i: int | Integer) -> str: ...
-    def shifts(self, i: int | Integer) -> list[GradingDegree]: ...
+    def _repr_module(self, i: Int) -> str: ...
+    def shifts(self, i: Int) -> list[GradingDegree]: ...
 
     @overload
     def betti(
         self,
-        i: int | Integer,
+        i: Int,
         a: None = ...,
     ) -> dict[GradingDegree, int]: ...
     @overload
     def betti(
         self,
-        i: int | Integer,
+        i: Int,
         a: GradingDegree,
     ) -> int: ...
 

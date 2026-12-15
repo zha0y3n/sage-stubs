@@ -4,7 +4,7 @@ from typing import Generic, TypeVar
 from sage.combinat.free_module import CombinatorialFreeModule
 from sage.homology.chain_complex import Chain_class, ChainComplex_class
 from sage.modules.with_basis.indexed_element import IndexedFreeModuleElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import RingElement
 from sage.structure.parent import Parent
 from sage.topology.cell_complex import GenericCellComplex
@@ -17,7 +17,7 @@ class CellComplexReference(Generic[_Cell]):
     def __init__(
         self,
         cell_complex: GenericCellComplex,
-        degree: int | Integer,
+        degree: Int,
         cells: Iterable[_Cell] | None = ...,
     ) -> None: ...
     def cell_complex(self) -> GenericCellComplex: ...
@@ -41,7 +41,7 @@ class Chains(
     def __init__(
         self,
         cell_complex: GenericCellComplex,
-        degree: int | Integer,
+        degree: Int,
         cells: Iterable[_Cell] | None = ...,
         base_ring: Parent[_Scalar] | None = ...,
     ) -> None: ...
@@ -72,7 +72,7 @@ class Cochains(
     def __init__(
         self,
         cell_complex: GenericCellComplex,
-        degree: int | Integer,
+        degree: Int,
         cells: Iterable[_Cell] | None = ...,
         base_ring: Parent[_Scalar] | None = ...,
     ) -> None: ...

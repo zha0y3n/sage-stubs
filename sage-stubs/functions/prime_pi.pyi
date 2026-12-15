@@ -1,5 +1,5 @@
 from sage.plot.graphics import Graphics
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.symbolic.function import BuiltinFunction, FunctionArgument, FunctionKeyword, FunctionResult
 
 
@@ -22,5 +22,5 @@ class PrimePi(BuiltinFunction):
 
 prime_pi: PrimePi
 
-def legendre_phi(x: int | Integer, a: int | Integer) -> Integer: ...
+def legendre_phi(x: Int, a: Int) -> Integer: ...
 partial_sieve_function = legendre_phi

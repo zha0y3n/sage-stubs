@@ -1,10 +1,10 @@
 from collections.abc import Callable, Iterable, Iterator, Sequence
 
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.parent import Parent
 from sage.structure.unique_representation import UniqueRepresentation
 
-def number_of_rooted_trees(n: int | Integer) -> Integer: ...
+def number_of_rooted_trees(n: Int) -> Integer: ...
 
 class RootedTree:
     @staticmethod
@@ -72,7 +72,7 @@ class RootedTrees(UniqueRepresentation, Parent):
     @staticmethod
     def __classcall_private__(
         cls: type[RootedTrees],
-        n: int | Integer | None = ...,
+        n: Int | None = ...,
     ) -> RootedTrees_all | RootedTrees_size: ...
 
 class RootedTrees_all(Parent):
@@ -93,7 +93,7 @@ class RootedTrees_all(Parent):
 class RootedTrees_size(Parent):
     Element: type[RootedTree]
     element_class: type[RootedTree]
-    def __init__(self, n: int | Integer) -> None: ...
+    def __init__(self, n: Int) -> None: ...
     def __call__(
         self,
         children: Iterable[object] = ...,
@@ -112,7 +112,7 @@ class LabelledRootedTrees(UniqueRepresentation, Parent):
     @staticmethod
     def __classcall_private__(
         cls: type[LabelledRootedTrees],
-        n: int | Integer | None = ...,
+        n: Int | None = ...,
     ) -> LabelledRootedTrees_all: ...
 
 class LabelledRootedTrees_all(Parent):

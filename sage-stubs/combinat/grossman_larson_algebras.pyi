@@ -4,7 +4,7 @@ from typing import Generic, Literal, TypeVar
 from sage.combinat.free_module import CombinatorialFreeModule
 from sage.combinat.rooted_tree import LabelledRootedTree, RootedTree
 from sage.modules.with_basis.indexed_element import IndexedFreeModuleElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.ring import Ring
 from sage.structure.element import RingElement
 
@@ -46,7 +46,7 @@ class GrossmanLarsonAlgebra(
     def _repr_(self) -> str: ...
     def single_vertex(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> GrossmanLarsonElement[_Scalar]: ...
     def single_vertex_all(
         self,

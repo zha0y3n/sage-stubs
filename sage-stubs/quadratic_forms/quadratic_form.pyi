@@ -8,7 +8,7 @@ from sage.matrix.matrix import Matrix
 from sage.matrix.matrix_integer_dense import Matrix_integer_dense
 from sage.modules.free_module_element import FreeModuleElement
 from sage.rings.finite_rings.integer_mod import IntegerMod_abstract
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.multi_polynomial import MPolynomial
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.ring import Ring
@@ -39,12 +39,12 @@ class QuadraticForm(SageObject, Generic[_Scalar]):
     def __init__(
         self,
         R: Parent[_Scalar],
-        n: int | Integer | Matrix[_Scalar],
+        n: Int | Matrix[_Scalar],
         entries: FreeModuleElement[_Scalar]
         | Sequence[ElementConstructorInput]
         | None = None,
         unsafe_initialization: bool = False,
-        number_of_automorphisms: int | Integer | None = None,
+        number_of_automorphisms: Int | None = None,
         determinant: RingElement | int | None = None,
     ) -> None: ...
     @overload
@@ -54,7 +54,7 @@ class QuadraticForm(SageObject, Generic[_Scalar]):
         n: None = None,
         entries: None = None,
         unsafe_initialization: bool = False,
-        number_of_automorphisms: int | Integer | None = None,
+        number_of_automorphisms: Int | None = None,
         determinant: RingElement | int | None = None,
     ) -> None: ...
     @overload
@@ -64,7 +64,7 @@ class QuadraticForm(SageObject, Generic[_Scalar]):
         n: None = None,
         entries: None = None,
         unsafe_initialization: bool = False,
-        number_of_automorphisms: int | Integer | None = None,
+        number_of_automorphisms: Int | None = None,
         determinant: RingElement | int | None = None,
     ) -> None: ...
     def list_external_initializations(self) -> list[str]: ...
@@ -152,9 +152,9 @@ class QuadraticForm(SageObject, Generic[_Scalar]):
     # count_local_2.pyx:163: the counts [All, Good, Zero, Bad, BadI, BadII].
     def count_congruence_solutions_as_vector(
         self,
-        p: int | Integer,
-        k: int | Integer,
-        m: int | Integer,
+        p: Int,
+        k: Int,
+        m: Int,
         zvec: Sequence[int] | None,
         nzvec: Sequence[int] | None,
     ) -> list[int]: ...
@@ -244,7 +244,7 @@ class QuadraticForm(SageObject, Generic[_Scalar]):
     def basiclemma(
         self, *args: ElementConstructorInput, **kwargs: ElementConstructorInput
     ) -> ElementConstructorInput: ...
-    def basiclemmavec(self, M: int | Integer) -> FreeModuleElement[_Scalar]: ...
+    def basiclemmavec(self, M: Int) -> FreeModuleElement[_Scalar]: ...
     def clifford_conductor(self) -> int: ...
     def clifford_invariant(self, prime: int) -> int: ...
     def content(self) -> ElementConstructorInput: ...
@@ -268,7 +268,7 @@ class QuadraticForm(SageObject, Generic[_Scalar]):
     # quadratic_form__ternary_Tornaria.py:543: entry m lists the vectors of
     # value m.
     def representation_vector_list(
-        self, B: int | Integer, maxvectors: int | Integer = ...
+        self, B: Int, maxvectors: Int = ...
     ) -> list[list[FreeModuleElement[Integer]]]: ...
     def xi(
         self, *args: ElementConstructorInput, **kwargs: ElementConstructorInput
@@ -296,37 +296,37 @@ class QuadraticForm(SageObject, Generic[_Scalar]):
     @overload
     def find_p_neighbor_from_vec(
         self,
-        p: int | Integer,
+        p: Int,
         y: FreeModuleElement[Integer],
         return_matrix: Literal[False] = False,
     ) -> QuadraticForm[_Scalar]: ...
     @overload
     def find_p_neighbor_from_vec(
         self,
-        p: int | Integer,
+        p: Int,
         y: FreeModuleElement[Integer],
         return_matrix: Literal[True],
     ) -> Matrix[RingElement]: ...
     # quadratic_form__neighbors.py:55: None once the vectors are exhausted.
     def find_primitive_p_divisible_vector__next(
-        self, p: int | Integer, v: FreeModuleElement[Integer] | None = None
+        self, p: Int, v: FreeModuleElement[Integer] | None = None
     ) -> FreeModuleElement[Integer] | None: ...
     def find_primitive_p_divisible_vector__random(
-        self, p: int | Integer
+        self, p: Int
     ) -> FreeModuleElement[Integer]: ...
     # quadratic_form__neighbors.py:251: bound as a method, ``self`` is the
     # list of seeds.
     def neighbor_iteration(
         self,
-        p: int | Integer,
+        p: Int,
         mass: RingElement | None = None,
-        max_classes: int | Integer | None = None,
+        max_classes: Int | None = None,
         algorithm: str | None = None,
-        max_neighbors: int | Integer = 1000,
+        max_neighbors: Int = 1000,
         verbose: bool = False,
     ) -> list[QuadraticForm[_Scalar]]: ...
     def orbits_lines_mod_p(
-        self, p: int | Integer
+        self, p: Int
     ) -> list[FreeModuleElement[IntegerMod_abstract]]: ...
     def minkowski_reduction(
         self, *args: ElementConstructorInput, **kwargs: ElementConstructorInput
@@ -402,12 +402,12 @@ class QuadraticForm(SageObject, Generic[_Scalar]):
         self, show_lengths: Literal[True]
     ) -> tuple[tuple[FreeModuleElement[Integer], ...], tuple[Integer, ...]]: ...
     def short_vector_list_up_to_length(
-        self, len_bound: int | Integer, up_to_sign_flag: bool = ...
+        self, len_bound: Int, up_to_sign_flag: bool = ...
     ) -> ElementConstructorInput: ...
     # quadratic_form__automorphisms.py:220: entry m lists the primitive
     # vectors of value m.
     def short_primitive_vector_list_up_to_length(
-        self, len_bound: int | Integer, up_to_sign_flag: bool = False
+        self, len_bound: Int, up_to_sign_flag: bool = False
     ) -> list[list[FreeModuleElement[Integer]]]: ...
     def _compute_automorphisms(
         self, *args: ElementConstructorInput, **kwargs: ElementConstructorInput

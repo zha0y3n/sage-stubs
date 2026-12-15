@@ -1,7 +1,7 @@
 from collections.abc import Sequence
 
 from sage.monoids.string_monoid_element import StringMonoidElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 
 
 type Bit = int | Integer
@@ -19,22 +19,22 @@ def bin_to_ascii(B: BitBlock) -> str: ...
 
 
 def has_blum_prime(
-    lbound: int | Integer,
-    ubound: int | Integer,
+    lbound: Int,
+    ubound: Int,
 ) -> bool: ...
 
 
-def is_blum_prime(n: int | Integer) -> bool: ...
+def is_blum_prime(n: Int) -> bool: ...
 
 
 def least_significant_bits(
-    n: int | Integer,
-    k: int | Integer,
+    n: Int,
+    k: Int,
 ) -> list[int]: ...
 
 
 def random_blum_prime(
-    lbound: int | Integer,
-    ubound: int | Integer,
-    ntries: int | Integer = ...,
+    lbound: Int,
+    ubound: Int,
+    ntries: Int = ...,
 ) -> Integer: ...

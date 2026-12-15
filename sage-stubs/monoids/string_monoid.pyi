@@ -5,7 +5,7 @@ from typing import Literal
 
 from sage.monoids.free_monoid import FreeMonoid
 from sage.monoids.string_monoid_element import StringMonoidData, StringMonoidElement
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.real_mpfr import RealNumber
 
 
@@ -18,13 +18,13 @@ class StringMonoid_class(FreeMonoid):
 
     def __init__(
         self,
-        n: int | Integer,
+        n: Int,
         alphabet: Sequence[str] = ...,
     ) -> None: ...
     def __contains__(self, x: object) -> bool: ...
     def alphabet(self) -> tuple[str, ...]: ...
     def one(self) -> StringMonoidElement: ...
-    def gen(self, i: int | Integer = ...) -> StringMonoidElement: ...
+    def gen(self, i: Int = ...) -> StringMonoidElement: ...
     def gens(self) -> tuple[StringMonoidElement, ...]: ...
 
 

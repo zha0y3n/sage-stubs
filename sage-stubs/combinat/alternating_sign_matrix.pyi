@@ -12,7 +12,7 @@ from sage.combinat.six_vertex_model import SixVertexConfiguration
 from sage.combinat.tableau import SemistandardTableau
 from sage.matrix.matrix0 import Matrix
 from sage.matrix.matrix_space import MatrixSpace
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import Element
 from sage.structure.parent import Parent
 from sage.structure.unique_representation import UniqueRepresentation
@@ -25,12 +25,12 @@ type TruncatedStaircase = list[list[int | Integer]]
 
 def _inplace_height_function_gyration(hf: IntegerMatrix) -> None: ...
 def _is_a_cover(
-    mt0: Sequence[Sequence[int | Integer]],
-    mt1: Sequence[Sequence[int | Integer]],
+    mt0: Sequence[Sequence[Int]],
+    mt1: Sequence[Sequence[Int]],
 ) -> bool: ...
 def _next_column_iterator(
-    previous_column: Sequence[int | Integer],
-    height: int | Integer,
+    previous_column: Sequence[Int],
+    height: Int,
 ) -> Iterator[list[int | Integer]]: ...
 
 class AlternatingSignMatrix(Element):
@@ -88,7 +88,7 @@ class AlternatingSignMatrices(
     Element: type[AlternatingSignMatrix]
     element_class: type[AlternatingSignMatrix]
 
-    def __init__(self, n: int | Integer) -> None: ...
+    def __init__(self, n: Int) -> None: ...
     def _repr_(self) -> str: ...
     def _repr_option(self, key: str) -> object: ...
     def __contains__(self, asm: object) -> bool: ...
@@ -132,7 +132,7 @@ class AlternatingSignMatrices(
     def gyration_orbit_sizes(self) -> list[int]: ...
 
 class MonotoneTriangles(GelfandTsetlinPatternsTopRow):
-    def __init__(self, n: int | Integer) -> None: ...
+    def __init__(self, n: Int) -> None: ...
     def _repr_(self) -> str: ...
     def cardinality(self) -> Integer: ...
     def _lattice_initializer(
@@ -155,19 +155,19 @@ class ContreTableaux(Parent[ContreTableau]):
     @staticmethod
     def __classcall_private__(
         cls: type[ContreTableaux],
-        n: int | Integer,
+        n: Int,
         **kwds: object,
     ) -> ContreTableaux_n: ...
 
 class ContreTableaux_n(ContreTableaux):
     n: int | Integer
-    def __init__(self, n: int | Integer) -> None: ...
+    def __init__(self, n: Int) -> None: ...
     def __repr__(self) -> str: ...
     def __eq__(self, other: object) -> bool: ...
     def cardinality(self) -> Integer: ...
     def _iterator_rec(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> Iterator[ContreTableau]: ...
     def __iter__(self) -> Iterator[ContreTableau]: ...
 
@@ -175,8 +175,8 @@ class TruncatedStaircases(Parent[TruncatedStaircase]):
     @staticmethod
     def __classcall_private__(
         cls: type[TruncatedStaircases],
-        n: int | Integer,
-        last_column: Sequence[int | Integer],
+        n: Int,
+        last_column: Sequence[Int],
         **kwds: object,
     ) -> TruncatedStaircases_nlastcolumn: ...
 
@@ -185,14 +185,14 @@ class TruncatedStaircases_nlastcolumn(TruncatedStaircases):
     last_column: Sequence[int | Integer]
     def __init__(
         self,
-        n: int | Integer,
-        last_column: Sequence[int | Integer],
+        n: Int,
+        last_column: Sequence[Int],
     ) -> None: ...
     def __repr__(self) -> str: ...
     def __eq__(self, other: object) -> bool: ...
     def _iterator_rec(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> Iterator[TruncatedStaircase]: ...
     def __iter__(self) -> Iterator[TruncatedStaircase]: ...
     def cardinality(self) -> int: ...

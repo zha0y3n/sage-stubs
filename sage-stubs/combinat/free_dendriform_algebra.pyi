@@ -7,7 +7,7 @@ from sage.combinat.binary_tree import BinaryTree, LabelledBinaryTree
 from sage.combinat.free_module import CombinatorialFreeModule
 from sage.modules.with_basis.indexed_element import IndexedFreeModuleElement
 from sage.modules.with_basis.morphism import ModuleMorphism
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.ring import Ring
 from sage.sets.family import AbstractFamily
 from sage.structure.element import RingElement
@@ -62,7 +62,7 @@ class FreeDendriformAlgebra(
     def _repr_(self) -> str: ...
     def gen(
         self,
-        i: int | Integer,
+        i: Int,
     ) -> DendriformElement[_Scalar]: ...
     def algebra_generators(self) -> AbstractFamily: ...
     def change_ring(

@@ -7,7 +7,7 @@ from sage.combinat.root_system.weyl_group import WeylGroupElement
 from sage.graphs.digraph import DiGraph
 from sage.plot.graphics import Graphics
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.rational import Rational
 from sage.structure.element import Element
 from sage.structure.element_wrapper import ElementWrapper
@@ -48,7 +48,7 @@ class CrystalOfAlcovePaths(
     def _element_constructor_(
         self,
         data: FoldedAlcoveData
-        | Sequence[int | Integer]
+        | Sequence[Int]
         | CrystalOfAlcovePathsElement,
     ) -> CrystalOfAlcovePathsElement: ...
     def vertices(self) -> list[list[int]]: ...
@@ -104,7 +104,7 @@ class InfinityCrystalOfAlcovePaths(
             self,
             parent: InfinityCrystalOfAlcovePaths,
             elt: InfinityAlcoveData,
-            shift: int | Integer,
+            shift: Int,
         ) -> None: ...
         def parent(self) -> InfinityCrystalOfAlcovePaths: ...
         def e(self, i: CrystalIndex) -> Self | None: ...
@@ -114,7 +114,7 @@ class InfinityCrystalOfAlcovePaths(
         def weight(self) -> WeightElement: ...
         def projection(
             self,
-            k: int | Integer | None = ...,
+            k: Int | None = ...,
         ) -> CrystalOfAlcovePathsElement | None: ...
 
     Element: type[Element]
@@ -130,7 +130,7 @@ class InfinityCrystalOfAlcovePaths(
     def _element_constructor_(
         self,
         elt: InfinityAlcoveData,
-        shift: int | Integer = ...,
+        shift: Int = ...,
     ) -> Element: ...
     def highest_weight_vector(self) -> Element: ...
     def cartan_type(self) -> CartanType_abstract: ...
@@ -159,8 +159,8 @@ class RootsWithHeight(
     def lambda_chain(self) -> list[RootsWithHeightElement]: ...
     def _element_constructor_(
         self,
-        root: RootElement | Iterable[int | Integer],
-        height: int | Integer,
+        root: RootElement | Iterable[Int],
+        height: Int,
     ) -> RootsWithHeightElement: ...
     def _an_element_(self) -> RootsWithHeightElement: ...
 
@@ -172,7 +172,7 @@ class RootsWithHeightElement(Element):
         self,
         parent: RootsWithHeight,
         root: RootElement,
-        height: int | Integer,
+        height: Int,
     ) -> None: ...
     def parent(self) -> RootsWithHeight: ...
     def _repr_(self) -> str: ...

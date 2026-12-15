@@ -3,7 +3,7 @@ from collections.abc import Iterator
 from sage.combinat.binary_tree import LabelledBinaryTree
 from sage.combinat.permutation import Permutation
 from sage.combinat.posets.lattices import FiniteLatticePoset
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.sets.disjoint_union_enumerated_sets import DisjointUnionEnumeratedSets
 from sage.structure.parent import Parent
 from sage.structure.unique_representation import UniqueRepresentation
@@ -17,13 +17,13 @@ class BaxterPermutations(
     @staticmethod
     def __classcall_private__(
         classe: type[BaxterPermutations],
-        n: int | Integer | None = ...,
+        n: Int | None = ...,
     ) -> BaxterPermutations_size | BaxterPermutations_all: ...
 
 class BaxterPermutations_size(BaxterPermutations):
     element_class: type[Permutation]
 
-    def __init__(self, n: int | Integer) -> None: ...
+    def __init__(self, n: Int) -> None: ...
     def _repr_(self) -> str: ...
     def __contains__(self, x: object) -> bool: ...
     def __iter__(self) -> Iterator[Permutation]: ...
@@ -39,7 +39,7 @@ class BaxterPermutations_all(
 
     def __init__(
         self,
-        n: int | Integer | None = ...,
+        n: Int | None = ...,
     ) -> None: ...
     def _repr_(self) -> str: ...
     def __contains__(self, x: object) -> bool: ...

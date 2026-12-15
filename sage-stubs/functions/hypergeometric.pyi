@@ -1,6 +1,6 @@
 from collections.abc import Iterator, Sequence
 
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.symbolic.expression import Expression
 from sage.symbolic.function import BuiltinFunction, FunctionArgument, FunctionKeyword, FunctionResult
 
@@ -59,7 +59,7 @@ class Hypergeometric(BuiltinFunction):
             a: tuple[Expression, ...],
             b: tuple[Expression, ...],
             z: Expression,
-            n: int | Integer | None = None,
+            n: Int | None = None,
         ) -> Iterator[Expression]: ...
         def deflated(
             self,

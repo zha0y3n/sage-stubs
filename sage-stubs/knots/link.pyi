@@ -11,7 +11,7 @@ from sage.matrix.matrix_integer_dense import Matrix_integer_dense
 from sage.modules.free_module import FreeModule_generic
 from sage.plot.graphics import Graphics
 from sage.rings.finite_rings.integer_mod import IntegerMod_abstract
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.laurent_polynomial import LaurentPolynomial
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.ring import Ring
@@ -125,14 +125,14 @@ class Link(SageObject):
         self,
         varnames: str = ...,
     ) -> LaurentPolynomial: ...
-    def is_colorable(self, n: int | Integer | None = ...) -> bool: ...
+    def is_colorable(self, n: Int | None = ...) -> bool: ...
     def colorings(
         self,
-        n: int | Integer | None = ...,
+        n: Int | None = ...,
     ) -> list[FoxColoring]: ...
     def coloring_maps(
         self,
-        n: int | Integer | None = ...,
+        n: Int | None = ...,
         finitely_presented: bool = ...,
     ) -> list[GroupMorphismWithGensImages]: ...
     def plot(

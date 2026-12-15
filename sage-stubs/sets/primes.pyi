@@ -2,7 +2,7 @@ from collections.abc import Iterable, Iterator, Sequence
 
 from sage.categories.category import Category
 from sage.categories.sets_cat import EmptySetError
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.rational import Rational
 from sage.rings.infinity import PlusInfinity
 from sage.structure.unique_representation import UniqueRepresentation
@@ -15,11 +15,11 @@ class Primes(Set_generic, UniqueRepresentation):
     def __classcall__(cls, *args: object, **options: object) -> Primes: ...
     def __init__(
         self,
-        modulus: Integer | int = ...,
-        classes: Iterable[Integer | int] | None = ...,
+        modulus: Int = ...,
+        classes: Iterable[Int] | None = ...,
         *,
-        included: Iterable[Integer | int] | None = ...,
-        excluded: Iterable[Integer | int] | None = ...,
+        included: Iterable[Int] | None = ...,
+        excluded: Iterable[Int] | None = ...,
         category: Category | None = ...,
     ) -> None: ...
     def congruence_classes(self) -> tuple[Integer, ...]: ...
@@ -38,12 +38,12 @@ class Primes(Set_generic, UniqueRepresentation):
     def density(self) -> Rational: ...
     def include(
         self,
-        elements: Integer | int | Iterable[Integer | int],
+        elements: Int | Iterable[Int],
         check: bool = ...,
     ) -> Primes: ...
     def exclude(
         self,
-        elements: Integer | int | Iterable[Integer | int],
+        elements: Int | Iterable[Int],
         check: bool = ...,
     ) -> Primes: ...
     def complement_in_primes(self) -> Primes: ...

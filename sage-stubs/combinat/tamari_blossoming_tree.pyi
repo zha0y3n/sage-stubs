@@ -5,7 +5,7 @@ from sage.combinat.binary_tree import BinaryTree
 from sage.combinat.interval_posets import TamariIntervalPoset
 from sage.combinat.ordered_tree import LabelledOrderedTree, OrderedTree
 from sage.plot.graphics import Graphics
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.sets.disjoint_union_enumerated_sets import DisjointUnionEnumeratedSets
 from sage.structure.element import Element
 from sage.structure.parent import Parent
@@ -95,7 +95,7 @@ class TamariBlossomingTrees(
     @staticmethod
     def __classcall_private__(
         cls: type[TamariBlossomingTrees],
-        size: int | Integer | None = ...,
+        size: Int | None = ...,
     ) -> TamariBlossomingTrees_all | TamariBlossomingTrees_size: ...
 
 class TamariBlossomingTrees_all(
@@ -112,7 +112,7 @@ class TamariBlossomingTrees_all(
 class TamariBlossomingTrees_size(TamariBlossomingTrees):
     element_class: type[TamariBlossomingTree]
 
-    def __init__(self, size: int | Integer) -> None: ...
+    def __init__(self, size: Int) -> None: ...
     def _repr_(self) -> str: ...
     @property
     def _parent_for(self) -> TamariBlossomingTrees_all: ...

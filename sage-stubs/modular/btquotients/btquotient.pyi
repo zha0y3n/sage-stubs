@@ -5,7 +5,7 @@ from sage.interfaces.abc import MagmaElement
 from sage.matrix.matrix import Matrix
 from sage.modular.dirichlet import DirichletCharacter
 from sage.plot.graphics import Graphics
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.parent import Parent
 from sage.algebras.quatalg.quaternion_algebra import QuaternionAlgebra_ab
 
@@ -30,22 +30,22 @@ class DoubleCosetReduction:
 
 
 class BruhatTitsTree:
-    def __init__(self, p: int | Integer) -> None: ...
+    def __init__(self, p: Int) -> None: ...
 
 
 class Vertex:
-    def __init__(self, p: int | Integer, label: int, rep: Matrix, leaving_edges: list[Edge] | None = None, entering_edges: list[Edge] | None = None, determinant: Integer | None = None, valuation: int | Integer | None = None) -> None: ...
+    def __init__(self, p: Int, label: int, rep: Matrix, leaving_edges: list[Edge] | None = None, entering_edges: list[Edge] | None = None, determinant: Integer | None = None, valuation: Int | None = None) -> None: ...
 
 
 class Edge:
-    def __init__(self, p: int | Integer, label: int, rep: Matrix, origin: Vertex, target: Vertex, links: list[Parent] | None = None, opposite: Edge | None = None, determinant: Integer | None = None, valuation: int | Integer | None = None) -> None: ...
+    def __init__(self, p: Int, label: int, rep: Matrix, origin: Vertex, target: Vertex, links: list[Parent] | None = None, opposite: Edge | None = None, determinant: Integer | None = None, valuation: Int | None = None) -> None: ...
 
 
 class BruhatTitsQuotient:
     def __init__(
         self,
-        p: int | Integer,
-        Nminus: int | Integer,
+        p: Int,
+        Nminus: Int,
         Nplus: int = 1,
         character: DirichletCharacter | None = None,
         use_magma: bool = False,

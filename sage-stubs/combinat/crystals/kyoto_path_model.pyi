@@ -12,7 +12,7 @@ from sage.combinat.crystals.tensor_product_element import (
 )
 from sage.combinat.root_system.cartan_type import CartanType_abstract
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import Element
 from sage.structure.parent import Parent
 
@@ -41,7 +41,7 @@ class KyotoPathModel(TensorProductOfCrystals):
         def weight(self) -> Element: ...
         def truncate(
             self,
-            k: int | Integer | None = ...,
+            k: Int | None = ...,
         ) -> TensorProductOfCrystalsElement: ...
 
     Element: type[Element]
@@ -63,7 +63,7 @@ class KyotoPathModel(TensorProductOfCrystals):
     def _repr_(self) -> str: ...
     def finite_tensor_product(
         self,
-        k: int | Integer,
+        k: Int,
     ) -> TensorProductOfCrystals: ...
     def weight_lattice_realization(self) -> Parent: ...
     def cartan_type(self) -> CartanType_abstract: ...

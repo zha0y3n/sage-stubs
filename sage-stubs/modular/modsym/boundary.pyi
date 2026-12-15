@@ -2,15 +2,15 @@ from sage.modular.arithgroup.congroup_generic import CongruenceSubgroup
 from sage.modular.dirichlet import DirichletCharacter
 from sage.modular.hecke.module import HeckeModule_generic
 from sage.modules.free_module import FreeModule_generic
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.ring import CommutativeRing
 
 class BoundarySpace(HeckeModule_generic):
     def __init__(
         self,
         group: CongruenceSubgroup = ...,
-        weight: int | Integer = ...,
-        sign: int | Integer = ...,
+        weight: Int = ...,
+        sign: Int = ...,
         base_ring: CommutativeRing = ...,
         character: DirichletCharacter | None = ...,
     ) -> None: ...

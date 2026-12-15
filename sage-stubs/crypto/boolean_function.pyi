@@ -4,7 +4,7 @@ from typing import Literal, Protocol, Self, overload
 from sage.modules.free_module import FreeModule_submodule_field
 from sage.modules.free_module_element import FreeModuleElement
 from sage.rings.finite_rings.integer_mod import IntegerMod_abstract
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.pbori.pbori import BooleanPolynomial
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.structure.sage_object import SageObject
@@ -73,7 +73,7 @@ class BooleanFunction(SageObject):
     def __richcmp__(self, other: object, op: int) -> bool: ...
     def __call__(
         self,
-        x: int | Integer | Sequence[BooleanValue],
+        x: Int | Sequence[BooleanValue],
     ) -> bool: ...
     def __iter__(self) -> BooleanFunctionIterator: ...
     def _walsh_hadamard_transform_cached(self) -> tuple[int, ...]: ...
@@ -93,19 +93,19 @@ class BooleanFunction(SageObject):
     @overload
     def annihilator(
         self,
-        d: int | Integer,
+        d: Int,
         dim: Literal[False] = ...,
     ) -> BooleanPolynomial | None: ...
     @overload
     def annihilator(
         self,
-        d: int | Integer,
+        d: Int,
         dim: Literal[True],
     ) -> tuple[BooleanPolynomial | None, int]: ...
     @overload
     def annihilator(
         self,
-        d: int | Integer,
+        d: Int,
         dim: bool = ...,
     ) -> BooleanPolynomial | None | tuple[BooleanPolynomial | None, int]: ...
 
@@ -135,10 +135,10 @@ class BooleanFunction(SageObject):
     def derivative(self, u: BooleanDirection) -> BooleanFunction: ...
     def __setitem__(
         self,
-        i: int | Integer,
+        i: Int,
         y: BooleanValue,
     ) -> None: ...
-    def __getitem__(self, i: int | Integer) -> bool: ...
+    def __getitem__(self, i: Int) -> bool: ...
     def __reduce__(
         self,
     ) -> tuple[
@@ -158,4 +158,4 @@ def unpickle_BooleanFunction(
 ) -> BooleanFunction: ...
 
 
-def random_boolean_function(n: int | Integer) -> BooleanFunction: ...
+def random_boolean_function(n: Int) -> BooleanFunction: ...

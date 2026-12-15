@@ -5,7 +5,7 @@ from sage.combinat.root_system.cartan_type import CartanType_abstract
 from sage.rings.finite_rings.integer_mod import IntegerMod_abstract
 from sage.rings.finite_rings.integer_mod_ring import IntegerModRing_generic
 from sage.rings.infinity import PlusInfinity
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.structure.element import Element
 from sage.structure.element_wrapper import ElementWrapper
 from sage.structure.parent import Parent
@@ -37,30 +37,30 @@ class InfinityCrystalOfMultisegments(
         def _latex_(self) -> str: ...
         def _sig(
             self,
-            i: int | Integer | IntegerMod_abstract,
+            i: Int | IntegerMod_abstract,
         ) -> SignatureData: ...
         def e(
             self,
-            i: int | Integer | IntegerMod_abstract,
+            i: Int | IntegerMod_abstract,
         ) -> Self | None: ...
         def f(
             self,
-            i: int | Integer | IntegerMod_abstract,
+            i: Int | IntegerMod_abstract,
         ) -> Self: ...
         def epsilon(
             self,
-            i: int | Integer | IntegerMod_abstract,
+            i: Int | IntegerMod_abstract,
         ) -> int: ...
         def phi(
             self,
-            i: int | Integer | IntegerMod_abstract,
+            i: Int | IntegerMod_abstract,
         ) -> int | Integer: ...
         def weight(self) -> Element: ...
 
     Element: type[Element]
     element_class: type[Element]
 
-    def __init__(self, n: int | Integer) -> None: ...
+    def __init__(self, n: Int) -> None: ...
     def _repr_(self) -> str: ...
     def _element_constructor_(
         self,

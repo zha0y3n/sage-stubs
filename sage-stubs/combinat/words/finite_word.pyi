@@ -2,7 +2,7 @@ from collections.abc import Hashable, Iterable, Iterator, Mapping, Sequence
 from typing import Generic, TypeVar, overload
 
 from sage.combinat.words.abstract_word import Word_class
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 
 _Letter = TypeVar("_Letter", bound=Hashable, default=Hashable)
 
@@ -15,7 +15,7 @@ class FiniteWord_class(
     def __len__(self) -> int: ...
     def __iter__(self) -> Iterator[_Letter]: ...
     @overload
-    def __getitem__(self, key: int | Integer) -> _Letter: ...
+    def __getitem__(self, key: Int) -> _Letter: ...
     @overload
     def __getitem__(self, key: slice) -> FiniteWord_class[_Letter]: ...
     def concatenate(
@@ -28,13 +28,13 @@ class FiniteWord_class(
     def shuffle(
         self,
         other: FiniteWord_class[_Letter],
-        overlap: int | Integer = ...,
+        overlap: Int = ...,
     ) -> Iterable[FiniteWord_class[_Letter]]: ...
     def lex_less(self, other: FiniteWord_class[_Letter]) -> bool: ...
     def is_empty(self) -> bool: ...
     def number_of_factors(
         self,
-        n: int | Integer | None = ...,
+        n: Int | None = ...,
     ) -> Integer | dict[int, Integer]: ...
     def lempel_ziv_complexity(self) -> int: ...
     def is_lyndon(self) -> bool: ...
@@ -43,15 +43,15 @@ class FiniteWord_class(
     ) -> tuple[FiniteWord_class[_Letter], ...]: ...
     def degree(
         self,
-        weights: Sequence[int | Integer]
-        | Mapping[_Letter, int | Integer]
+        weights: Sequence[Int]
+        | Mapping[_Letter, Int]
         | None = ...,
     ) -> int | Integer: ...
     def deg_lex_less(
         self,
         other: FiniteWord_class[_Letter],
-        weights: Sequence[int | Integer]
-        | Mapping[_Letter, int | Integer]
+        weights: Sequence[Int]
+        | Mapping[_Letter, Int]
         | None = ...,
     ) -> bool: ...
     def inv_lex_less(self, other: FiniteWord_class[_Letter]) -> bool: ...
@@ -67,5 +67,5 @@ class FiniteWord_class(
     def is_suffix(self, other: FiniteWord_class[_Letter]) -> bool: ...
     def factors(
         self,
-        n: int | Integer | None = ...,
+        n: Int | None = ...,
     ) -> Iterable[FiniteWord_class[_Letter]]: ...

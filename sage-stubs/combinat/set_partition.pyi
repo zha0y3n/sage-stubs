@@ -4,7 +4,7 @@ from typing import Protocol, TypeAlias, overload
 from sage.combinat.partition import Partition
 from sage.combinat.permutation import Permutation
 from sage.plot.graphics import Graphics
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.sets.set import Set_object
 from sage.structure.list_clone import ClonableArray
 from sage.structure.parent import Parent
@@ -97,43 +97,43 @@ class SetPartitions(UniqueRepresentation, Parent):
     @staticmethod
     def __classcall_private__(
         cls: type[SetPartitions],
-        s: Iterable[_SetPartitionElementInput] | int | Integer | None = ...,
+        s: Iterable[_SetPartitionElementInput] | Int | None = ...,
         part: int | Iterable[int] | Partition | None = ...,
     ) -> SetPartitions: ...
     def __init__(
         self,
-        s: Iterable[_SetPartitionElementInput] | int | Integer | None = ...,
-        part: int | Integer | Iterable[int | Integer] | Partition | None = ...,
+        s: Iterable[_SetPartitionElementInput] | Int | None = ...,
+        part: Int | Iterable[Int] | Partition | None = ...,
     ) -> None: ...
     def __contains__(self, x: object) -> bool: ...
     def _element_constructor__(
         self, s: Iterable[Iterable[_SetPartitionElementInput]] | SetPartition, check: bool = ...
     ) -> SetPartition: ...
     def from_restricted_growth_word(
-        self, w: Sequence[int | Integer], bijection: str = ...
+        self, w: Sequence[Int], bijection: str = ...
     ) -> SetPartition: ...
     def from_restricted_growth_word_blocks(
-        self, w: Sequence[int | Integer]
+        self, w: Sequence[Int]
     ) -> SetPartition: ...
     def from_restricted_growth_word_intertwining(
-        self, w: Sequence[int | Integer]
+        self, w: Sequence[Int]
     ) -> SetPartition: ...
     def from_rook_placement(
         self,
-        rooks: Iterable[tuple[int | Integer, int | Integer]],
+        rooks: Iterable[tuple[Int, Int]],
         bijection: str = ...,
-        n: int | Integer | None = ...,
+        n: Int | None = ...,
     ) -> SetPartition: ...
     def from_arcs(
-        self, arcs: Iterable[tuple[int | Integer, int | Integer]], n: int | Integer
+        self, arcs: Iterable[tuple[Int, Int]], n: Int
     ) -> SetPartition: ...
     def from_rook_placement_gamma(
-        self, rooks: Iterable[tuple[int | Integer, int | Integer]], n: int | Integer
+        self, rooks: Iterable[tuple[Int, Int]], n: Int
     ) -> SetPartition: ...
     def from_rook_placement_rho(
-        self, rooks: Iterable[tuple[int | Integer, int | Integer]], n: int | Integer
+        self, rooks: Iterable[tuple[Int, Int]], n: Int
     ) -> SetPartition: ...
     def from_rook_placement_psi(
-        self, rooks: Iterable[tuple[int | Integer, int | Integer]], n: int | Integer
+        self, rooks: Iterable[tuple[Int, Int]], n: Int
     ) -> SetPartition: ...
     def is_less_than(self, s: SetPartition, t: SetPartition) -> bool: ...

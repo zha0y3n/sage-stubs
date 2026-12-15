@@ -9,7 +9,7 @@ from sage.modules.free_module_element import FreeModuleElement
 from sage.rings.finite_rings.element_base import FiniteRingElement
 from sage.rings.finite_rings.finite_field_base import FiniteField
 from sage.rings.finite_rings.integer_mod import IntegerMod_abstract
-from sage.rings.integer import Integer
+from sage.rings.integer import Int, Integer
 from sage.rings.polynomial.multi_polynomial import MPolynomial
 from sage.rings.polynomial.multi_polynomial_ring_base import MPolynomialRing_base
 from sage.rings.polynomial.polynomial_element import Polynomial
@@ -65,17 +65,17 @@ class SBox(SageObject):
     def __ne__(self, other: object) -> bool: ...
     def to_bits(
         self,
-        x: int | Integer,
-        n: int | Integer | None = ...,
+        x: Int,
+        n: Int | None = ...,
     ) -> list[IntegerMod_abstract]: ...
     def from_bits(
         self,
         x: BitSequence,
-        n: int | Integer | None = ...,
+        n: Int | None = ...,
     ) -> Integer: ...
 
     @overload
-    def __call__(self, X: int | Integer) -> int | Integer: ...
+    def __call__(self, X: Int) -> int | Integer: ...
     @overload
     def __call__(self, X: Rational) -> Rational: ...
     @overload
@@ -93,7 +93,7 @@ class SBox(SageObject):
         X: Element | BitSequence,
     ) -> Element | list[IntegerMod_abstract] | int | Integer: ...
 
-    def __getitem__(self, X: int | Integer) -> int | Integer: ...
+    def __getitem__(self, X: Int) -> int | Integer: ...
     def input_size(self) -> int: ...
     def output_size(self) -> int: ...
     def is_permutation(self) -> bool: ...
@@ -137,7 +137,7 @@ class SBox(SageObject):
         self,
         X: Sequence[MPolynomial] | None = ...,
         Y: Sequence[MPolynomial] | None = ...,
-        degree: int | Integer = ...,
+        degree: Int = ...,
         groebner: bool = ...,
     ) -> list[MPolynomial]: ...
     def interpolation_polynomial(
@@ -148,22 +148,22 @@ class SBox(SageObject):
     @overload
     def cnf(
         self,
-        xi: Sequence[int | Integer] | None = ...,
-        yi: Sequence[int | Integer] | None = ...,
+        xi: Sequence[Int] | None = ...,
+        yi: Sequence[Int] | None = ...,
         format: None = ...,
     ) -> list[tuple[int, ...]]: ...
     @overload
     def cnf(
         self,
-        xi: Sequence[int | Integer] | None,
-        yi: Sequence[int | Integer] | None,
+        xi: Sequence[Int] | None,
+        yi: Sequence[Int] | None,
         format: CNFFormat,
     ) -> str: ...
     @overload
     def cnf(
         self,
-        xi: Sequence[int | Integer] | None = ...,
-        yi: Sequence[int | Integer] | None = ...,
+        xi: Sequence[Int] | None = ...,
+        yi: Sequence[Int] | None = ...,
         format: CNFFormat | None = ...,
     ) -> list[tuple[int, ...]] | str: ...
 

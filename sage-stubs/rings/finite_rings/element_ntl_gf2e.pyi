@@ -91,7 +91,7 @@ class FiniteField_ntl_gf2eElement(
     def log(
         self,
         base: Element,
-        order: Integer | None = ...,
+        order: Int | None = ...,
         *,
         check: bool = ...,
     ) -> Integer: ...

@@ -53,7 +53,7 @@ def _canonicalize_show_prec(
     type: str, print_mode: str | None, show_prec: bool | str | None = None
 ) -> tuple[str, bool]: ...
 def get_key_base(
-    p: Integer,
+    p: Int,
     prec: Int | None,
     type: str,
     print_mode: str | None,
@@ -69,7 +69,7 @@ def get_key_base(
     label: str | None = None,
 ) -> FactoryCacheKey: ...
 def Qp(
-    p: Integer,
+    p: Int,
     prec: Int | None = None,
     type: str = "capped-rel",
     print_mode: str | None = None,
@@ -84,7 +84,7 @@ def Qp(
     label: str | None = None,
 ) -> Field: ...
 def Zp(
-    p: Integer,
+    p: Int,
     prec: Int | None = None,
     type: str = "capped-rel",
     print_mode: str | None = None,
@@ -99,31 +99,31 @@ def Zp(
     label: str | None = None,
 ) -> Ring: ...
 def QpCR(
-    p: Integer,
+    p: Int,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Field: ...
 def QpFP(
-    p: Integer,
+    p: Int,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Field: ...
 def QpLC(
-    p: Integer,
+    p: Int,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Field: ...
 def QpLF(
-    p: Integer,
+    p: Int,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Field: ...
 def QpER(
-    p: Integer,
+    p: Int,
     prec: Int | None = None,
     halt: int | None = None,
     secure: bool = False,
@@ -179,25 +179,25 @@ def Zq(
     implementation: str = "FLINT",
 ) -> Ring: ...
 def ZpCR(
-    p: Integer,
+    p: Int,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Ring: ...
 def ZpCA(
-    p: Integer,
+    p: Int,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Ring: ...
 def ZpFM(
-    p: Integer,
+    p: Int,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Ring: ...
 def ZpFP(
-    p: Integer,
+    p: Int,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
@@ -227,19 +227,19 @@ def ZqFP(
     **kwds: FactoryArgument,
 ) -> Ring: ...
 def ZpLC(
-    p: Integer,
+    p: Int,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Ring: ...
 def ZpLF(
-    p: Integer,
+    p: Int,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
 ) -> Ring: ...
 def ZpER(
-    p: Integer,
+    p: Int,
     prec: Int | None = None,
     halt: int | None = None,
     secure: bool = False,

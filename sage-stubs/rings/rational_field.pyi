@@ -148,10 +148,10 @@ class RationalField(NumberField, Fields.ParentMethods[Rational]):
     def quadratic_defect(
         self,
         a: Int | Rational,
-        p: Integer | Ideal_generic,
+        p: Int | Ideal_generic,
         check: bool = ...,
     ) -> Integer | PlusInfinity: ...
-    def valuation(self, p: Integer | Parent) -> DiscreteValuation: ...
+    def valuation(self, p: Int | Parent) -> DiscreteValuation: ...
 
 
 QQ: RationalField

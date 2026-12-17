@@ -120,7 +120,7 @@ from sage.groups.perm_gps.permgroup_named import (
 )
 from sage.groups.perm_gps.permgroup_named import DihedralGroup as DihedralGroup
 from sage.groups.perm_gps.permgroup_named import SymmetricGroup as SymmetricGroup
-from sage.interfaces.ecm import ecm as ecm
+# from sage.interfaces.ecm import ecm as ecm
 from sage.interfaces.gap import gap as gap
 from sage.interfaces.gp import gp as gp
 from sage.interfaces.maxima import maxima as maxima
@@ -355,11 +355,11 @@ IntegerRing: _Factory_IntegerRing
 class _Factory_PolynomialRing:
     @overload
     def __call__(
-        self, base_ring: Ring, n: Int, names: str | list[str] | tuple[str, ...], *args: object, **kwds: object
+        self, base_ring: Ring, names: str, n: Int, *args: object, **kwds: object
     ) -> MPolynomialRing_base: ...
     @overload
     def __call__(
-        self, base_ring: Ring, names: str, n: Int, *args: object, **kwds: object
+        self, base_ring: Ring, n: Int, names: str | list[str] | tuple[str, ...], *args: object, **kwds: object
     ) -> MPolynomialRing_base: ...
     @overload
     def __call__(

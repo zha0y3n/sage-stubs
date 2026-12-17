@@ -8,7 +8,13 @@ from sage.rings.finite_rings.integer_mod_ring import IntegerModRing_generic
 from sage.rings.ideal import Ideal_pid
 from sage.rings.infinity import PlusInfinity as Infinity
 from sage.rings.integer import Int, Integer
+from sage.rings.polynomial.multi_polynomial_ring_base import MPolynomialRing_base
 from sage.rings.polynomial.polynomial_element import Polynomial
+from sage.rings.polynomial.polynomial_integer_dense_flint import (
+    Polynomial_integer_dense_flint,
+)
+from sage.rings.polynomial.polynomial_ring import PolynomialRing_generic
+from sage.rings.power_series_ring import PowerSeriesRing_generic
 from sage.rings.rational_field import RationalField
 from sage.rings.ring import Ring, _IdealArg, _IdealKwds, _QuotientKwds
 from sage.structure.category_object import NameSpec
@@ -83,6 +89,18 @@ class IntegerRing_class(Ring[Integer], Rings.ParentMethods[Integer]):
     def from_bytes(
         self, input_bytes: bytes, byteorder: str = ..., is_signed: bool = ...
     ) -> Integer: ...
+    @overload
+    def __getitem__(self, n: Int) -> Integer: ...
+    @overload
+    def __getitem__(self, n: slice) -> list[Integer]: ...
+    @overload
+    def __getitem__(
+        self, n: str
+    ) -> PolynomialRing_generic[Polynomial_integer_dense_flint]: ...
+    @overload
+    def __getitem__(self, n: tuple[str, ...]) -> MPolynomialRing_base: ...
+    @overload
+    def __getitem__(self, n: list[str]) -> PowerSeriesRing_generic: ...
 
 ZZ: IntegerRing_class
 Z: IntegerRing_class

@@ -16,7 +16,11 @@ from sage.rings.integer_ring import IntegerRing_class
 from sage.rings.number_field.number_field import NumberField_generic
 from sage.rings.number_field.number_field_base import NumberField
 from sage.rings.number_field.number_field_element import NumberFieldElement
+from sage.rings.polynomial.multi_polynomial_ring_base import MPolynomialRing_base
 from sage.rings.polynomial.polynomial_element import Polynomial
+from sage.rings.polynomial.polynomial_rational_flint import Polynomial_rational_flint
+from sage.rings.polynomial.polynomial_ring import PolynomialRing_generic
+from sage.rings.power_series_ring import PowerSeriesRing_generic
 from sage.rings.qqbar import AlgebraicField
 from sage.rings.rational import Rational
 from sage.rings.ring import Field
@@ -152,6 +156,18 @@ class RationalField(NumberField, Fields.ParentMethods[Rational]):
         check: bool = ...,
     ) -> Integer | PlusInfinity: ...
     def valuation(self, p: Int | Parent) -> DiscreteValuation: ...
+    @overload
+    def __getitem__(self, n: Int) -> Rational: ...
+    @overload
+    def __getitem__(self, n: slice) -> list[Rational]: ...
+    @overload
+    def __getitem__(
+        self, n: str
+    ) -> PolynomialRing_generic[Polynomial_rational_flint]: ...
+    @overload
+    def __getitem__(self, n: tuple[str, ...]) -> MPolynomialRing_base: ...
+    @overload
+    def __getitem__(self, n: list[str]) -> PowerSeriesRing_generic: ...
 
 
 QQ: RationalField

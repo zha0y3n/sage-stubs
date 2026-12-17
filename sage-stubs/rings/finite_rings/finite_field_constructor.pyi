@@ -1,3 +1,6 @@
+from typing import overload
+
+from sage.rings.finite_rings.element_base import FinitePolyExtElement, FiniteRingElement
 from sage.rings.finite_rings.finite_field_base import FiniteField
 from sage.rings.integer import Int
 from sage.rings.polynomial.polynomial_element import Polynomial
@@ -18,10 +21,27 @@ class FiniteFieldFactory(UniqueFactory[FactoryCacheKey, FiniteField, bool]):
         self, version: FactoryVersion, key: FactoryCacheKey, **kwds: FactoryArgument
     ) -> FiniteField: ...
 
+@overload
+def GF(
+    q: Int,
+    name: str,
+    modulus: Int | str | Polynomial | None = None,
+    proof: bool = True,
+    **kwds: FactoryArgument,
+) -> FiniteField[FinitePolyExtElement]: ...
+@overload
+def GF(
+    q: Int,
+    *,
+    modulus: Polynomial,
+    proof: bool = True,
+    **kwds: FactoryArgument,
+) -> FiniteField[FinitePolyExtElement]: ...
+@overload
 def GF(
     q: Int,
     name: str = "a",
     modulus: Int | str | Polynomial | None = None,
     proof: bool = True,
     **kwds: FactoryArgument,
-) -> FiniteField: ...
+) -> FiniteField[FiniteRingElement]: ...

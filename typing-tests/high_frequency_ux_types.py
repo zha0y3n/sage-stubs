@@ -4,10 +4,12 @@ from typing import assert_type
 
 from sage.all import (
     CC,
+    CDF,
     CRT,
     GF,
     GL,
     QQ,
+    RDF,
     RR,
     SL,
     ZZ,
@@ -15,6 +17,7 @@ from sage.all import (
     BooleanPolynomialRing,
     CyclotomicField,
     EllipticCurve,
+    EllipticCurve_from_j,
     FractionField,
     Ideal,
     Matrix,
@@ -22,8 +25,10 @@ from sage.all import (
     PolynomialQuotientRing,
     PolynomialRing,
     PowerSeriesRing,
+    Qp,
     QuotientRing,
     Zmod,
+    Zp,
     expand,
     matrix,
     plot,
@@ -31,25 +36,37 @@ from sage.all import (
     solve_mod,
     var,
 )
+from sage.matrix.matrix_complex_double_dense import Matrix_complex_double_dense
 from sage.matrix.matrix_integer_dense import Matrix_integer_dense
+from sage.matrix.matrix_polynomial_dense import Matrix_polynomial_dense
 from sage.matrix.matrix_rational_dense import Matrix_rational_dense
+from sage.matrix.matrix_real_double_dense import Matrix_real_double_dense
 from sage.rings.complex_mpfr import ComplexNumber
-from sage.rings.finite_rings.element_base import FiniteRingElement
+from sage.rings.finite_rings.element_base import FinitePolyExtElement, FiniteRingElement
 from sage.rings.finite_rings.integer_mod import IntegerMod_abstract
 from sage.rings.integer import Integer
 from sage.rings.number_field.number_field_element import NumberFieldElement
+from sage.rings.padics.generic_nodes import pAdicFieldGeneric, pAdicRingGeneric
+from sage.rings.padics.padic_generic_element import pAdicGenericElement
 from sage.rings.polynomial.multi_polynomial import MPolynomial
+from sage.rings.polynomial.multi_polynomial_ideal import MPolynomialIdeal
 from sage.rings.polynomial.multi_polynomial_ring_base import MPolynomialRing_base
 from sage.rings.polynomial.polynomial_element import Polynomial
+from sage.rings.polynomial.polynomial_integer_dense_flint import (
+    Polynomial_integer_dense_flint,
+)
 from sage.rings.polynomial.polynomial_quotient_ring_element import (
     PolynomialQuotientRingElement,
 )
+from sage.rings.polynomial.polynomial_rational_flint import Polynomial_rational_flint
 from sage.rings.polynomial.polynomial_ring import PolynomialRing_generic
 from sage.rings.power_series_poly import PowerSeries_poly
 from sage.rings.power_series_ring import PowerSeriesRing_generic
 from sage.rings.real_mpfr import RealNumber
 from sage.schemes.elliptic_curves.ell_finite_field import EllipticCurve_finite_field
+from sage.schemes.elliptic_curves.ell_padic_field import EllipticCurve_padic_field
 from sage.schemes.elliptic_curves.ell_point import EllipticCurvePoint_finite_field
+from sage.schemes.elliptic_curves.ell_rational_field import EllipticCurve_rational_field
 from sage.structure.element import RingElement
 from sage.structure.factorization import Factorization
 from sage.symbolic.expression import Expression
@@ -57,9 +74,9 @@ from sage.symbolic.expression import Expression
 
 def test_ring_subscripts_and_calls() -> None:
     R_uni = ZZ["x"]
-    assert_type(R_uni, PolynomialRing_generic)
+    assert_type(R_uni, PolynomialRing_generic[Polynomial_integer_dense_flint])
     x = R_uni.gen()
-    assert_type(x, Polynomial)
+    assert_type(x, Polynomial_integer_dense_flint)
 
     R_multi = QQ["x", "y"]
     assert_type(R_multi, MPolynomialRing_base)
@@ -106,9 +123,9 @@ def test_element_division_and_mixed_arithmetic() -> None:
     assert_type(t / 2, PowerSeries_poly)
 
     x = QQ["x"].gen()
-    assert_type(ZZ(5) * x, Polynomial)
-    assert_type(ZZ(5) + x, Polynomial)
-    assert_type(QQ(1) * x, Polynomial)
+    assert_type(ZZ(5) * x, Polynomial_rational_flint)
+    assert_type(ZZ(5) + x, Polynomial_rational_flint)
+    assert_type(QQ(1) * x, Polynomial_rational_flint)
 
 
 def test_polynomials_and_small_roots() -> None:
@@ -178,3 +195,49 @@ def test_elliptic_curve_and_symbolic_and_exports() -> None:
         expand,
         plot,
     )
+
+
+def test_specialized_subclasses() -> None:
+    # 1. Specialized ZZ["x"] / QQ["x"] polynomials
+    xq = QQ["x"].gen()
+    fq = xq**2 - 2
+    assert_type(fq, Polynomial_rational_flint)
+    assert_type(fq.hensel_lift(7, 3), list[Polynomial_rational_flint])
+    assert_type(fq.factor_mod(7), Factorization)
+
+    xz = ZZ["x"].gen()
+    fz = xz**2 + 1
+    assert_type(fz, Polynomial_integer_dense_flint)
+    assert_type(fz.factor_mod(5), Factorization)
+
+    # 2. p-adic rings/fields and elements
+    K5 = Qp(5, 20)
+    assert_type(K5, pAdicFieldGeneric)
+    assert_type(K5(10), pAdicGenericElement)
+    Z5 = Zp(5, 20)
+    assert_type(Z5, pAdicRingGeneric)
+    assert_type(Z5(10), pAdicGenericElement)
+
+    # 3. Multivariate polynomial ideals
+    u, v = QQ["x", "y"].gens()
+    ideal = Ideal(u**2 + v**2 - 1, u - v)
+    assert_type(ideal, MPolynomialIdeal)
+    _ = ideal.groebner_basis()
+
+    # 4. Specialized matrices (RDF, CDF, PolynomialRing)
+    assert_type(matrix(RDF, [[1, 2], [3, 4]]), Matrix_real_double_dense)
+    assert_type(matrix(CDF, [[1, 2], [3, 4]]), Matrix_complex_double_dense)
+    assert_type(matrix(ZZ["x"], [[xz, 1], [0, xz]]), Matrix_polynomial_dense)
+
+    # 5. Extension finite field GF(q, "a")
+    Fext = GF(2**8, "a")
+    a = Fext.gen()
+    assert_type(a, FinitePolyExtElement)
+    assert_type(a.pth_power(), FinitePolyExtElement)
+    assert_type(Fext.fetch_int(5), FinitePolyExtElement)
+
+    # 6. p-adic EllipticCurve and EllipticCurve_from_j
+    Ep = EllipticCurve(K5, [1, 2])
+    assert_type(Ep, EllipticCurve_padic_field)
+    assert_type(EllipticCurve_from_j(GF(101)(17)), EllipticCurve_finite_field)
+    assert_type(EllipticCurve_from_j(1728), EllipticCurve_rational_field)

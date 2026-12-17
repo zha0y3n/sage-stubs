@@ -1,7 +1,6 @@
 from sage.rings.integer import Int, Integer
 from sage.rings.padics.generic_nodes import pAdicFieldGeneric, pAdicRingGeneric
 from sage.rings.polynomial.polynomial_element import Polynomial
-from sage.rings.ring import Field, Ring
 from sage.structure.factorization import Factorization
 from sage.structure.factory import (
     FactoryArgument,
@@ -82,7 +81,7 @@ def Qp(
     show_prec: bool | str | None = None,
     check: bool = True,
     label: str | None = None,
-) -> Field: ...
+) -> pAdicFieldGeneric: ...
 def Zp(
     p: Int,
     prec: Int | None = None,
@@ -97,31 +96,31 @@ def Zp(
     show_prec: bool | str | None = None,
     check: bool = True,
     label: str | None = None,
-) -> Ring: ...
+) -> pAdicRingGeneric: ...
 def QpCR(
     p: Int,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
-) -> Field: ...
+) -> pAdicFieldGeneric: ...
 def QpFP(
     p: Int,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
-) -> Field: ...
+) -> pAdicFieldGeneric: ...
 def QpLC(
     p: Int,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
-) -> Field: ...
+) -> pAdicFieldGeneric: ...
 def QpLF(
     p: Int,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
-) -> Field: ...
+) -> pAdicFieldGeneric: ...
 def QpER(
     p: Int,
     prec: Int | None = None,
@@ -129,7 +128,7 @@ def QpER(
     secure: bool = False,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
-) -> Field: ...
+) -> pAdicFieldGeneric: ...
 def Qq(
     q: _QInput,
     prec: Int | None = None,
@@ -147,19 +146,19 @@ def Qq(
     show_prec: bool | str | None = None,
     check: bool = True,
     implementation: str = "FLINT",
-) -> Field: ...
+) -> pAdicFieldGeneric: ...
 def QqCR(
     q: _QInput,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
-) -> Field: ...
+) -> pAdicFieldGeneric: ...
 def QqFP(
     q: _QInput,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
-) -> Field: ...
+) -> pAdicFieldGeneric: ...
 def Zq(
     q: _QInput,
     prec: Int | None = None,
@@ -177,67 +176,67 @@ def Zq(
     show_prec: bool | str | None = None,
     check: bool = True,
     implementation: str = "FLINT",
-) -> Ring: ...
+) -> pAdicRingGeneric: ...
 def ZpCR(
     p: Int,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
-) -> Ring: ...
+) -> pAdicRingGeneric: ...
 def ZpCA(
     p: Int,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
-) -> Ring: ...
+) -> pAdicRingGeneric: ...
 def ZpFM(
     p: Int,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
-) -> Ring: ...
+) -> pAdicRingGeneric: ...
 def ZpFP(
     p: Int,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
-) -> Ring: ...
+) -> pAdicRingGeneric: ...
 def ZqCR(
     q: _QInput,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
-) -> Ring: ...
+) -> pAdicRingGeneric: ...
 def ZqCA(
     q: _QInput,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
-) -> Ring: ...
+) -> pAdicRingGeneric: ...
 def ZqFM(
     q: _QInput,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
-) -> Ring: ...
+) -> pAdicRingGeneric: ...
 def ZqFP(
     q: _QInput,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
-) -> Ring: ...
+) -> pAdicRingGeneric: ...
 def ZpLC(
     p: Int,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
-) -> Ring: ...
+) -> pAdicRingGeneric: ...
 def ZpLF(
     p: Int,
     prec: Int | None = None,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
-) -> Ring: ...
+) -> pAdicRingGeneric: ...
 def ZpER(
     p: Int,
     prec: Int | None = None,
@@ -245,7 +244,7 @@ def ZpER(
     secure: bool = False,
     *args: FactoryArgument,
     **kwds: FactoryArgument,
-) -> Ring: ...
+) -> pAdicRingGeneric: ...
 def split(poly: Polynomial, prec: int) -> list[Polynomial]: ...
 def truncate_to_prec(poly: Polynomial, R: Parent, absprec: int) -> Polynomial: ...
 def krasner_check(poly: Polynomial, prec: int) -> bool: ...

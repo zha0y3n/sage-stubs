@@ -221,7 +221,7 @@ from sage.rings.complex_mpfr import ComplexNumber as ComplexNumber
 from sage.rings.continued_fraction import (
     continued_fraction as continued_fraction,
 )
-from sage.rings.finite_rings.element_base import FiniteRingElement
+from sage.rings.finite_rings.element_base import FinitePolyExtElement, FiniteRingElement
 from sage.rings.finite_rings.finite_field_base import FiniteField as _FiniteFieldType
 from sage.rings.finite_rings.integer_mod import IntegerMod_abstract
 from sage.rings.finite_rings.integer_mod import Mod as Mod
@@ -241,18 +241,26 @@ from sage.rings.number_field.number_field import (
     NumberField_generic,
     NumberField_quadratic,
 )
+from sage.rings.number_field.number_field_element import NumberFieldElement
 from sage.rings.number_field.number_field_element_quadratic import (
     NumberFieldElement_quadratic,
 )
+from sage.rings.number_field.number_field_ideal import NumberFieldIdeal
+from sage.rings.padics.generic_nodes import pAdicFieldGeneric, pAdicRingGeneric
 from sage.rings.polynomial.laurent_polynomial_ring_base import (
     LaurentPolynomialRing_generic,
 )
 from sage.rings.polynomial.multi_polynomial import MPolynomial
+from sage.rings.polynomial.multi_polynomial_ideal import MPolynomialIdeal
 from sage.rings.polynomial.multi_polynomial_ring_base import MPolynomialRing_base
 from sage.rings.polynomial.polynomial_element import Polynomial
+from sage.rings.polynomial.polynomial_integer_dense_flint import (
+    Polynomial_integer_dense_flint,
+)
 from sage.rings.polynomial.polynomial_quotient_ring import (
     PolynomialQuotientRing_generic,
 )
+from sage.rings.polynomial.polynomial_rational_flint import Polynomial_rational_flint
 from sage.rings.polynomial.polynomial_ring import PolynomialRing_generic
 from sage.rings.polynomial.polynomial_ring import polygen as polygen
 from sage.rings.polynomial.polynomial_ring import polygens as polygens
@@ -283,6 +291,7 @@ from sage.schemes.elliptic_curves.ell_field import EllipticCurve_field
 from sage.schemes.elliptic_curves.ell_finite_field import EllipticCurve_finite_field
 from sage.schemes.elliptic_curves.ell_generic import EllipticCurve_generic
 from sage.schemes.elliptic_curves.ell_number_field import EllipticCurve_number_field
+from sage.schemes.elliptic_curves.ell_padic_field import EllipticCurve_padic_field
 from sage.schemes.elliptic_curves.ell_rational_field import EllipticCurve_rational_field
 from sage.schemes.projective.projective_space import ProjectiveSpace_abstract
 from sage.sets.all import DisjointSet as DisjointSet
@@ -328,6 +337,25 @@ type _SageGlobal = (
 # ---------------------------------------------------------------------------
 
 class _Factory_GF:
+    @overload
+    def __call__(
+        self,
+        q: Int,
+        name: str,
+        modulus: Int | str | Polynomial | None = None,
+        proof: bool = True,
+        **kwds: FactoryArgument,
+    ) -> _FiniteFieldType[FinitePolyExtElement]: ...
+    @overload
+    def __call__(
+        self,
+        q: Int,
+        *,
+        modulus: Polynomial,
+        proof: bool = True,
+        **kwds: FactoryArgument,
+    ) -> _FiniteFieldType[FinitePolyExtElement]: ...
+    @overload
     def __call__(
         self,
         q: Int,
@@ -335,7 +363,7 @@ class _Factory_GF:
         modulus: Int | str | Polynomial | None = None,
         proof: bool = True,
         **kwds: FactoryArgument,
-    ) -> _FiniteFieldType: ...
+    ) -> _FiniteFieldType[FiniteRingElement]: ...
 
 GF: _Factory_GF
 FiniteField: _Factory_GF
@@ -369,6 +397,46 @@ class _Factory_PolynomialRing:
     def __call__(
         self, base_ring: Ring, name1: str, name2: str, *names: str, **kwds: object
     ) -> MPolynomialRing_base: ...
+    @overload
+    def __call__(
+        self,
+        base_ring: IntegerRing_class,
+        name: str,
+        *,
+        sparse: bool = ...,
+        order: str = ...,
+        implementation: str | None = ...,
+    ) -> PolynomialRing_generic[Polynomial_integer_dense_flint]: ...
+    @overload
+    def __call__(
+        self,
+        base_ring: IntegerRing_class,
+        *,
+        names: str = ...,
+        sparse: bool = ...,
+        order: str = ...,
+        implementation: str | None = ...,
+    ) -> PolynomialRing_generic[Polynomial_integer_dense_flint]: ...
+    @overload
+    def __call__(
+        self,
+        base_ring: RationalField,
+        name: str,
+        *,
+        sparse: bool = ...,
+        order: str = ...,
+        implementation: str | None = ...,
+    ) -> PolynomialRing_generic[Polynomial_rational_flint]: ...
+    @overload
+    def __call__(
+        self,
+        base_ring: RationalField,
+        *,
+        names: str = ...,
+        sparse: bool = ...,
+        order: str = ...,
+        implementation: str | None = ...,
+    ) -> PolynomialRing_generic[Polynomial_rational_flint]: ...
     @overload
     def __call__(
         self,
@@ -465,7 +533,7 @@ class _Factory_Qp:
         show_prec: bool | str | None = None,
         check: bool = True,
         label: str | None = None,
-    ) -> Field: ...
+    ) -> pAdicFieldGeneric: ...
 
 Qp: _Factory_Qp
 
@@ -485,7 +553,7 @@ class _Factory_Zp:
         show_prec: bool | str | None = None,
         check: bool = True,
         label: str | None = None,
-    ) -> Ring: ...
+    ) -> pAdicRingGeneric: ...
 
 Zp: _Factory_Zp
 
@@ -506,6 +574,10 @@ class _Factory_EllipticCurve:
     def __call__(
         self, K: NumberField_generic, *args: object, **kwds: object
     ) -> EllipticCurve_number_field: ...
+    @overload
+    def __call__(
+        self, K: pAdicFieldGeneric, *args: object, **kwds: object
+    ) -> EllipticCurve_padic_field: ...
     @overload
     def __call__(
         self, K: Field, *args: object, **kwds: object
@@ -660,6 +732,23 @@ class _Factory_PermutationGroup:
 PermutationGroup: _Factory_PermutationGroup
 
 class _Factory_Ideal:
+    @overload
+    def __call__(
+        self, gens: _Sequence[MPolynomial], *, coerce: bool = ...
+    ) -> MPolynomialIdeal: ...
+    @overload
+    def __call__(
+        self, f: MPolynomial, *more: MPolynomial, coerce: bool = ...
+    ) -> MPolynomialIdeal: ...
+    @overload
+    def __call__(
+        self, gens: _Sequence[NumberFieldElement], *, coerce: bool = ...
+    ) -> NumberFieldIdeal: ...
+    @overload
+    def __call__(
+        self, a: NumberFieldElement, *more: NumberFieldElement, coerce: bool = ...
+    ) -> NumberFieldIdeal: ...
+    @overload
     def __call__(self, *args: object, **kwds: object) -> Ideal_generic: ...
 
 Ideal: _Factory_Ideal

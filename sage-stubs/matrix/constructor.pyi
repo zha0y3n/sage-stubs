@@ -4,16 +4,23 @@ from typing import Literal, Protocol, TypeVar, overload
 import sage.matrix.special
 from cypari2.gen import Gen
 from sage.matrix.matrix import Matrix as MatrixClass
+from sage.matrix.matrix_complex_double_dense import Matrix_complex_double_dense
 from sage.matrix.matrix_integer_dense import Matrix_integer_dense
+from sage.matrix.matrix_polynomial_dense import Matrix_polynomial_dense
 from sage.matrix.matrix_rational_dense import Matrix_rational_dense
+from sage.matrix.matrix_real_double_dense import Matrix_real_double_dense
 from sage.matrix.matrix_space import MatrixIndexKeys, MatrixSpace
 from sage.modules.free_module_element import FreeModuleElement
 from sage.modules.vector_integer_dense import Vector_integer_dense
 from sage.modules.with_basis.morphism import ModuleMorphism
+from sage.rings.complex_double import ComplexDoubleElement, ComplexDoubleField_class
 from sage.rings.integer import Int, Integer
 from sage.rings.integer_ring import IntegerRing_class
+from sage.rings.polynomial.polynomial_element import Polynomial
+from sage.rings.polynomial.polynomial_ring import PolynomialRing_generic
 from sage.rings.rational import Rational
 from sage.rings.rational_field import RationalField
+from sage.rings.real_double import RealDoubleElement, RealDoubleField_class
 from sage.structure.element import RingElement
 from sage.structure.global_options import GlobalOptions
 from sage.structure.parent import ElementConstructorInput, Parent
@@ -105,6 +112,45 @@ class _MatrixConstructor(Protocol):
         column_keys: None = ...,
         immutable: bool = ...,
     ) -> Matrix_rational_dense: ...
+    @overload
+    def __call__(
+        self,
+        base_ring: RealDoubleField_class,
+        nrows: Int | MatrixEntries[RealDoubleElement] | ElementConstructorInput = ...,
+        ncols: Int | MatrixEntries[RealDoubleElement] | ElementConstructorInput = ...,
+        entries: MatrixEntries[RealDoubleElement] | ElementConstructorInput = ...,
+        *,
+        sparse: Literal[False] = ...,
+        row_keys: None = ...,
+        column_keys: None = ...,
+        immutable: bool = ...,
+    ) -> Matrix_real_double_dense: ...
+    @overload
+    def __call__(
+        self,
+        base_ring: ComplexDoubleField_class,
+        nrows: Int | MatrixEntries[ComplexDoubleElement] | ElementConstructorInput = ...,
+        ncols: Int | MatrixEntries[ComplexDoubleElement] | ElementConstructorInput = ...,
+        entries: MatrixEntries[ComplexDoubleElement] | ElementConstructorInput = ...,
+        *,
+        sparse: Literal[False] = ...,
+        row_keys: None = ...,
+        column_keys: None = ...,
+        immutable: bool = ...,
+    ) -> Matrix_complex_double_dense: ...
+    @overload
+    def __call__(
+        self,
+        base_ring: PolynomialRing_generic,
+        nrows: Int | MatrixEntries[Polynomial] | ElementConstructorInput = ...,
+        ncols: Int | MatrixEntries[Polynomial] | ElementConstructorInput = ...,
+        entries: MatrixEntries[Polynomial] | ElementConstructorInput = ...,
+        *,
+        sparse: Literal[False] = ...,
+        row_keys: None = ...,
+        column_keys: None = ...,
+        immutable: bool = ...,
+    ) -> Matrix_polynomial_dense: ...
     @overload
     def __call__(
         self,

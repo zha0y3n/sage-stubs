@@ -1,11 +1,15 @@
 from collections.abc import Sequence
-from typing import Generic, Never, TypeVar
+from typing import Generic, Never, TypeVar, overload
 
 from sage.categories.category import Category
 from sage.categories.rings import Rings
 from sage.homology.free_resolution import FiniteFreeResolution_free_module
 from sage.homology.graded_resolution import GradedFiniteFreeResolution_free_module
 from sage.rings.morphism import RingHomomorphism
+from sage.rings.number_field.number_field_element import NumberFieldElement
+from sage.rings.number_field.number_field_ideal import NumberFieldIdeal
+from sage.rings.polynomial.multi_polynomial import MPolynomial
+from sage.rings.polynomial.multi_polynomial_ideal import MPolynomialIdeal
 from sage.rings.ring import Field, Ring
 from sage.structure.element import Element, MonoidElement, RingElement
 from sage.structure.parent import Parent
@@ -60,4 +64,29 @@ class Ideal_pid(Ideal_generic, Generic[_Scalar]):
 
 class Ideal_fractional(Ideal_generic): ...
 
+@overload
+def Ideal(
+    gens: Sequence[MPolynomial],
+    *,
+    coerce: bool = ...,
+) -> MPolynomialIdeal: ...
+@overload
+def Ideal(
+    f: MPolynomial,
+    *more: MPolynomial,
+    coerce: bool = ...,
+) -> MPolynomialIdeal: ...
+@overload
+def Ideal(
+    gens: Sequence[NumberFieldElement],
+    *,
+    coerce: bool = ...,
+) -> NumberFieldIdeal: ...
+@overload
+def Ideal(
+    a: NumberFieldElement,
+    *more: NumberFieldElement,
+    coerce: bool = ...,
+) -> NumberFieldIdeal: ...
+@overload
 def Ideal(*args: object, **kwds: object) -> Ideal_generic: ...
